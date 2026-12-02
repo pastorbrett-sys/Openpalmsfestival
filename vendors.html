@@ -25,7 +25,7 @@ input:focus,select:focus,textarea:focus{outline:3px solid #FF4F93;outline-offset
 </filter>
 </svg>
 <header style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 5%">
-<a href="/" style="display: block"><img src="assets/logo-black.png" alt="Open Palms, back to home" style="display: block; height: 40px; width: auto"></a>
+<a id="op-home" href="/" style="display: block"><img src="assets/logo-black.png" alt="Open Palms, back to home" style="display: block; height: 40px; width: auto"></a>
 <a id="op-back" href="/#involved" style="font-family: 'Oswald', 'Arial Narrow', sans-serif; font-weight: 600; font-size: 16px; letter-spacing: 2px; text-transform: uppercase; text-decoration: none; padding: 12px 0; white-space: nowrap">&larr; Back<span class="op-long"> to the site</span></a>
 </header>
 
@@ -56,8 +56,9 @@ input:focus,select:focus,textarea:focus{outline:3px solid #FF4F93;outline-offset
 </section>
 </main>
 <script>
-if(new URLSearchParams(location.search).get("from")==="links"){{
+if(new URLSearchParams(location.search).get("from")==="links"||/\/links\/?(\?|#|$)/.test(document.referrer)){{
   document.getElementById("op-back").href="/links/";
+  document.getElementById("op-home").href="/links/";
   var n=document.querySelector('input[name="_next"]'); if(n) n.value+="&back=links";
 }}
 </script>
