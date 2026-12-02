@@ -4,6 +4,7 @@
 // Column headers the script keeps in row 1 of each tab.
 const HEADERS = {
   "Mailing List": ["Submitted at", "Name", "Email", "City", "Status"],
+  "Vendors": ["Submitted at", "Business name", "Name", "Email", "What they sell", "Socials and website", "Phone or WhatsApp", "Details"],
 };
 
 // Vendor portal steps all land in one tab, one row per step submitted.
@@ -31,6 +32,11 @@ function doPost(e) {
   }
   const p = e.parameters || {};
   const tab = (p._sheet || [""])[0];
+  if (tab === "Vendors" && !(p.link || [""])[0]) {
+    // Vendor socials arrive as separate fields; they share one column in the sheet.
+    p.link = [["facebook", "tiktok", "instagram", "website"].filter(function (k) { return (p[k] || [""])[0]; })
+      .map(function (k) { return k.charAt(0).toUpperCase() + k.slice(1) + ": " + p[k][0]; }).join("\n")];
+  }
   if ((p._honey || [""])[0]) return ContentService.createTextOutput("skip");
   if (tab === CHECKLIST) return checklist(p);
   if (!TABS[tab]) return ContentService.createTextOutput("skip");
