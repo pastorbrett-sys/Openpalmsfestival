@@ -91,6 +91,8 @@
     "The festival is cashless. Guests pay with their wristband.": "Lễ hội không dùng tiền mặt. Khách thanh toán bằng vòng tay.",
     "Stalls sit in the market and by each stage.": "Các gian hàng nằm trong khu chợ và cạnh mỗi sân khấu.",
     "Stall fees, power and setup details come in the vendor pack.": "Phí gian hàng, điện và chi tiết lắp đặt có trong bộ tài liệu dành cho gian hàng.",
+    "Stall fees, power and setup details are in the": "Phí gian hàng, điện và chi tiết lắp đặt có trong",
+    "vendor pack": "cẩm nang gian hàng",
     "Apply to be a vendor": "Đăng ký mở gian hàng",
     "Business name": "Tên cơ sở kinh doanh",
     "What you sell": "Bạn bán gì",

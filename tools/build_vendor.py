@@ -198,14 +198,19 @@ def portal():
   var done=[]; try{done=JSON.parse(localStorage.getItem("op-vendor-"+v)||"[]")}catch(e){}
   var nd=q.get("done"); if(nd&&done.indexOf(nd)<0){done.push(nd); try{localStorage.setItem("op-vendor-"+v,JSON.stringify(done))}catch(e){}}
   var steps=document.querySelectorAll(".op-step");
-  steps.forEach(function(li){
-    var k=li.getAttribute("data-step"), a=li.querySelector(".op-start");
-    a.href="vendor-step.html?step="+k+(v?"&v="+encodeURIComponent(v):"")+(n?"&n="+encodeURIComponent(n):"");
-    if(done.indexOf(k)>-1){ li.setAttribute("data-done","1"); var s=li.querySelector(".op-status"); s.style.background="#161412"; s.style.color="#F1EADB"; s.setAttribute("data-en","Done"); s.textContent="Done"; li.querySelector(".op-check").innerHTML="&#10003;"; a.style.opacity=".55"; }
-  });
-  var d=document.querySelectorAll('.op-step[data-done="1"]').length;
-  document.getElementById("op-done").textContent=d; document.getElementById("op-total").textContent=steps.length;
-  document.getElementById("op-bar").style.width=(100*d/steps.length)+"%";
+  function render(){
+    steps.forEach(function(li){
+      var k=li.getAttribute("data-step"), a=li.querySelector(".op-start");
+      a.href="vendor-step.html?step="+k+(v?"&v="+encodeURIComponent(v):"")+(n?"&n="+encodeURIComponent(n):"");
+      if(done.indexOf(k)>-1 && li.getAttribute("data-done")!=="1"){ li.setAttribute("data-done","1"); var s=li.querySelector(".op-status"); s.style.background="#161412"; s.style.color="#F1EADB"; s.textContent=document.documentElement.lang==="vi"?"Đã xong":"Done"; li.querySelector(".op-check").innerHTML="&#10003;"; a.style.opacity=".55"; }
+    });
+    var d=document.querySelectorAll('.op-step[data-done="1"]').length;
+    document.getElementById("op-done").textContent=d; document.getElementById("op-total").textContent=steps.length;
+    document.getElementById("op-bar").style.width=(100*d/steps.length)+"%";
+  }
+  render();
+  if(v){ fetch("https://script.google.com/macros/s/AKfycbyg2j4bFVGlCJl_n3ehdnAGTfOciFARRFby9a60g0WEM_NPLtwaW3TOLReIbJOEGahn/exec?v="+encodeURIComponent(v))
+    .then(function(r){return r.json()}).then(function(j){ (j.done||[]).forEach(function(k){ if(done.indexOf(k)<0) done.push(k); }); try{localStorage.setItem("op-vendor-"+v,JSON.stringify(done))}catch(e){} render(); }).catch(function(){}); }
 })();
 </script>""")
     t("Done", "Đã xong")

@@ -39,6 +39,7 @@ function doPost(e) {
       return String((p[f] || []).join(", ")).slice(0, 2000);
     }));
     sheet.appendRow(row);
+    if (tab === "Vendors") { try { afterApplication(p); } catch (err) { console.error(err); } }
   } finally {
     lock.releaseLock();
   }
@@ -65,8 +66,225 @@ function checklist(p) {
     const row = [new Date()].concat(CHECKLIST_FIXED.map(val), [details.slice(0, 5000), ""]);
     sheet.appendRow(row);
     sheet.getRange(sheet.getLastRow(), 7).setWrap(true);
+    try { afterStep(p); } catch (err) { console.error(err); }
   } finally {
     lock.releaseLock();
   }
   return ContentService.createTextOutput("ok");
+}
+
+// ---------------------------------------------------------------- vendor automation
+const SITE = "https://openpalmsfestival.com/";
+const MAIL = { name: "Open Palms Festival", replyTo: "festival@thetravelingchurch.com" };
+const FESTIVAL = "Da Nang 2027";
+const STEP_KEYS = ["terms", "menu", "documents", "booth", "payment", "wristbands"];
+const STEP_NAMES = {
+  terms: ["Đọc và ký", "Read and sign"], menu: ["Thực đơn và giá", "Menu and prices"],
+  documents: ["Giấy tờ", "Documents"], booth: ["Nhu cầu gian hàng", "Booth needs"],
+  payment: ["Thanh toán phí gian hàng", "Pay your booth fee"], wristbands: ["Thanh toán bằng vòng tay", "Wristband payments"],
+};
+
+// Finds a header on row 1 of a tab, adding it at the end if it isn't there. Returns the 1-based column.
+function col(sheet, name) {
+  const last = Math.max(sheet.getLastColumn(), 1);
+  const heads = sheet.getRange(1, 1, 1, last).getValues()[0];
+  const i = heads.indexOf(name);
+  if (i > -1) return i + 1;
+  sheet.getRange(1, last + 1).setValue(name).setFontWeight("bold");
+  return last + 1;
+}
+
+function esc(s) { return String(s || "").replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+
+// One bilingual email: Vietnamese first, then English.
+function send(to, subject, vi, en) {
+  if (!to) return;
+  const wrap = function (body) { return '<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.5;color:#161412;max-width:560px">' + body + "</div>"; };
+  const html = wrap(vi) + '<hr style="border:0;border-top:2px dashed #161412;margin:28px 0">' + wrap(en) +
+    '<p style="font-family:Arial,sans-serif;font-size:13px;color:#555;margin-top:28px">Open Palms Festival · Da Nang · ' +
+    '<a href="' + SITE + '">openpalmsfestival.com</a> · festival@thetravelingchurch.com</p>';
+  MailApp.sendEmail({ to: to, subject: subject, htmlBody: html, name: MAIL.name, replyTo: MAIL.replyTo });
+}
+
+function btn(href, label) {
+  return '<p><a href="' + href + '" style="display:inline-block;background:#161412;color:#F1EADB;padding:12px 20px;text-decoration:none;font-weight:bold;letter-spacing:1px">' + label + "</a></p>";
+}
+
+function portalLink(code, business) {
+  return SITE + "vendor-portal.html?v=" + encodeURIComponent(code) + "&n=" + encodeURIComponent(business);
+}
+
+function stepsDone(code) {
+  const sh = SpreadsheetApp.getActive().getSheetByName(CHECKLIST);
+  if (!sh || !code || sh.getLastRow() < 2) return [];
+  const rows = sh.getRange(2, 2, sh.getLastRow() - 1, 3).getValues(); // code, business, step
+  const done = [];
+  rows.forEach(function (r) { if (String(r[0]) === String(code) && STEP_KEYS.indexOf(r[2]) > -1 && done.indexOf(r[2]) < 0) done.push(r[2]); });
+  return STEP_KEYS.filter(function (k) { return done.indexOf(k) > -1; });
+}
+
+function missingList(done) {
+  const left = STEP_KEYS.filter(function (k) { return done.indexOf(k) < 0; });
+  return {
+    vi: "<ul>" + left.map(function (k) { return "<li>" + STEP_NAMES[k][0] + "</li>"; }).join("") + "</ul>",
+    en: "<ul>" + left.map(function (k) { return "<li>" + STEP_NAMES[k][1] + "</li>"; }).join("") + "</ul>",
+    count: left.length,
+  };
+}
+
+// Called from doPost after a vendor application row is added.
+function afterApplication(p) {
+  const sh = SpreadsheetApp.getActive().getSheetByName("Vendors");
+  const r = sh.getLastRow();
+  sh.getRange(r, col(sh, "Status")).setValue("New");
+  sh.getRange(r, col(sh, "Festival")).setValue(FESTIVAL);
+  col(sh, "Vendor code"); col(sh, "Portal link"); col(sh, "Steps done");
+  const name = esc((p.name || [""])[0]), biz = esc((p.business || [""])[0]);
+  send((p.email || [""])[0], "Open Palms: đã nhận đơn đăng ký / application received",
+    "<p>Chào " + name + ",</p><p>Cảm ơn bạn đã đăng ký gian hàng <b>" + biz + "</b> tại Open Palms. Chúng tôi sẽ xem xét và phản hồi trong vòng 5 ngày.</p>" +
+    "<p>Trong lúc chờ, bạn có thể đọc cẩm nang gian hàng:</p>" + btn(SITE + "vendor-pack.html?lang=vi", "Cẩm nang gian hàng"),
+    "<p>Hi " + name + ",</p><p>Thanks for applying to sell at Open Palms with <b>" + biz + "</b>. We'll review it and get back to you within 5 days.</p>" +
+    "<p>In the meantime, here's the vendor pack:</p>" + btn(SITE + "vendor-pack.html", "Read the vendor pack"));
+}
+
+// Called from checklist() after a step row is added.
+function afterStep(p) {
+  const code = (p.vendor_code || [""])[0], biz = (p.business || [""])[0], step = (p.step || [""])[0];
+  const done = stepsDone(code), left = missingList(done);
+  const sh = SpreadsheetApp.getActive().getSheetByName("Vendors");
+  if (sh && code && sh.getLastRow() > 1) {
+    const cCode = col(sh, "Vendor code"), cSteps = col(sh, "Steps done"), cStatus = col(sh, "Status");
+    const codes = sh.getRange(2, cCode, sh.getLastRow() - 1, 1).getValues();
+    for (let i = 0; i < codes.length; i++) {
+      if (String(codes[i][0]) === String(code)) {
+        sh.getRange(i + 2, cSteps).setValue(done.length + "/6: " + done.join(", "));
+        const st = String(sh.getRange(i + 2, cStatus).getValue());
+        if (["Invited", "Checklist in progress", ""].indexOf(st) > -1) sh.getRange(i + 2, cStatus).setValue(left.count ? "Checklist in progress" : "Checklist done");
+        break;
+      }
+    }
+  }
+  if (!STEP_NAMES[step]) return;
+  const link = portalLink(code, biz), name = esc((p.name || [""])[0]);
+  const viLeft = left.count ? "<p>Còn lại:</p>" + left.vi : "<p><b>Bạn đã hoàn thành tất cả các bước.</b> Chúng tôi sẽ gửi vị trí gian hàng khoảng một tháng trước lễ hội.</p>";
+  const enLeft = left.count ? "<p>Still to do:</p>" + left.en : "<p><b>You've finished every step.</b> We'll send your booth spot about a month before the festival.</p>";
+  send((p.email || [""])[0], "Open Palms: " + STEP_NAMES[step][0] + " / " + STEP_NAMES[step][1] + " ✓",
+    "<p>Chào " + name + ",</p><p>Chúng tôi đã nhận <b>" + STEP_NAMES[step][0] + "</b> cho " + esc(biz) + ". Chúng tôi sẽ xem và liên hệ nếu cần thêm thông tin.</p>" + viLeft + btn(link + "&lang=vi", "Mở cổng gian hàng"),
+    "<p>Hi " + name + ",</p><p>We've got your <b>" + STEP_NAMES[step][1] + "</b> for " + esc(biz) + ". We'll check it and reach out if we need anything.</p>" + enLeft + btn(link, "Open your vendor portal"));
+}
+
+// The portal asks which steps are done, so progress shows on any device.
+function doGet(e) {
+  const code = (e && e.parameter && e.parameter.v) || "";
+  const out = JSON.stringify({ done: code ? stepsDone(code) : [] });
+  return ContentService.createTextOutput(out).setMimeType(ContentService.MimeType.JSON);
+}
+
+// ---------------------------------------------------------------- team menu in the sheet
+function onOpen() {
+  SpreadsheetApp.getUi().createMenu("Open Palms")
+    .addItem("Accept selected vendors", "acceptVendors")
+    .addItem("Waitlist selected vendors", "waitlistVendors")
+    .addItem("Decline selected vendors", "declineVendors")
+    .addSeparator()
+    .addItem("Remind vendors with missing steps", "remindVendors")
+    .addToUi();
+}
+
+function selectedVendorRows() {
+  const ss = SpreadsheetApp.getActive(), sh = ss.getActiveSheet(), ui = SpreadsheetApp.getUi();
+  if (sh.getName() !== "Vendors") { ui.alert("Go to the Vendors tab and select the vendors' rows first."); return null; }
+  const rows = [];
+  sh.getActiveRangeList().getRanges().forEach(function (rg) {
+    for (let r = rg.getRow(); r < rg.getRow() + rg.getNumRows(); r++) if (r > 1 && rows.indexOf(r) < 0) rows.push(r);
+  });
+  if (!rows.length) { ui.alert("Select at least one vendor row (not the header)."); return null; }
+  return { sh: sh, rows: rows };
+}
+
+function vendorAt(sh, r) {
+  const v = sh.getRange(r, 1, 1, 8).getValues()[0];
+  return { business: String(v[1]), name: String(v[2]), email: String(v[3]) };
+}
+
+function confirmSend(what, rows, sh) {
+  const names = rows.map(function (r) { return "• " + vendorAt(sh, r).business; }).join("\n");
+  const ui = SpreadsheetApp.getUi();
+  return ui.alert(what + " " + rows.length + " vendor(s) and email them?", names, ui.ButtonSet.YES_NO) === ui.Button.YES;
+}
+
+function acceptVendors() {
+  const s = selectedVendorRows(); if (!s) return;
+  if (!confirmSend("Accept", s.rows, s.sh)) return;
+  const cCode = col(s.sh, "Vendor code"), cLink = col(s.sh, "Portal link"), cStatus = col(s.sh, "Status"), cFest = col(s.sh, "Festival");
+  col(s.sh, "Steps done");
+  s.rows.forEach(function (r) {
+    const v = vendorAt(s.sh, r);
+    let code = String(s.sh.getRange(r, cCode).getValue());
+    if (!code) { code = "DN-" + Utilities.getUuid().replace(/-/g, "").slice(0, 6).toUpperCase(); s.sh.getRange(r, cCode).setValue(code); }
+    const link = portalLink(code, v.business);
+    s.sh.getRange(r, cLink).setValue(link);
+    s.sh.getRange(r, cStatus).setValue("Invited");
+    if (!s.sh.getRange(r, cFest).getValue()) s.sh.getRange(r, cFest).setValue(FESTIVAL);
+    send(v.email, "Open Palms: bạn đã được chọn! / You're in!",
+      "<p>Chào " + esc(v.name) + ",</p><p>Chúc mừng! <b>" + esc(v.business) + "</b> đã được chọn bán hàng tại Open Palms Đà Nẵng.</p>" +
+      "<p>Bước tiếp theo: mở cổng gian hàng riêng của bạn và hoàn thành 6 bước (ký điều khoản, thực đơn, giấy tờ, nhu cầu gian hàng, thanh toán, vòng tay). Hãy giữ đường dẫn này, đây là trang riêng của bạn.</p>" +
+      btn(link + "&lang=vi", "Mở cổng gian hàng") + '<p>Cẩm nang gian hàng: <a href="' + SITE + 'vendor-pack.html?lang=vi">' + SITE + "vendor-pack.html</a></p>",
+      "<p>Hi " + esc(v.name) + ",</p><p>Good news: <b>" + esc(v.business) + "</b> is in. You're selling at Open Palms Da Nang.</p>" +
+      "<p>Next, open your private vendor portal and work through the 6 steps: sign the terms, menu, documents, booth needs, payment and wristbands. Keep this link; it's your own page.</p>" +
+      btn(link, "Open your vendor portal") + '<p>Vendor pack: <a href="' + SITE + 'vendor-pack.html">' + SITE + "vendor-pack.html</a></p>");
+  });
+  SpreadsheetApp.getUi().alert("Done. " + s.rows.length + " vendor(s) accepted and emailed. Their portal links are in the Portal link column.");
+}
+
+function waitlistVendors() {
+  const s = selectedVendorRows(); if (!s) return;
+  if (!confirmSend("Waitlist", s.rows, s.sh)) return;
+  const cStatus = col(s.sh, "Status");
+  s.rows.forEach(function (r) {
+    const v = vendorAt(s.sh, r);
+    s.sh.getRange(r, cStatus).setValue("Waitlist");
+    send(v.email, "Open Palms: danh sách chờ / waitlist",
+      "<p>Chào " + esc(v.name) + ",</p><p>Cảm ơn <b>" + esc(v.business) + "</b> đã đăng ký. Hiện các vị trí cho loại hàng của bạn đã đủ, nên chúng tôi đưa bạn vào danh sách chờ. Nếu có chỗ trống, chúng tôi sẽ liên hệ ngay.</p>",
+      "<p>Hi " + esc(v.name) + ",</p><p>Thanks for applying with <b>" + esc(v.business) + "</b>. The spots for what you sell are full for now, so we've put you on the waitlist. If a spot opens, you'll hear from us first.</p>");
+  });
+  SpreadsheetApp.getUi().alert("Done. " + s.rows.length + " vendor(s) waitlisted and emailed.");
+}
+
+function declineVendors() {
+  const s = selectedVendorRows(); if (!s) return;
+  if (!confirmSend("Decline", s.rows, s.sh)) return;
+  const cStatus = col(s.sh, "Status");
+  s.rows.forEach(function (r) {
+    const v = vendorAt(s.sh, r);
+    s.sh.getRange(r, cStatus).setValue("Declined");
+    send(v.email, "Open Palms: kết quả đăng ký / your application",
+      "<p>Chào " + esc(v.name) + ",</p><p>Cảm ơn <b>" + esc(v.business) + "</b> đã đăng ký. Lần này chúng tôi chưa thể dành chỗ cho bạn, vì số gian hàng có hạn. Chúng tôi rất mong bạn đăng ký lại ở lễ hội sau.</p>",
+      "<p>Hi " + esc(v.name) + ",</p><p>Thank you for applying with <b>" + esc(v.business) + "</b>. We can't offer you a spot this time, as space is limited. We'd love you to apply again next year.</p>");
+  });
+  SpreadsheetApp.getUi().alert("Done. " + s.rows.length + " vendor(s) declined and emailed.");
+}
+
+function remindVendors() {
+  const sh = SpreadsheetApp.getActive().getSheetByName("Vendors"), ui = SpreadsheetApp.getUi();
+  if (!sh || sh.getLastRow() < 2) { ui.alert("No vendors yet."); return; }
+  const cCode = col(sh, "Vendor code"), cStatus = col(sh, "Status");
+  const due = [];
+  for (let r = 2; r <= sh.getLastRow(); r++) {
+    const st = String(sh.getRange(r, cStatus).getValue()), code = String(sh.getRange(r, cCode).getValue());
+    if (code && (st === "Invited" || st === "Checklist in progress")) {
+      const left = missingList(stepsDone(code));
+      if (left.count) due.push({ r: r, code: code, left: left });
+    }
+  }
+  if (!due.length) { ui.alert("Everyone accepted is up to date. No reminders to send."); return; }
+  const names = due.map(function (d) { return "• " + vendorAt(sh, d.r).business + " (" + d.left.count + " left)"; }).join("\n");
+  if (ui.alert("Send reminders to " + due.length + " vendor(s)?", names, ui.ButtonSet.YES_NO) !== ui.Button.YES) return;
+  due.forEach(function (d) {
+    const v = vendorAt(sh, d.r), link = portalLink(d.code, v.business);
+    send(v.email, "Open Palms: còn " + d.left.count + " bước / " + d.left.count + " steps left",
+      "<p>Chào " + esc(v.name) + ",</p><p>Nhắc nhẹ: <b>" + esc(v.business) + "</b> còn vài bước cần hoàn thành:</p>" + d.left.vi + btn(link + "&lang=vi", "Mở cổng gian hàng"),
+      "<p>Hi " + esc(v.name) + ",</p><p>A quick reminder: <b>" + esc(v.business) + "</b> still has a few steps to finish:</p>" + d.left.en + btn(link, "Open your vendor portal"));
+  });
+  ui.alert("Done. " + due.length + " reminder(s) sent.");
 }
