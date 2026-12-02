@@ -20,6 +20,41 @@ const TABS = {
   "Volunteers": ["name", "email", "instagram_or_whatsapp", "based_in", "areas", "languages", "about"],
 };
 
+// Every data tab has a title (row 1) and instructions (row 2) above the table; column headers sit on row HR.
+const HR = 4;
+const TAB_INFO = {
+  "Mailing List": ["Mailing list", "People who tapped Keep me posted on the website. New sign-ups appear at the bottom by themselves."],
+  "Vendors": ["Vendors", "Applications land here as New and get a confirmation email. To decide: click a row, then Open Palms menu > Accept, Waitlist or Decline (it asks before emailing). Met someone in person? Open Palms > Invite a vendor. Status, Vendor code, Portal link and Steps done fill in by themselves: don't edit the code or link."],
+  "Vendor Checklist": ["Vendor checklist", "One row for each step a vendor finishes in their portal. Their files are emailed to festival@. Read each step, then type an x in Reviewed. Steps done on the Vendors tab updates by itself."],
+  "Artists": ["Artists", "Artist applications. We reach out by Instagram DM. Use the last columns to track who you've contacted."],
+  "Sponsors": ["Sponsors", "Sponsor enquiries. Reply from festival@ and use the last columns to track each conversation."],
+  "Volunteers": ["Volunteers", "Volunteer sign-ups. Use the last columns to track who you've placed and where."],
+};
+const NOTE_KEEP = "Don't rename this tab or change the column headers: the website writes to them by name. Full guide: Open Palms menu > How to use this sheet.";
+
+// Adds the title and instructions above each tab's table, once. Safe to run any time.
+function setupTabs() {
+  const ss = SpreadsheetApp.getActive();
+  Object.keys(TAB_INFO).forEach(function (name) {
+    const sh = ss.getSheetByName(name);
+    if (!sh) return;
+    if (String(sh.getRange(1, 1).getValue()) === TAB_INFO[name][0]) return; // already set up
+    if (String(sh.getRange(1, 1).getValue()) !== "Submitted at") return;     // unexpected layout: leave it alone
+    sh.insertRowsBefore(1, HR - 1);
+    decorateTab(sh, name);
+  });
+}
+
+function decorateTab(sh, name) {
+  const width = Math.max(sh.getLastColumn(), 8);
+  sh.getRange(1, 1, 3, width).breakApart().setBackground(null).setFontColor("#161412").setFontWeight("normal");
+  sh.getRange(1, 1, 1, width).merge().setValue(TAB_INFO[name][0]).setFontSize(18).setFontWeight("bold").setVerticalAlignment("middle");
+  sh.getRange(2, 1, 1, width).merge().setValue(TAB_INFO[name][1] + "\n" + NOTE_KEEP).setWrap(true).setFontSize(11).setFontWeight("normal").setVerticalAlignment("top").setBackground("#F1EADB");
+  sh.getRange(3, 1, 1, width).merge().setValue("");
+  sh.setRowHeight(1, 40); sh.setRowHeight(2, 64); sh.setRowHeight(3, 10);
+  sh.setFrozenRows(HR);
+}
+
 const TEAM_EMAIL = "festival@thetravelingchurch.com";
 
 function doPost(e) {
@@ -30,6 +65,7 @@ function doPost(e) {
     if ((f._honey || [""])[0]) return ContentService.createTextOutput("skip");
     return checklist(f, body.files || []);
   }
+  try { setupTabs(); } catch (err) { console.error(err); }
   const p = e.parameters || {};
   const tab = (p._sheet || [""])[0];
   if (tab === "Vendors" && !(p.link || [""])[0]) {
@@ -49,7 +85,7 @@ function doPost(e) {
       sheet = ss.getSheetByName("Be first to know");
       if (sheet) sheet.setName("Mailing List");
     }
-    if (HEADERS[tab]) sheet.getRange(1, 1, 1, HEADERS[tab].length).setValues([HEADERS[tab]]);
+    if (HEADERS[tab]) sheet.getRange(HR, 1, 1, HEADERS[tab].length).setValues([HEADERS[tab]]);
     const row = [new Date()].concat(TABS[tab].map(function (f) {
       return String((p[f] || []).join(", ")).slice(0, 2000);
     }));
@@ -62,6 +98,7 @@ function doPost(e) {
 }
 
 function checklist(p, files) {
+  try { setupTabs(); } catch (err) { console.error(err); }
   files = files || [];
   files.forEach(function (fl) { (p[fl.field] = p[fl.field] || []).push("(file emailed) " + fl.name); });
   const lock = LockService.getScriptLock();
@@ -71,9 +108,10 @@ function checklist(p, files) {
     let sheet = ss.getSheetByName(CHECKLIST);
     if (!sheet) {
       sheet = ss.insertSheet(CHECKLIST);
-      sheet.getRange(1, 1, 1, CHECKLIST_HEADERS.length).setValues([CHECKLIST_HEADERS])
+      sheet.getRange(HR, 1, 1, CHECKLIST_HEADERS.length).setValues([CHECKLIST_HEADERS])
         .setFontWeight("bold").setBackground("#4FA9E3");
-      sheet.setFrozenRows(1);
+      sheet.setFrozenRows(HR);
+      decorateTab(sheet, CHECKLIST);
       sheet.setColumnWidth(7, 520);
     }
     const val = function (k) { return String((p[k] || []).join(", ")); };
@@ -105,10 +143,10 @@ const STEP_NAMES = {
 // Finds a header on row 1 of a tab, adding it at the end if it isn't there. Returns the 1-based column.
 function col(sheet, name) {
   const last = Math.max(sheet.getLastColumn(), 1);
-  const heads = sheet.getRange(1, 1, 1, last).getValues()[0];
+  const heads = sheet.getRange(HR, 1, 1, last).getValues()[0];
   const i = heads.indexOf(name);
   if (i > -1) return i + 1;
-  sheet.getRange(1, last + 1).setValue(name).setFontWeight("bold");
+  sheet.getRange(HR, last + 1).setValue(name).setFontWeight("bold");
   return last + 1;
 }
 
@@ -134,8 +172,8 @@ function portalLink(code, business) {
 
 function stepsDone(code) {
   const sh = SpreadsheetApp.getActive().getSheetByName(CHECKLIST);
-  if (!sh || !code || sh.getLastRow() < 2) return [];
-  const rows = sh.getRange(2, 2, sh.getLastRow() - 1, 3).getValues(); // code, business, step
+  if (!sh || !code || sh.getLastRow() <= HR) return [];
+  const rows = sh.getRange(HR + 1, 2, sh.getLastRow() - HR, 3).getValues(); // code, business, step
   const done = [];
   rows.forEach(function (r) { if (String(r[0]) === String(code) && STEP_KEYS.indexOf(r[2]) > -1 && done.indexOf(r[2]) < 0) done.push(r[2]); });
   return STEP_KEYS.filter(function (k) { return done.indexOf(k) > -1; });
@@ -170,14 +208,14 @@ function afterStep(p) {
   const code = (p.vendor_code || [""])[0], biz = (p.business || [""])[0], step = (p.step || [""])[0];
   const done = stepsDone(code), left = missingList(done);
   const sh = SpreadsheetApp.getActive().getSheetByName("Vendors");
-  if (sh && code && sh.getLastRow() > 1) {
+  if (sh && code && sh.getLastRow() > HR) {
     const cCode = col(sh, "Vendor code"), cSteps = col(sh, "Steps done"), cStatus = col(sh, "Status");
-    const codes = sh.getRange(2, cCode, sh.getLastRow() - 1, 1).getValues();
+    const codes = sh.getRange(HR + 1, cCode, sh.getLastRow() - HR, 1).getValues();
     for (let i = 0; i < codes.length; i++) {
       if (String(codes[i][0]) === String(code)) {
-        sh.getRange(i + 2, cSteps).setValue(done.length + "/6: " + done.join(", "));
-        const st = String(sh.getRange(i + 2, cStatus).getValue());
-        if (["Invited", "Checklist in progress", ""].indexOf(st) > -1) sh.getRange(i + 2, cStatus).setValue(left.count ? "Checklist in progress" : "Checklist done");
+        sh.getRange(i + HR + 1, cSteps).setValue(done.length + "/6: " + done.join(", "));
+        const st = String(sh.getRange(i + HR + 1, cStatus).getValue());
+        if (["Invited", "Checklist in progress", ""].indexOf(st) > -1) sh.getRange(i + HR + 1, cStatus).setValue(left.count ? "Checklist in progress" : "Checklist done");
         break;
       }
     }
@@ -200,6 +238,7 @@ function doGet(e) {
 
 // ---------------------------------------------------------------- team menu in the sheet
 function onOpen() {
+  try { setupTabs(); } catch (err) { console.error(err); }
   try { buildGuide(false); } catch (err) { console.error(err); }
   SpreadsheetApp.getUi().createMenu("Open Palms")
     .addItem("How to use this sheet", "showGuide")
@@ -219,7 +258,7 @@ function selectedVendorRows() {
   if (sh.getName() !== "Vendors") { ui.alert("Go to the Vendors tab and select the vendors' rows first."); return null; }
   const rows = [];
   sh.getActiveRangeList().getRanges().forEach(function (rg) {
-    for (let r = rg.getRow(); r < rg.getRow() + rg.getNumRows(); r++) if (r > 1 && rows.indexOf(r) < 0) rows.push(r);
+    for (let r = rg.getRow(); r < rg.getRow() + rg.getNumRows(); r++) if (r > HR && rows.indexOf(r) < 0) rows.push(r);
   });
   if (!rows.length) { ui.alert("Select at least one vendor row (not the header)."); return null; }
   return { sh: sh, rows: rows };
@@ -284,10 +323,10 @@ function declineVendors() {
 
 function remindVendors() {
   const sh = SpreadsheetApp.getActive().getSheetByName("Vendors"), ui = SpreadsheetApp.getUi();
-  if (!sh || sh.getLastRow() < 2) { ui.alert("No vendors yet."); return; }
+  if (!sh || sh.getLastRow() <= HR) { ui.alert("No vendors yet."); return; }
   const cCode = col(sh, "Vendor code"), cStatus = col(sh, "Status");
   const due = [];
-  for (let r = 2; r <= sh.getLastRow(); r++) {
+  for (let r = HR + 1; r <= sh.getLastRow(); r++) {
     const st = String(sh.getRange(r, cStatus).getValue()), code = String(sh.getRange(r, cCode).getValue());
     if (code && (st === "Invited" || st === "Checklist in progress")) {
       const left = missingList(stepsDone(code));
@@ -393,7 +432,7 @@ const GUIDE_ROWS = [
   ["YOU: Open Palms menu > Remind vendors with missing steps. It lists who gets one before sending."],
   [""],
   ["# Please don't"],
-  ["Rename tabs or change row 1 headers: the website writes to them by name."],
+  ["Rename tabs or change the column headers: the website writes to them by name."],
   ["Delete or edit Vendor code or Portal link: they tie each vendor to their steps."],
   [""],
   ["# Good to know"],
