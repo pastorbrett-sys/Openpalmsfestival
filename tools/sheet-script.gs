@@ -110,6 +110,10 @@ function doPost(e) {
     p.instagram_or_whatsapp = [[["phone", "Phone"], ["whatsapp", "WhatsApp"], ["zalo", "Zalo"], ["instagram", "Instagram"]]
       .filter(function (f) { return first(f[0]); }).map(function (f) { return f[1] + ": " + first(f[0]); }).join("\n")];
   }
+  if (tab === "Vendors" && p.dietary && p.dietary.length) {
+    // Dietary options share the "What they sell" column.
+    p.category = [first("category") + " · " + p.dietary.join(", ")];
+  }
   if (tab === "Vendors" && !(p.link || [""])[0]) {
     // Vendor socials arrive as separate fields; they share one column in the sheet.
     p.link = [["facebook", "tiktok", "instagram", "website"].filter(function (k) { return (p[k] || [""])[0]; })
