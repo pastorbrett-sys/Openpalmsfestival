@@ -335,7 +335,7 @@ document.querySelectorAll('.op-menu a').forEach(function(a){a.addEventListener('
     if(!img||!hdr) return;
     if(window.innerWidth<=900){ img.style.marginTop=""; return; }
     var h=hdr.offsetHeight, ih=img.offsetWidth*1796/3200;
-    var target=h+(window.innerHeight-h)*0.47;          // a touch above true centre
+    var target=h+(window.innerHeight-h)*0.5;           // true vertical centre
     var mt=Math.min(0, target-(h+ih*BANNER));
     img.style.marginTop=Math.round(mt)+"px";
   }
