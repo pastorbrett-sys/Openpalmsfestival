@@ -257,7 +257,26 @@
   window.opLangVI = VI;
   window.opLang = current;
 
+  // Vietnamese accents sit above and below the letters, so the brand's rough-print warp
+  // gets a much lighter version in Vietnamese to keep them on their letters.
+  function addLightWarp() {
+    var ns = "http://www.w3.org/2000/svg";
+    var svg = document.createElementNS(ns, "svg");
+    svg.setAttribute("width", "0"); svg.setAttribute("height", "0");
+    svg.setAttribute("aria-hidden", "true"); svg.style.position = "absolute";
+    svg.innerHTML = '<filter id="op-rough-vi" x="-8%" y="-15%" width="116%" height="130%" color-interpolation-filters="sRGB">' +
+      '<feTurbulence type="fractalNoise" baseFrequency="0.004 0.012" numOctaves="1" seed="7" result="t"></feTurbulence>' +
+      '<feGaussianBlur in="t" stdDeviation="10" result="n"></feGaussianBlur>' +
+      '<feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap></filter>';
+    document.body.appendChild(svg);
+    var st = document.createElement("style");
+    st.textContent = 'html[lang="vi"] [style*="op-rough"]{filter:url(#op-rough-vi) !important}' +
+      'html[lang="vi"] h1,html[lang="vi"] h2{line-height:1.12 !important}';
+    document.head.appendChild(st);
+  }
+
   function init() {
+    addLightWarp();
     collect();
     document.querySelectorAll(".op-lang").forEach(function (b) {
       b.addEventListener("click", function () {

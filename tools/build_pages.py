@@ -116,9 +116,10 @@ input:focus,select:focus,textarea:focus{{outline:3px solid #FF4F93;outline-offse
 </head>
 <body>
 <svg aria-hidden="true" width="0" height="0" style="position: absolute">
-<filter id="op-rough" x="-5%" y="-10%" width="110%" height="120%">
-<feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4" result="n"></feTurbulence>
-<feDisplacementMap in="SourceGraphic" in2="n" scale="5"></feDisplacementMap>
+<filter id="op-rough" x="-8%" y="-15%" width="116%" height="130%" color-interpolation-filters="sRGB">
+<feTurbulence type="fractalNoise" baseFrequency="0.004 0.012" numOctaves="1" seed="7" result="t"></feTurbulence>
+<feGaussianBlur in="t" stdDeviation="10" result="n"></feGaussianBlur>
+<feDisplacementMap in="SourceGraphic" in2="n" scale="7" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap>
 </filter>
 </svg>
 <header style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 5%">
