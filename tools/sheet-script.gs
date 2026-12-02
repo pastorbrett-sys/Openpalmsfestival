@@ -133,6 +133,7 @@ function doPost(e) {
     }));
     sheet.appendRow(row);
     if (tab === "Vendors") { try { afterApplication(p); } catch (err) { console.error(err); } }
+    if (tab === "Sponsors") { try { afterSponsor(p); } catch (err) { console.error(err); } }
   } finally {
     lock.releaseLock();
   }
@@ -504,4 +505,21 @@ function buildGuide(force) {
 function showGuide() {
   const sh = buildGuide(false);
   SpreadsheetApp.getActive().setActiveSheet(sh);
+}
+
+// Sponsors get a confirmation with the package they picked.
+function afterSponsor(p) {
+  const v = function (k) { return String((p[k] || [""])[0] || ""); };
+  const items = v("interest").split(",").map(function (x) { return x.trim(); }).filter(String);
+  const list = items.length ? "<ul>" + items.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>" : "";
+  const name = esc(v("name")), co = esc(v("company"));
+  send(v("email"), "Open Palms: đã nhận gói tài trợ / we've got your sponsorship package",
+    "<p>Chào " + name + ",</p><p>Cảm ơn " + co + " đã quan tâm đồng hành cùng Open Palms Đà Nẵng." +
+    (items.length ? " Đây là những vị trí bạn đã chọn:</p>" + list : "</p>") +
+    "<p>Chúng tôi sẽ phản hồi trong vòng 2 ngày làm việc với báo giá và lịch trao đổi. Muốn thêm hoặc bớt vị trí? Chỉ cần trả lời email này.</p>" +
+    btn(SITE + "sponsors.html?lang=vi", "Xem lại các vị trí tài trợ"),
+    "<p>Hi " + name + ",</p><p>Thank you for your interest in partnering with Open Palms Da Nang" + (co ? ", and " + co : "") + "." +
+    (items.length ? " Here's what you picked:</p>" + list : "</p>") +
+    "<p>We'll get back to you within 2 business days with pricing and a time to talk. Want to add or change something? Just reply to this email.</p>" +
+    btn(SITE + "sponsors.html", "See all sponsorship options"));
 }
