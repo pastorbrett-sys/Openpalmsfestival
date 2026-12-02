@@ -185,6 +185,7 @@
     "Apply to volunteer": "Đăng ký tình nguyện"
   };
 
+  if (window.OP_VI_EXTRA) for (var k in window.OP_VI_EXTRA) VI[k] = window.OP_VI_EXTRA[k];
   var KEY = "op-lang";
   var ATTRS = ["placeholder", "alt", "aria-label", "title"];
   var SKIP = { SCRIPT: 1, STYLE: 1, NOSCRIPT: 1 };

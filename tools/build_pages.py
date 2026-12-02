@@ -177,6 +177,7 @@ def build(slug, p):
     open(os.path.join(ROOT, f"{slug}.html"), "w").write("\n".join(out))
 
 
-for slug, p in PAGES.items():
-    build(slug, p)
-print("built", list(PAGES))
+if __name__ == "__main__":
+    for slug, p in PAGES.items():
+        build(slug, p)
+    print("built", list(PAGES))
