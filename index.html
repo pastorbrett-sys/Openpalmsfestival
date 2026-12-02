@@ -173,7 +173,7 @@ a{color:#161412}a:hover{color:#B3134F}
 <h2 style="margin: 0; flex: 1 1 420px; font-family: 'Oswald', 'Arial Narrow', sans-serif; font-weight: 700; font-size: clamp(36px, 5vw, 72px); line-height: 1.03; text-transform: uppercase; filter: url(#op-rough)">One path from the gate to the sea.</h2>
 <p style="margin: 0; flex: 1 1 340px; max-width: 460px; font-size: 20px">Walk in from the road, top up your wristband, and follow one wide path. The stage, the bars, the food and the Prayer Pavilion all branch off it.</p>
 </div>
-<a href="assets/grounds.webp" style="display: block; margin-top: 44px; transform: rotate(-.8deg)">
+<a class="op-zoom" href="assets/grounds.webp" style="display: block; cursor: zoom-in; margin-top: 44px; transform: rotate(-.8deg)">
 <img src="assets/grounds.webp" alt="Concept map of the festival grounds: entrance and wristbands, welcome plaza, main stage and crowd field, bars, food market, second stage on the beach, and the Prayer Pavilion in a quiet garden." style="display: block; width: 100%; height: auto">
 </a>
 <p style="margin: 18px 0 0; font-size: 15px; color: #D8D0BF">Concept sketch, not to scale. No venue is chosen yet. Select the map to open it full size.</p>
@@ -190,7 +190,7 @@ a{color:#161412}a:hover{color:#B3134F}
 <li>Designed with advice from each faith it serves.</li>
 </ul>
 </div>
-<a href="assets/pavilion.webp" style="display: block; margin-top: 44px; transform: rotate(.7deg); box-shadow: 10px 12px 0 rgba(22,20,18,.14)">
+<a class="op-zoom" href="assets/pavilion.webp" style="display: block; cursor: zoom-in; margin-top: 44px; transform: rotate(.7deg); box-shadow: 10px 12px 0 rgba(22,20,18,.14)">
 <img src="assets/pavilion.webp" alt="Layout of the shared Prayer Pavilion: prayer mats facing Mecca, chairs facing Jerusalem, an open center, and curtained bays for the Buddha statue, the Hindu statue and the cross." style="display: block; width: 100%; height: auto">
 </a>
 <p style="margin: 18px 0 0; font-size: 15px; color: #4A443E">Draft layout. Details are being checked with an adviser from each faith.</p>
@@ -320,5 +320,26 @@ a{color:#161412}a:hover{color:#B3134F}
 document.querySelectorAll('.op-menu a').forEach(function(a){a.addEventListener('click',function(){var d=a.closest('details');if(d)d.open=false;});});
 </script>
 <script src="assets/sheet.js"></script>
+<style>@media (orientation: portrait) and (max-width: 700px){#op-lightbox-img{max-width:none !important;max-height:none !important;width:calc(100vh - 80px) !important;height:auto !important;transform:rotate(90deg)}}</style>
+<div id="op-lightbox" role="dialog" aria-modal="true" aria-label="Full-size image" style="position: fixed; inset: 0; z-index: 1000; background: #161412; display: none; align-items: center; justify-content: center; padding: 0; box-sizing: border-box; overflow: hidden">
+<button type="button" id="op-lightbox-close" aria-label="Close" style="position: absolute; z-index: 2; top: 8px; right: 8px; width: 48px; height: 48px; border: 0; background: #F1EADB; color: #161412; font: 700 28px/1 'Oswald', 'Arial Narrow', sans-serif; cursor: pointer">&times;</button>
+<img id="op-lightbox-img" alt="" style="display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain">
+</div>
+<script>
+(function(){
+  var box=document.getElementById("op-lightbox"), img=document.getElementById("op-lightbox-img"), last=null;
+  function close(){ box.style.display="none"; img.removeAttribute("src"); document.body.style.overflow=""; if(last) last.focus(); }
+  document.querySelectorAll("a.op-zoom").forEach(function(a){
+    a.addEventListener("click",function(e){
+      e.preventDefault(); last=a;
+      var i=a.querySelector("img"); img.src=a.getAttribute("href"); img.alt=i?i.alt:"";
+      box.style.display="flex"; document.body.style.overflow="hidden";
+      document.getElementById("op-lightbox-close").focus();
+    });
+  });
+  box.addEventListener("click",function(e){ if(e.target!==img) close(); });
+  document.addEventListener("keydown",function(e){ if(e.key==="Escape"&&box.style.display==="flex") close(); });
+})();
+</script>
 </body>
 </html>
