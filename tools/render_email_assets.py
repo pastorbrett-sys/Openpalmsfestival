@@ -18,6 +18,8 @@ TEXT = {
     "step2": ("Your point person reaches out", "Người phụ trách liên hệ bạn", 19, "step"),
     "step3": ("We talk, you lock it in", "Trao đổi và chốt gói", 19, "step"),
     "button": ("See all placements", "Xem tất cả vị trí", 18, "button"),
+    "submitted": ("Package submitted!", "Đã gửi gói!", 17, "button"),
+    "received": ("Enquiry received!", "Đã nhận yêu cầu!", 17, "button"),
 }
 for _, _, items in GROUPS:
     for key, name, *_ in items:
