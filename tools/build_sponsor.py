@@ -155,7 +155,7 @@ def build():
         F("text", "website", ("Website", "Website"), False, ("company.com", "congty.com")),
         F("textarea", "message", ("Anything else", "Ghi chú khác"), False, ("Budget range, timing, ideas for your activation, or something you don’t see above.", "Ngân sách dự kiến, thời gian, ý tưởng hoạt động, hoặc điều bạn không thấy ở trên.")),
     ])
-    o.append(f'<div style="flex: 1 1 100%; margin-top: 8px"><button type="submit" style="height: 56px; padding: 0 28px; border: 0; background: {INK}; color: {PAPER}; font-family: {OSW}; font-weight: 700; font-size: 20px; letter-spacing: 3px; text-transform: uppercase; cursor: pointer; transform: rotate(-1deg)">{t("Send my package", "Gửi gói của tôi")}</button></div>')
+    o.append(f'<div style="flex: 1 1 100%; margin-top: 8px"><button type="submit" style="height: 56px; padding: 0 28px; border: 0; background: {INK}; color: {PAPER}; font-family: {OSW}; font-weight: 700; font-size: 20px; letter-spacing: 3px; text-transform: uppercase; cursor: pointer; transform: rotate(-1deg)">{t("Send my package", "Gửi gói của tôi")}</button><p id="op-form-msg" role="alert" style="display: none; margin: 14px 0 0; font-weight: 700; background: {YEL}; border: 3px solid {INK}; padding: 10px 14px"></p></div>')
     o.append("</form></section>")
     o.append(f'<div id="op-bar" role="status"><span><b id="op-count">0</b> <span id="op-count-word">{t("picked", "đã chọn")}</span></span><a href="#op-package">{t("Review package", "Xem gói")} &rarr;</a></div>')
     t("Remove", "Bỏ")
@@ -192,7 +192,19 @@ def build():
   if(pick) pick.split(",").forEach(function(k){var b=document.querySelector('.op-item[data-key="'+k+'"]'); if(b&&!b.disabled){b.click();}});
   document.addEventListener("op-lang",render);
   var lf=document.getElementById("op-lang-field"), sb=document.querySelector('#op-package button[type=submit]');
-  if(sb) sb.addEventListener("click",function(){lf.value=vi()?"vi":"en";});
+  var msg=document.getElementById("op-form-msg"), form=document.querySelector("#op-package form");
+  if(sb) sb.addEventListener("click",function(ev){
+    lf.value=vi()?"vi":"en";
+    var bad=[].slice.call(form.querySelectorAll("input,textarea,select")).filter(function(el){return el.willValidate&&!el.checkValidity();});
+    if(bad.length){
+      ev.preventDefault();
+      var names=bad.map(function(el){var l=form.querySelector('label[for="'+el.id+'"]');return l?l.firstChild.textContent.trim().toLowerCase():el.name;});
+      msg.textContent=(vi()?"Vui lòng điền: ":"Please fill in: ")+names.join(", ")+".";
+      msg.style.display="block";
+      bad.forEach(function(el){el.style.outline="3px solid #FF4F93";el.addEventListener("input",function(){el.style.outline="";},{once:true});});
+      bad[0].scrollIntoView({behavior:"smooth",block:"center"}); setTimeout(function(){bad[0].focus();},300);
+    } else { msg.style.display="none"; }
+  });
   render();
 })();
 </script>""")
