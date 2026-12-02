@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sponsors | Open Palms Festival</title>
-<meta name="description" content="Put your name behind three days that show peace is possible. Stages, the Prayer Pavilion, water stations and the welcome plaza can all carry a partner. Tell us who you are and we’ll send the sponsor deck.">
+<meta name="description" content="Build your own Open Palms sponsorship: pick the placements you want and send us your package.">
 <meta property="og:title" content="Sponsors | Open Palms Festival">
 <meta property="og:image" content="https://openpalmsfestival.com/assets/hero.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,6 +15,28 @@ body{margin:0;background:#F1EADB;color:#161412;font-family:'Public Sans',Arial,s
 a{color:#161412}a:hover{color:#B3134F}
 input:focus,select:focus,textarea:focus{outline:3px solid var(--op-focus,#4FA9E3);outline-offset:2px}
 @media (max-width:700px){.op-long{display:none}.op-hdr-logo{height:30px !important}.op-hdr-right{gap:12px !important}#op-back{font-size:14px !important;letter-spacing:1px !important}.op-form{padding:22px !important}.op-band{padding-top:48px !important}}
+</style>
+<style>.op-sec{max-width:1000px;margin:0 auto;padding:72px 5% 0}.op-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}.op-list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px}.op-list li{padding-left:28px;position:relative}.op-list li:before{content:'';position:absolute;left:0;top:.55em;width:12px;height:12px;background:#161412;transform:rotate(45deg)}@media (max-width:700px){.op-sec{padding-top:56px}}</style>
+<style>
+.op-items{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}
+.op-items.op-big{grid-template-columns:repeat(auto-fill,minmax(360px,1fr))}
+.op-item{position:relative;text-align:left;display:flex;flex-direction:column;gap:10px;padding:22px 22px 20px;border:3px solid #161412;background:#F1EADB;color:#161412;font:inherit;cursor:pointer;transition:transform .12s ease,box-shadow .12s ease,background .12s ease}
+.op-item:hover{transform:translate(-2px,-2px);box-shadow:5px 6px 0 #161412}
+.op-item[aria-pressed="true"]{background:var(--c);box-shadow:5px 6px 0 #161412;transform:rotate(-.6deg)}
+.op-item[disabled]{opacity:.45;cursor:not-allowed;box-shadow:none;transform:none}
+.op-tick{position:absolute;top:16px;right:16px;width:30px;height:30px;border:3px solid #161412;background:#F1EADB;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px}
+.op-item[aria-pressed="true"] .op-tick{background:#161412;color:#F1EADB}
+.op-name{font-family:'Oswald','Arial Narrow',sans-serif;font-weight:700;font-size:24px;line-height:1.1;text-transform:uppercase;padding-right:40px}
+.op-meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:auto;padding-top:6px;font-family:'Oswald','Arial Narrow',sans-serif;font-weight:600;font-size:14px;letter-spacing:2px;text-transform:uppercase}
+.op-chip{border:2px solid #161412;padding:2px 8px;background:#F1EADB}
+.op-flag{padding:3px 9px;color:#F1EADB}
+#op-bar{position:fixed;left:50%;bottom:18px;transform:translate(-50%,140%);transition:transform .25s ease;z-index:20;display:flex;gap:16px;align-items:center;background:#161412;color:#F1EADB;padding:12px 14px 12px 22px;box-shadow:0 8px 0 rgba(22,20,18,.18);max-width:calc(100% - 32px);box-sizing:border-box}
+#op-bar.on{transform:translate(-50%,0)}
+#op-bar a{background:#FFD23F;color:#161412;text-decoration:none;font-family:'Oswald','Arial Narrow',sans-serif;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:10px 16px;white-space:nowrap}
+.op-picked{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.op-picked li{display:flex;justify-content:space-between;gap:12px;align-items:center;border-bottom:2px dashed #161412;padding:8px 0}
+.op-picked button{border:0;background:none;font:inherit;text-decoration:underline;cursor:pointer;color:#161412}
+@media (max-width:700px){.op-items.op-big{grid-template-columns:1fr}#op-bar{width:calc(100% - 32px);justify-content:space-between}}
 </style>
 </head>
 <body>
@@ -36,33 +58,335 @@ input:focus,select:focus,textarea:focus{outline:3px solid var(--op-focus,#4FA9E3
 
 <main>
 <section class="op-band" style="background: #1FB8A6; padding: 72px 5% 120px; clip-path: polygon(0 0, 100% 0, 100% 94%, 84% 100%, 61% 96%, 38% 100%, 17% 96%, 0 99%)">
-<div style="max-width: 1000px; margin: 0 auto">
-<p style="display: inline-block; margin: 0 0 20px; background: #161412; color: #F1EADB; font-family: 'Oswald', 'Arial Narrow', sans-serif; font-weight: 600; font-size: 15px; letter-spacing: 3px; padding: 5px 12px; text-transform: uppercase">Sponsors</p>
-<h1 style="margin: 0; font-family: 'Oswald', 'Arial Narrow', sans-serif; font-weight: 700; font-size: clamp(44px, 8vw, 112px); line-height: 1; text-transform: uppercase; filter: url(#op-rough)">Back the weekend.</h1>
-<p style="margin: 24px 0 0; max-width: 640px; font-size: 21px">Put your name behind three days that show peace is possible. Stages, the Prayer Pavilion, water stations and the welcome plaza can all carry a partner. Tell us who you are and we’ll send the sponsor deck.</p>
-</div>
+<div style="max-width: 1000px; margin: 0 auto"><p style="display: inline-block; margin: 0 0 20px; background: #161412; color: #F1EADB; font-family: 'Oswald', 'Arial Narrow', sans-serif; font-weight: 600; font-size: 15px; letter-spacing: 3px; padding: 5px 12px; text-transform: uppercase">Sponsors</p><h1 style="margin: 0; font-family: 'Oswald', 'Arial Narrow', sans-serif; font-weight: 700; font-size: clamp(44px, 8vw, 104px); line-height: 1; text-transform: uppercase; filter: url(#op-rough)">Build your partnership.</h1><p style="margin: 24px 0 0; max-width: 660px; font-size: 21px">No fixed tiers. Pick exactly the placements you want, send us your package, and we’ll come back with pricing and a call.</p></div>
 </section>
-<section style="max-width: 1000px; margin: -64px auto 0; padding: 0 5% 104px; position: relative">
+<section style="max-width: 1000px; margin: -64px auto 0; padding: 0 5%; position: relative"><div class="op-grid">
+<div style="background: #F1EADB; border: 3px solid #161412; padding: 24px 26px; transform: rotate(-.8deg)"><p style="margin: 0 0 8px; font-family: 'Oswald', 'Arial Narrow', sans-serif; font-weight: 700; font-size: 24px; line-height: 1.15; text-transform: uppercase">A first of its kind</p><p style="margin: 0">A music festival for peace between religions. A story people share.</p></div>
+<div style="background: #F1EADB; border: 3px solid #161412; padding: 24px 26px; transform: rotate(.6deg)"><p style="margin: 0 0 8px; font-family: 'Oswald', 'Arial Narrow', sans-serif; font-weight: 700; font-size: 24px; line-height: 1.15; text-transform: uppercase">Three cities</p><p style="margin: 0">Da Nang first, then Abu Dhabi and the Holy Land. Grow with us from day one.</p></div>
+<div style="background: #F1EADB; border: 3px solid #161412; padding: 24px 26px; transform: rotate(-.4deg)"><p style="margin: 0 0 8px; font-family: 'Oswald', 'Arial Narrow', sans-serif; font-weight: 700; font-size: 24px; line-height: 1.15; text-transform: uppercase">In writing</p><p style="margin: 0">Every placement you choose is listed in your agreement. You know exactly what you get.</p></div>
+</div></section>
+<section class="op-sec"><ol style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px">
+<li style="display: flex; gap: 16px; align-items: flex-start"><span style="flex: 0 0 48px; height: 48px; display: flex; align-items: center; justify-content: center; background: #FF4F93; border: 3px solid #161412; font-family: 'Oswald', 'Arial Narrow', sans-serif; font-weight: 700; font-size: 22px; transform: rotate(-2deg)">1</span><div><p style="margin: 0 0 8px; font-family: 'Oswald', 'Arial Narrow', sans-serif; font-weight: 700; font-size: 24px; line-height: 1.15; text-transform: uppercase; margin-bottom: 2px">Pick</p><p style="margin: 0">Tap the placements you want. Mix and match.</p></div></li>
+<li style="display: flex; gap: 16px; align-items: flex-start"><span style="flex: 0 0 48px; height: 48px; display: flex; align-items: center; justify-content: center; background: #FFD23F; border: 3px solid #161412; font-family: 'Oswald', 'Arial Narrow', sans-serif; font-weight: 700; font-size: 22px; transform: rotate(2deg)">2</span><div><p style="margin: 0 0 8px; font-family: 'Oswald', 'Arial Narrow', sans-serif; font-weight: 700; font-size: 24px; line-height: 1.15; text-transform: uppercase; margin-bottom: 2px">Send</p><p style="margin: 0">Add your details and send us your package.</p></div></li>
+<li style="display: flex; gap: 16px; align-items: flex-start"><span style="flex: 0 0 48px; height: 48px; display: flex; align-items: center; justify-content: center; background: #4FA9E3; border: 3px solid #161412; font-family: 'Oswald', 'Arial Narrow', sans-serif; font-weight: 700; font-size: 22px; transform: rotate(-2deg)">3</span><div><p style="margin: 0 0 8px; font-family: 'Oswald', 'Arial Narrow', sans-serif; font-weight: 700; font-size: 24px; line-height: 1.15; text-transform: uppercase; margin-bottom: 2px">Talk</p><p style="margin: 0">We reply within 2 business days with pricing and a call.</p></div></li>
+</ol></section>
+<section class="op-sec"><h2 style="margin: 0 0 24px; font-family: 'Oswald', 'Arial Narrow', sans-serif; font-weight: 700; font-size: clamp(34px, 4.6vw, 60px); line-height: 1.04; text-transform: uppercase; filter: url(#op-rough)">Headline partnerships</h2><div class="op-items op-big">
+<button type="button" class="op-item" data-key="tour-title" data-en="Tour title partner" aria-pressed="false" style="--c: #FFD23F"><span class="op-tick" aria-hidden="true"></span><span class="op-name">Tour title partner</span><span>Your name on Open Palms in all three cities: Da Nang, Abu Dhabi and the Holy Land.</span><span class="op-meta"><span class="op-chip">Only 1</span><span>Price on request</span></span></button>
+<button type="button" class="op-item" data-key="presenting" data-en="Da Nang presenting partner" aria-pressed="false" style="--c: #FFD23F"><span class="op-tick" aria-hidden="true"></span><span class="op-name">Da Nang presenting partner</span><span>“Open Palms Da Nang, presented by you.” On every stage, wristband, post and page.</span><span class="op-meta"><span class="op-chip">Only 1</span><span>Price on request</span></span></button>
+</div></section>
+<section class="op-sec"><h2 style="margin: 0 0 24px; font-family: 'Oswald', 'Arial Narrow', sans-serif; font-weight: 700; font-size: clamp(34px, 4.6vw, 60px); line-height: 1.04; text-transform: uppercase; filter: url(#op-rough)">On the grounds</h2><div class="op-items">
+<button type="button" class="op-item" data-key="stage" data-en="Stage naming" aria-pressed="false" style="--c: #1FB8A6"><span class="op-tick" aria-hidden="true"></span><span class="op-name">Stage naming</span><span>A stage carries your name all weekend, on screens, signs and the lineup.</span><span class="op-meta"><span class="op-chip">3 stages</span><span>Price on request</span></span></button>
+<button type="button" class="op-item" data-key="pavilion" data-en="Prayer Pavilion partner" aria-pressed="false" style="--c: #1FB8A6"><span class="op-tick" aria-hidden="true"></span><span class="op-name">Prayer Pavilion partner</span><span>For mission-aligned partners. Quiet, respectful recognition at the heart of the grounds.</span><span class="op-meta"><span class="op-chip">Only 1</span><span>Price on request</span></span></button>
+<button type="button" class="op-item" data-key="arch" data-en="Entrance arch" aria-pressed="false" style="--c: #1FB8A6"><span class="op-tick" aria-hidden="true"></span><span class="op-name">Entrance arch</span><span>Every guest walks under your name, every day. The most photographed spot on site.</span><span class="op-meta"><span class="op-chip">Only 1</span><span>Price on request</span></span></button>
+<button type="button" class="op-item" data-key="wristbands" data-en="Wristbands" aria-pressed="false" style="--c: #1FB8A6"><span class="op-tick" aria-hidden="true"></span><span class="op-name">Wristbands</span><span>Your logo on every guest’s wrist, all weekend.</span><span class="op-meta"><span class="op-chip">Only 1</span><span>Price on request</span></span></button>
+<button type="button" class="op-item" data-key="water" data-en="Water stations" aria-pressed="false" style="--c: #1FB8A6"><span class="op-tick" aria-hidden="true"></span><span class="op-name">Water stations</span><span>Free water for every guest, under your name.</span><span class="op-meta"><span class="op-chip">All stations</span><span>Price on request</span></span></button>
+<button type="button" class="op-item" data-key="shade" data-en="Shade and cooling zones" aria-pressed="false" style="--c: #1FB8A6"><span class="op-tick" aria-hidden="true"></span><span class="op-name">Shade and cooling zones</span><span>Shelter from the Da Nang sun, under your name.</span><span class="op-meta"><span class="op-chip">2 zones</span><span>Price on request</span></span></button>
+<button type="button" class="op-item" data-key="charging" data-en="Phone charging tent" aria-pressed="false" style="--c: #1FB8A6"><span class="op-tick" aria-hidden="true"></span><span class="op-name">Phone charging tent</span><span>Where everyone goes when their battery dies. Your brand, your hosts.</span><span class="op-meta"><span class="op-chip">Only 1</span><span>Price on request</span></span></button>
+<button type="button" class="op-item" data-key="booth" data-en="Activation booth" aria-pressed="false" style="--c: #1FB8A6"><span class="op-tick" aria-hidden="true"></span><span class="op-name">Activation booth</span><span>Your own space to sample, demo and meet thousands of guests.</span><span class="op-meta"><span class="op-chip">6–10 spaces</span><span>Price on request</span></span></button>
+<button type="button" class="op-item" data-key="screen" data-en="Stage screen spot" aria-pressed="false" style="--c: #1FB8A6"><span class="op-tick" aria-hidden="true"></span><span class="op-name">Stage screen spot</span><span>Your spot on the big screens between sets.</span><span class="op-meta"><span class="op-chip">5 spots</span><span>Price on request</span></span></button>
+</div></section>
+<section class="op-sec"><h2 style="margin: 0 0 24px; font-family: 'Oswald', 'Arial Narrow', sans-serif; font-weight: 700; font-size: clamp(34px, 4.6vw, 60px); line-height: 1.04; text-transform: uppercase; filter: url(#op-rough)">Moments and content</h2><div class="op-items">
+<button type="button" class="op-item" data-key="sunset" data-en="Sunset moment" aria-pressed="false" style="--c: #FF4F93"><span class="op-tick" aria-hidden="true"></span><span class="op-name">Sunset moment</span><span>Each evening the music pauses for the sunset, brought to you by you.</span><span class="op-meta"><span class="op-chip">3: one each day</span><span>Price on request</span></span></button>
+<button type="button" class="op-item" data-key="interviews" data-en="Artist interview series" aria-pressed="false" style="--c: #FF4F93"><span class="op-tick" aria-hidden="true"></span><span class="op-name">Artist interview series</span><span>Our artists on faith, music and peace. Your name opens every episode.</span><span class="op-meta"><span class="op-chip">1 series</span><span>Price on request</span></span></button>
+</div></section>
+<section class="op-sec"><h2 style="margin: 0 0 24px; font-family: 'Oswald', 'Arial Narrow', sans-serif; font-weight: 700; font-size: clamp(34px, 4.6vw, 60px); line-height: 1.04; text-transform: uppercase; filter: url(#op-rough)">Online</h2><div class="op-items">
+<button type="button" class="op-item" data-key="social" data-en="Social post bundle" aria-pressed="false" style="--c: #4FA9E3"><span class="op-tick" aria-hidden="true"></span><span class="op-name">Social post bundle</span><span>Posts and stories about you on Open Palms channels.</span><span class="op-meta"><span class="op-chip">10 bundles</span><span>Price on request</span></span></button>
+<button type="button" class="op-item" data-key="web" data-en="Website and newsletter" aria-pressed="false" style="--c: #4FA9E3"><span class="op-tick" aria-hidden="true"></span><span class="op-name">Website and newsletter</span><span>Your logo on our site and in every email to our list.</span><span class="op-meta"><span class="op-chip">Open</span><span>Price on request</span></span></button>
+<button type="button" class="op-item" data-key="wall" data-en="Sponsor wall" aria-pressed="false" style="--c: #4FA9E3"><span class="op-tick" aria-hidden="true"></span><span class="op-name">Sponsor wall</span><span>For local businesses: your name on the sponsor wall at the entrance.</span><span class="op-meta"><span class="op-chip">20 places</span><span>Price on request</span></span></button>
+</div></section>
+<section id="op-package" class="op-sec" style="padding-bottom: 120px"><h2 style="margin: 0 0 24px; font-family: 'Oswald', 'Arial Narrow', sans-serif; font-weight: 700; font-size: clamp(34px, 4.6vw, 60px); line-height: 1.04; text-transform: uppercase; filter: url(#op-rough)">Your package</h2>
 <form class="op-form" data-sheet="Sponsors" action="https://formsubmit.co/festival@thetravelingchurch.com" method="POST" style="background: #F1EADB; border: 3px solid #161412; padding: 36px; display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
-<input type="hidden" name="_subject" value="New Open Palms sponsor enquiry">
-<input type="hidden" name="_next" value="http://openpalmsfestival.com/thanks.html?from=sponsor">
+<input type="hidden" name="_subject" value="New Open Palms sponsor package">
+<input type="hidden" name="_next" value="https://openpalmsfestival.com/thanks.html?from=sponsor">
 <input type="hidden" name="_captcha" value="false">
 <input type="hidden" name="_template" value="table">
 <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="display: none">
-<div style="flex: 1 1 240px; display: flex; flex-direction: column; gap: 6px"><label for="s-co" style="font-family: 'Oswald', 'Arial Narrow', sans-serif; font-weight: 600; font-size: 15px; letter-spacing: 2px; text-transform: uppercase">Company or organisation</label><input id="s-co" name="company" type="text" required style="box-sizing: border-box; width: 100%; height: 54px; padding: 0 14px; border: 3px solid #161412; background: #F1EADB; color: #161412; font: inherit"></div>
-<div style="flex: 1 1 240px; display: flex; flex-direction: column; gap: 6px"><label for="s-name" style="font-family: 'Oswald', 'Arial Narrow', sans-serif; font-weight: 600; font-size: 15px; letter-spacing: 2px; text-transform: uppercase">Your name</label><input id="s-name" name="name" type="text" required style="box-sizing: border-box; width: 100%; height: 54px; padding: 0 14px; border: 3px solid #161412; background: #F1EADB; color: #161412; font: inherit"></div>
-<div style="flex: 1 1 240px; display: flex; flex-direction: column; gap: 6px"><label for="s-email" style="font-family: 'Oswald', 'Arial Narrow', sans-serif; font-weight: 600; font-size: 15px; letter-spacing: 2px; text-transform: uppercase">Email</label><input id="s-email" name="email" type="email" required placeholder="you@company.com" style="box-sizing: border-box; width: 100%; height: 54px; padding: 0 14px; border: 3px solid #161412; background: #F1EADB; color: #161412; font: inherit"></div>
-<div style="flex: 1 1 240px; display: flex; flex-direction: column; gap: 6px"><label for="s-phone" style="font-family: 'Oswald', 'Arial Narrow', sans-serif; font-weight: 600; font-size: 15px; letter-spacing: 2px; text-transform: uppercase">Phone <span style="font-weight: 400; letter-spacing: 1px; text-transform: none">(optional)</span></label><input id="s-phone" name="phone" type="tel" placeholder="+84 …" style="box-sizing: border-box; width: 100%; height: 54px; padding: 0 14px; border: 3px solid #161412; background: #F1EADB; color: #161412; font: inherit"></div>
-<div style="flex: 1 1 240px; display: flex; flex-direction: column; gap: 6px"><label for="s-wa" style="font-family: 'Oswald', 'Arial Narrow', sans-serif; font-weight: 600; font-size: 15px; letter-spacing: 2px; text-transform: uppercase">WhatsApp (if different) <span style="font-weight: 400; letter-spacing: 1px; text-transform: none">(optional)</span></label><input id="s-wa" name="whatsapp" type="tel" placeholder="+84 …" style="box-sizing: border-box; width: 100%; height: 54px; padding: 0 14px; border: 3px solid #161412; background: #F1EADB; color: #161412; font: inherit"></div>
-<div style="flex: 1 1 240px; display: flex; flex-direction: column; gap: 6px"><label for="s-zalo" style="font-family: 'Oswald', 'Arial Narrow', sans-serif; font-weight: 600; font-size: 15px; letter-spacing: 2px; text-transform: uppercase">Zalo (if different) <span style="font-weight: 400; letter-spacing: 1px; text-transform: none">(optional)</span></label><input id="s-zalo" name="zalo" type="tel" placeholder="+84 …" style="box-sizing: border-box; width: 100%; height: 54px; padding: 0 14px; border: 3px solid #161412; background: #F1EADB; color: #161412; font: inherit"></div>
-<div style="flex: 1 1 240px; display: flex; flex-direction: column; gap: 6px"><label for="s-site" style="font-family: 'Oswald', 'Arial Narrow', sans-serif; font-weight: 600; font-size: 15px; letter-spacing: 2px; text-transform: uppercase">Website <span style="font-weight: 400; letter-spacing: 1px; text-transform: none">(optional)</span></label><input id="s-site" name="website" type="text" placeholder="company.com" style="box-sizing: border-box; width: 100%; height: 54px; padding: 0 14px; border: 3px solid #161412; background: #F1EADB; color: #161412; font: inherit"></div>
-<div style="flex: 1 1 240px; display: flex; flex-direction: column; gap: 6px"><label for="s-level" style="font-family: 'Oswald', 'Arial Narrow', sans-serif; font-weight: 600; font-size: 15px; letter-spacing: 2px; text-transform: uppercase">What interests you</label><select id="s-level" name="interest" required style="box-sizing: border-box; width: 100%; height: 54px; padding: 0 14px; border: 3px solid #161412; background: #F1EADB; color: #161412; font: inherit"><option value="">Choose one</option><option>Presenting partner</option><option>Stage partner</option><option>Prayer Pavilion partner</option><option>In-kind (product or services)</option><option>Not sure yet</option></select></div>
-<div style="flex: 1 1 100%; display: flex; flex-direction: column; gap: 6px"><label for="s-about" style="font-family: 'Oswald', 'Arial Narrow', sans-serif; font-weight: 600; font-size: 15px; letter-spacing: 2px; text-transform: uppercase">Anything else <span style="font-weight: 400; letter-spacing: 1px; text-transform: none">(optional)</span></label><textarea id="s-about" name="message" rows="4" placeholder="Budget range, timing, what you’d like to get out of it." style="box-sizing: border-box; width: 100%; padding: 12px 14px; border: 3px solid #161412; background: #F1EADB; color: #161412; font: inherit; resize: vertical"></textarea></div>
-<button type="submit" style="flex: 0 0 auto; height: 56px; padding: 0 28px; border: 0; background: #161412; color: #F1EADB; font-family: 'Oswald', 'Arial Narrow', sans-serif; font-weight: 700; font-size: 20px; letter-spacing: 3px; text-transform: uppercase; cursor: pointer; transform: rotate(-1deg)">Send enquiry</button>
-</form>
-</section>
+<input type="hidden" name="interest" id="op-interest" value="">
+<div style="flex: 1 1 100%"><p id="op-empty" style="margin: 0; font-weight: 600">Nothing picked yet. Tap the placements above, or just send your details and we’ll help you choose.</p><ul id="op-picked" class="op-picked"></ul></div>
+<p style="flex: 1 1 100%; margin: 12px 0 0; font-family: 'Oswald', 'Arial Narrow', sans-serif; font-weight: 700; font-size: 24px; text-transform: uppercase; border-top: 3px solid #161412; padding-top: 18px">Your details</p>
+<div style="flex: 1 1 240px; display: flex; flex-direction: column; gap: 6px"><label for="f-company" style="font-family: 'Oswald', 'Arial Narrow', sans-serif; font-weight: 600; font-size: 15px; letter-spacing: 2px; text-transform: uppercase">Company or organisation</label><input id="f-company" name="company" type="text" required style="box-sizing: border-box; width: 100%; height: 54px; padding: 0 14px; border: 3px solid #161412; background: #F1EADB; color: #161412; font: inherit"></div>
+<div style="flex: 1 1 240px; display: flex; flex-direction: column; gap: 6px"><label for="f-name" style="font-family: 'Oswald', 'Arial Narrow', sans-serif; font-weight: 600; font-size: 15px; letter-spacing: 2px; text-transform: uppercase">Your name</label><input id="f-name" name="name" type="text" required style="box-sizing: border-box; width: 100%; height: 54px; padding: 0 14px; border: 3px solid #161412; background: #F1EADB; color: #161412; font: inherit"></div>
+<div style="flex: 1 1 240px; display: flex; flex-direction: column; gap: 6px"><label for="f-email" style="font-family: 'Oswald', 'Arial Narrow', sans-serif; font-weight: 600; font-size: 15px; letter-spacing: 2px; text-transform: uppercase">Email</label><input id="f-email" name="email" type="email" required placeholder="you@company.com" style="box-sizing: border-box; width: 100%; height: 54px; padding: 0 14px; border: 3px solid #161412; background: #F1EADB; color: #161412; font: inherit"></div>
+<div style="flex: 1 1 240px; display: flex; flex-direction: column; gap: 6px"><label for="f-phone" style="font-family: 'Oswald', 'Arial Narrow', sans-serif; font-weight: 600; font-size: 15px; letter-spacing: 2px; text-transform: uppercase">Phone <span style="font-weight: 400; letter-spacing: 1px; text-transform: none">(optional)</span></label><input id="f-phone" name="phone" type="tel" placeholder="+84 …" style="box-sizing: border-box; width: 100%; height: 54px; padding: 0 14px; border: 3px solid #161412; background: #F1EADB; color: #161412; font: inherit"></div>
+<div style="flex: 1 1 240px; display: flex; flex-direction: column; gap: 6px"><label for="f-whatsapp" style="font-family: 'Oswald', 'Arial Narrow', sans-serif; font-weight: 600; font-size: 15px; letter-spacing: 2px; text-transform: uppercase">WhatsApp (if different) <span style="font-weight: 400; letter-spacing: 1px; text-transform: none">(optional)</span></label><input id="f-whatsapp" name="whatsapp" type="tel" placeholder="+84 …" style="box-sizing: border-box; width: 100%; height: 54px; padding: 0 14px; border: 3px solid #161412; background: #F1EADB; color: #161412; font: inherit"></div>
+<div style="flex: 1 1 240px; display: flex; flex-direction: column; gap: 6px"><label for="f-zalo" style="font-family: 'Oswald', 'Arial Narrow', sans-serif; font-weight: 600; font-size: 15px; letter-spacing: 2px; text-transform: uppercase">Zalo (if different) <span style="font-weight: 400; letter-spacing: 1px; text-transform: none">(optional)</span></label><input id="f-zalo" name="zalo" type="tel" placeholder="+84 …" style="box-sizing: border-box; width: 100%; height: 54px; padding: 0 14px; border: 3px solid #161412; background: #F1EADB; color: #161412; font: inherit"></div>
+<div style="flex: 1 1 240px; display: flex; flex-direction: column; gap: 6px"><label for="f-website" style="font-family: 'Oswald', 'Arial Narrow', sans-serif; font-weight: 600; font-size: 15px; letter-spacing: 2px; text-transform: uppercase">Website <span style="font-weight: 400; letter-spacing: 1px; text-transform: none">(optional)</span></label><input id="f-website" name="website" type="text" placeholder="company.com" style="box-sizing: border-box; width: 100%; height: 54px; padding: 0 14px; border: 3px solid #161412; background: #F1EADB; color: #161412; font: inherit"></div>
+<div style="flex: 1 1 100%; display: flex; flex-direction: column; gap: 6px"><label for="f-message" style="font-family: 'Oswald', 'Arial Narrow', sans-serif; font-weight: 600; font-size: 15px; letter-spacing: 2px; text-transform: uppercase">Anything else <span style="font-weight: 400; letter-spacing: 1px; text-transform: none">(optional)</span></label><textarea id="f-message" name="message" rows="5" placeholder="Budget range, timing, ideas for your activation, or something you don’t see above." style="box-sizing: border-box; width: 100%; padding: 12px 14px; border: 3px solid #161412; background: #F1EADB; color: #161412; font: inherit; resize: vertical"></textarea></div>
+<div style="flex: 1 1 100%; margin-top: 8px"><button type="submit" style="height: 56px; padding: 0 28px; border: 0; background: #161412; color: #F1EADB; font-family: 'Oswald', 'Arial Narrow', sans-serif; font-weight: 700; font-size: 20px; letter-spacing: 3px; text-transform: uppercase; cursor: pointer; transform: rotate(-1deg)">Send my package</button></div>
+</form></section>
+<div id="op-bar" role="status"><span><b id="op-count">0</b> <span id="op-count-word">picked</span></span><a href="#op-package">Review package &rarr;</a></div>
 </main>
+<script>
+(function(){
+  var items=[].slice.call(document.querySelectorAll(".op-item")), list=document.getElementById("op-picked"),
+      empty=document.getElementById("op-empty"), field=document.getElementById("op-interest"),
+      bar=document.getElementById("op-bar"), count=document.getElementById("op-count");
+  var vi=function(){return document.documentElement.lang==="vi";};
+  function render(){
+    var on=items.filter(function(b){return b.getAttribute("aria-pressed")==="true";});
+    field.value=on.map(function(b){return b.getAttribute("data-en");}).join(", ");
+    count.textContent=on.length; bar.classList.toggle("on",on.length>0);
+    empty.style.display=on.length?"none":"block";
+    list.innerHTML="";
+    on.forEach(function(b){
+      var li=document.createElement("li"), name=document.createElement("span"), rm=document.createElement("button");
+      name.textContent=b.querySelector(".op-name").textContent; name.style.fontWeight="600";
+      rm.type="button"; rm.textContent=vi()?"Bỏ":"Remove";
+      rm.addEventListener("click",function(){b.setAttribute("aria-pressed","false");b.querySelector(".op-tick").textContent="";render();});
+      li.appendChild(name); li.appendChild(rm); list.appendChild(li);
+    });
+  }
+  items.forEach(function(b){
+    b.addEventListener("click",function(){
+      var on=b.getAttribute("aria-pressed")!=="true";
+      b.setAttribute("aria-pressed",on?"true":"false");
+      b.querySelector(".op-tick").textContent=on?"\u2713":"";
+      render();
+    });
+  });
+  var pick=new URLSearchParams(location.search).get("pick");
+  if(pick) pick.split(",").forEach(function(k){var b=document.querySelector('.op-item[data-key="'+k+'"]'); if(b&&!b.disabled){b.click();}});
+  document.addEventListener("op-lang",render);
+  render();
+})();
+</script>
 <script src="assets/sheet.js?v=7"></script>
+<script>window.OP_VI_EXTRA = {
+"TBC": "Sẽ cập nhật",
+"Haven’t read it yet?": "Chưa đọc?",
+"Open the vendor pack first.": "Hãy mở cẩm nang gian hàng trước.",
+"It takes about five minutes.": "Chỉ mất khoảng năm phút.",
+"Your full name": "Họ tên đầy đủ",
+"Your role at the business": "Vai trò của bạn",
+"Owner, manager…": "Chủ, quản lý…",
+"Email": "Email",
+"you@example.com": "ban@vidu.com",
+"Phone": "Điện thoại",
+"+84 …": "+84 …",
+"WhatsApp (if different)": "WhatsApp (nếu khác)",
+"(optional)": "(không bắt buộc)",
+"Zalo (if different)": "Zalo (nếu khác)",
+"I agree that": "Tôi đồng ý rằng",
+"I’ve read the vendor pack.": "Tôi đã đọc cẩm nang gian hàng.",
+"I accept the booth fee, the share of sales and the payment deadlines in the vendor pack.": "Tôi chấp nhận phí gian hàng, phần trăm doanh thu và hạn thanh toán trong cẩm nang.",
+"My menu and prices will be approved before the festival, and I’ll only sell what’s approved.": "Thực đơn và giá của tôi sẽ được duyệt trước lễ hội, và tôi chỉ bán những món đã được duyệt.",
+"Every dish will be labeled: vegetarian, vegan, halal, kosher, contains pork, contains alcohol.": "Mọi món sẽ được ghi nhãn: chay, thuần chay, halal, kosher, có thịt heo, có cồn.",
+"All sales go through the Open Palms wristband system. No cash.": "Mọi giao dịch qua hệ thống vòng tay Open Palms. Không dùng tiền mặt.",
+"I’ll follow the food safety, fire and gas rules, and keep my documents valid through the festival.": "Tôi sẽ tuân thủ quy định an toàn thực phẩm, phòng cháy và gas, và giữ giấy tờ còn hiệu lực trong suốt lễ hội.",
+"No glass, no styrofoam, and I’ll leave my space clean.": "Không thủy tinh, không hộp xốp, và tôi sẽ giữ khu vực sạch sẽ.",
+"I understand the cancellation and deposit refund terms.": "Tôi hiểu điều kiện hủy và hoàn tiền cọc.",
+"Sign": "Ký tên",
+"Type your full name to sign": "Nhập họ tên đầy đủ để ký",
+"Typing your name here counts as your signature.": "Nhập tên tại đây được xem là chữ ký của bạn.",
+"Your name": "Tên của bạn",
+"Upload your menu": "Tải lên thực đơn",
+"A photo or PDF of your menu with prices. Up to 5 MB.": "Ảnh hoặc PDF thực đơn có giá. Tối đa 5 MB.",
+"Or type it here": "Hoặc nhập tại đây",
+"One item per line: name, price, labels. For example: Bánh mì chay, 35,000 VND, vegetarian": "Mỗi dòng một món: tên, giá, nhãn. Ví dụ: Bánh mì chay, 35.000 VND, chay",
+"Your budget item": "Món giá bình dân",
+"Name and price": "Tên và giá",
+"At least one item everyone can afford.": "Ít nhất một món ai cũng mua được.",
+"Price range": "Khoảng giá",
+"Lowest to highest, in VND": "Thấp nhất đến cao nhất, VND",
+"Your menu includes": "Thực đơn của bạn có",
+"Vegetarian": "Chay",
+"Vegan": "Thuần chay",
+"Halal": "Halal",
+"Kosher": "Kosher",
+"Contains pork": "Có thịt heo",
+"Contains alcohol": "Có cồn",
+"Gluten-free": "Không gluten",
+"Common allergens": "Chất gây dị ứng",
+"Peanuts, shellfish, dairy…": "Đậu phộng, hải sản có vỏ, sữa…",
+"Will you sell alcohol?": "Bạn có bán đồ uống có cồn không?",
+"Alcohol needs our approval and the right licence.": "Đồ uống có cồn cần được chấp thuận và có giấy phép phù hợp.",
+"Choose one": "Chọn một",
+"No": "Không",
+"Beer": "Bia",
+"Wine": "Rượu vang",
+"Spirits or cocktails": "Rượu mạnh hoặc cocktail",
+"Your packaging": "Bao bì",
+"No glass and no styrofoam.": "Không thủy tinh và không hộp xốp.",
+"Paper or card": "Giấy hoặc bìa",
+"Compostable": "Phân hủy sinh học",
+"Bamboo or leaf": "Tre hoặc lá",
+"Reusable": "Tái sử dụng",
+"Other": "Khác",
+"Anything else about your menu": "Ghi chú khác về thực đơn",
+"Business licence": "Giấy phép kinh doanh",
+"Upload your business licence": "Tải lên giấy phép kinh doanh",
+"Tax code (MST)": "Mã số thuế (MST)",
+"Food safety": "An toàn thực phẩm",
+"Upload your food safety certificate": "Tải lên giấy chứng nhận an toàn thực phẩm",
+"Only for food and drink vendors.": "Chỉ dành cho gian hàng ăn uống.",
+"Expiry date": "Ngày hết hạn",
+"Insurance": "Bảo hiểm",
+"Upload your insurance certificate": "Tải lên giấy chứng nhận bảo hiểm",
+"Not ready yet?": "Chưa có đủ?",
+"What’s missing, and when you’ll have it": "Còn thiếu gì, và khi nào bạn có",
+"Each file can be up to 5 MB. If a file is bigger, email it to festival@thetravelingchurch.com with your business name.": "Mỗi tệp tối đa 5 MB. Nếu lớn hơn, hãy email đến festival@thetravelingchurch.com kèm tên gian hàng.",
+"Your space": "Không gian",
+"Space you need": "Diện tích cần",
+"3 × 3 m": "3 × 3 m",
+"3 × 6 m": "3 × 6 m",
+"Food truck or cart": "Xe bán đồ ăn hoặc xe đẩy",
+"Your stall": "Gian hàng của bạn",
+"I bring my own tent or stall": "Tôi tự mang lều hoặc quầy",
+"I need one": "Tôi cần được cung cấp",
+"Power": "Điện",
+"None": "Không",
+"Light: lights, phone, card reader": "Nhẹ: đèn, điện thoại, máy thanh toán",
+"Medium: fridge, blender, coffee machine": "Trung bình: tủ lạnh, máy xay, máy pha cà phê",
+"Heavy: fryer, oven, grill": "Nặng: nồi chiên, lò nướng, bếp nướng điện",
+"Your electric equipment": "Thiết bị điện của bạn",
+"Each item and its wattage, if you know it": "Từng thiết bị và công suất, nếu biết",
+"Cooking and safety": "Nấu nướng và an toàn",
+"Cooking on site": "Nấu tại chỗ",
+"No cooking": "Không nấu",
+"Electric only": "Chỉ dùng điện",
+"Gas (LPG)": "Gas (LPG)",
+"Charcoal or open flame": "Than hoặc lửa trần",
+"Will you bring a fire extinguisher?": "Bạn có mang bình chữa cháy không?",
+"Required if you cook with gas or flame.": "Bắt buộc nếu nấu bằng gas hoặc lửa.",
+"Yes": "Có",
+"Staff and load-in": "Nhân viên và vào dựng",
+"Staff at your booth": "Số nhân viên tại gian hàng",
+"2": "2",
+"Staff names": "Tên nhân viên",
+"One per line, for their wristbands": "Mỗi dòng một tên, để làm vòng tay",
+"Vehicle for load-in": "Phương tiện vào dựng",
+"Motorbike": "Xe máy",
+"Car": "Ô tô",
+"Van": "Xe van",
+"Truck": "Xe tải",
+"Licence plate": "Biển số xe",
+"Photo of your setup": "Ảnh gian hàng của bạn",
+"From a past market or event, so we can see how you look.": "Từ một phiên chợ hoặc sự kiện trước, để chúng tôi hình dung gian hàng.",
+"Anything else we should know": "Điều khác chúng tôi nên biết",
+"How to pay": "Cách thanh toán",
+"Bank transfer details:": "Thông tin chuyển khoản:",
+"Put your business name in the transfer note.": "Ghi tên gian hàng trong nội dung chuyển khoản.",
+"What you’re paying": "Bạn thanh toán",
+"Deposit": "Tiền cọc",
+"Full booth fee": "Toàn bộ phí gian hàng",
+"Remaining balance": "Số tiền còn lại",
+"Amount paid": "Số tiền đã trả",
+"VND": "VND",
+"How you paid": "Hình thức thanh toán",
+"Bank transfer": "Chuyển khoản ngân hàng",
+"MoMo": "MoMo",
+"Date paid": "Ngày thanh toán",
+"Name on the account you paid from": "Tên chủ tài khoản chuyển tiền",
+"Upload your transfer receipt": "Tải lên biên lai chuyển khoản",
+"A screenshot is fine.": "Ảnh chụp màn hình là được.",
+"Invoice": "Hóa đơn",
+"Do you need a VAT invoice?": "Bạn có cần hóa đơn VAT (hóa đơn đỏ) không?",
+"Company name for the invoice": "Tên công ty trên hóa đơn",
+"Tax code for the invoice": "Mã số thuế trên hóa đơn",
+"Company address": "Địa chỉ công ty",
+"At your counter": "Tại quầy",
+"Payment points at your booth": "Số điểm thanh toán tại gian hàng",
+"1": "1",
+"How many people take payment at once.": "Số người thu tiền cùng lúc.",
+"Do you have a smartphone or tablet for the booth?": "Bạn có điện thoại thông minh hoặc máy tính bảng cho gian hàng không?",
+"Yes, Android": "Có, Android",
+"Yes, iPhone or iPad": "Có, iPhone hoặc iPad",
+"No, we need a device": "Không, chúng tôi cần thiết bị",
+"Accept tips?": "Nhận tiền tip?",
+"Payment system training": "Hướng dẫn sử dụng hệ thống thanh toán",
+"Before the festival, one person from your booth gets a short session on the wristband payment system: taking payments, refunds, checking a balance, and what to do if the reader stops working. They then show the rest of your staff. Tell us who that is and how to reach them, and we’ll contact them to book a time.": "Trước lễ hội, một người từ gian hàng của bạn sẽ được hướng dẫn ngắn về hệ thống thanh toán bằng vòng tay: thu tiền, hoàn tiền, kiểm tra số dư và cách xử lý khi máy đọc ngừng hoạt động. Sau đó họ hướng dẫn lại cho nhân viên còn lại. Hãy cho chúng tôi biết người đó là ai và cách liên hệ, chúng tôi sẽ liên hệ để đặt lịch.",
+"Who from your booth should we train?": "Ai ở gian hàng của bạn sẽ được hướng dẫn?",
+"Name": "Tên",
+"Their phone": "Điện thoại của họ",
+"Their WhatsApp (if different)": "WhatsApp của họ (nếu khác)",
+"Their Zalo (if different)": "Zalo của họ (nếu khác)",
+"Training language": "Ngôn ngữ hướng dẫn",
+"Vietnamese": "Tiếng Việt",
+"English": "Tiếng Anh",
+"How will you receive your payout?": "Bạn sẽ nhận tiền thanh toán như thế nào?",
+"After the festival, we pay you your wristband sales, minus our share, by bank transfer. Tell us whose account it goes to.": "Sau lễ hội, chúng tôi chuyển khoản cho bạn doanh thu bán qua vòng tay, đã trừ phần của ban tổ chức. Hãy cho chúng tôi biết tài khoản nhận tiền đứng tên ai.",
+"Account holder name": "Tên chủ tài khoản",
+"Bank": "Ngân hàng",
+"Vietcombank, Techcombank…": "Vietcombank, Techcombank…",
+"Don’t send your account number here. We’ll collect it securely when the payment system is set up.": "Đừng gửi số tài khoản tại đây. Chúng tôi sẽ thu thập an toàn khi thiết lập hệ thống thanh toán.",
+"Sponsors | Open Palms Festival": "Nhà tài trợ | Lễ hội Open Palms",
+"Sponsors": "Nhà tài trợ",
+"Build your partnership.": "Xây dựng gói tài trợ của bạn.",
+"No fixed tiers. Pick exactly the placements you want, send us your package, and we’ll come back with pricing and a call.": "Không có gói cố định. Chọn đúng những vị trí bạn muốn, gửi gói của bạn, chúng tôi sẽ phản hồi báo giá và hẹn trao đổi.",
+"A first of its kind": "Lần đầu tiên",
+"A music festival for peace between religions. A story people share.": "Lễ hội âm nhạc vì hòa bình giữa các tôn giáo. Một câu chuyện ai cũng muốn chia sẻ.",
+"Three cities": "Ba thành phố",
+"Da Nang first, then Abu Dhabi and the Holy Land. Grow with us from day one.": "Đà Nẵng trước, rồi Abu Dhabi và Đất Thánh. Đồng hành cùng chúng tôi từ ngày đầu.",
+"In writing": "Rõ ràng bằng văn bản",
+"Every placement you choose is listed in your agreement. You know exactly what you get.": "Mọi vị trí bạn chọn đều ghi rõ trong thỏa thuận. Bạn biết chính xác mình nhận được gì.",
+"Tap the placements you want. Mix and match.": "Chạm vào những vị trí bạn muốn. Kết hợp tùy ý.",
+"Add your details and send us your package.": "Điền thông tin và gửi gói của bạn.",
+"We reply within 2 business days with pricing and a call.": "Chúng tôi phản hồi trong 2 ngày làm việc kèm báo giá và lịch trao đổi.",
+"Pick": "Chọn",
+"Send": "Gửi",
+"Talk": "Trao đổi",
+"Headline partnerships": "Đối tác chính",
+"Tour title partner": "Đối tác danh hiệu toàn chuyến",
+"Your name on Open Palms in all three cities: Da Nang, Abu Dhabi and the Holy Land.": "Tên của bạn gắn với Open Palms tại cả ba thành phố: Đà Nẵng, Abu Dhabi và Đất Thánh.",
+"Only 1": "Chỉ 1",
+"Price on request": "Giá theo yêu cầu",
+"Da Nang presenting partner": "Đối tác giới thiệu tại Đà Nẵng",
+"“Open Palms Da Nang, presented by you.” On every stage, wristband, post and page.": "“Open Palms Đà Nẵng, giới thiệu bởi bạn.” Trên mọi sân khấu, vòng tay, bài đăng và trang web.",
+"On the grounds": "Tại khu lễ hội",
+"Stage naming": "Đặt tên sân khấu",
+"A stage carries your name all weekend, on screens, signs and the lineup.": "Một sân khấu mang tên bạn suốt lễ hội, trên màn hình, biển hiệu và lịch biểu diễn.",
+"3 stages": "3 sân khấu",
+"Prayer Pavilion partner": "Đối tác Nhà cầu nguyện",
+"For mission-aligned partners. Quiet, respectful recognition at the heart of the grounds.": "Dành cho đối tác cùng sứ mệnh. Ghi nhận nhẹ nhàng, trang trọng tại trung tâm khu lễ hội.",
+"Entrance arch": "Cổng chào",
+"Every guest walks under your name, every day. The most photographed spot on site.": "Mọi vị khách đi qua tên bạn mỗi ngày. Nơi được chụp ảnh nhiều nhất.",
+"Wristbands": "Vòng tay",
+"Your logo on every guest’s wrist, all weekend.": "Logo của bạn trên tay mọi vị khách, suốt lễ hội.",
+"Water stations": "Trạm nước",
+"Free water for every guest, under your name.": "Nước miễn phí cho mọi vị khách, mang tên bạn.",
+"All stations": "Tất cả các trạm",
+"Shade and cooling zones": "Khu bóng mát",
+"Shelter from the Da Nang sun, under your name.": "Nơi tránh nắng Đà Nẵng, mang tên bạn.",
+"2 zones": "2 khu",
+"Phone charging tent": "Lều sạc điện thoại",
+"Where everyone goes when their battery dies. Your brand, your hosts.": "Nơi ai cũng ghé khi điện thoại hết pin. Thương hiệu của bạn, người của bạn.",
+"Activation booth": "Gian trải nghiệm",
+"Your own space to sample, demo and meet thousands of guests.": "Không gian riêng để cho dùng thử, trình diễn và gặp hàng nghìn vị khách.",
+"6–10 spaces": "6–10 gian",
+"Stage screen spot": "Quảng cáo trên màn hình sân khấu",
+"Your spot on the big screens between sets.": "Vị trí của bạn trên màn hình lớn giữa các tiết mục.",
+"5 spots": "5 vị trí",
+"Moments and content": "Khoảnh khắc và nội dung",
+"Sunset moment": "Khoảnh khắc hoàng hôn",
+"Each evening the music pauses for the sunset, brought to you by you.": "Mỗi chiều, âm nhạc dừng lại đón hoàng hôn, do bạn mang đến.",
+"3: one each day": "3: mỗi ngày một",
+"Artist interview series": "Chuỗi phỏng vấn nghệ sĩ",
+"Our artists on faith, music and peace. Your name opens every episode.": "Nghệ sĩ nói về đức tin, âm nhạc và hòa bình. Tên bạn mở đầu mỗi tập.",
+"1 series": "1 chuỗi",
+"Online": "Trực tuyến",
+"Social post bundle": "Gói bài đăng mạng xã hội",
+"Posts and stories about you on Open Palms channels.": "Bài đăng và story về bạn trên các kênh của Open Palms.",
+"10 bundles": "10 gói",
+"Website and newsletter": "Website và bản tin",
+"Your logo on our site and in every email to our list.": "Logo của bạn trên website và trong mọi email gửi danh sách của chúng tôi.",
+"Open": "Không giới hạn",
+"Sponsor wall": "Bức tường nhà tài trợ",
+"For local businesses: your name on the sponsor wall at the entrance.": "Dành cho doanh nghiệp địa phương: tên bạn trên bức tường nhà tài trợ ở lối vào.",
+"20 places": "20 vị trí",
+"Your package": "Gói của bạn",
+"Nothing picked yet. Tap the placements above, or just send your details and we’ll help you choose.": "Chưa chọn gì. Hãy chạm vào các vị trí ở trên, hoặc chỉ cần gửi thông tin, chúng tôi sẽ giúp bạn chọn.",
+"Your details": "Thông tin của bạn",
+"Company or organisation": "Công ty hoặc tổ chức",
+"you@company.com": "ban@congty.com",
+"Website": "Website",
+"company.com": "congty.com",
+"Anything else": "Ghi chú khác",
+"Budget range, timing, ideas for your activation, or something you don’t see above.": "Ngân sách dự kiến, thời gian, ý tưởng hoạt động, hoặc điều bạn không thấy ở trên.",
+"Send my package": "Gửi gói của tôi",
+"picked": "đã chọn",
+"Review package": "Xem gói",
+"Remove": "Bỏ"
+};</script>
 <script src="assets/i18n.js?v=2"></script>
 <script>
 if(new URLSearchParams(location.search).get("from")==="links"||/\/links\/?(\?|#|$)/.test(document.referrer)){

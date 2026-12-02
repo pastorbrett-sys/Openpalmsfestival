@@ -40,7 +40,8 @@ def head(title, intro, noindex=False):
 
 def foot():
     strings = "window.OP_VI_EXTRA = " + json.dumps(VI, ensure_ascii=False, indent=0) + ";"
-    return FOOT.replace('<script src="assets/i18n.js"></script>', f'<script>{strings}</script>\n<script src="assets/i18n.js"></script>')
+    assert '<script src="assets/i18n.js?v=2"></script>' in FOOT, "i18n script tag changed: update foot()"
+    return FOOT.replace('<script src="assets/i18n.js?v=2"></script>', f'<script>{strings}</script>\n<script src="assets/i18n.js?v=2"></script>')
 
 
 # ---------------------------------------------------------------- vendor pack

@@ -189,5 +189,7 @@ def build(slug, p):
 
 if __name__ == "__main__":
     for slug, p in PAGES.items():
+        if slug == "sponsors":
+            continue  # sponsors.html is built by build_sponsor.py (the sponsorship menu)
         build(slug, p)
     print("built", list(PAGES))
