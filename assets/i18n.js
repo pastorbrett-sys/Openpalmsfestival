@@ -267,7 +267,9 @@
     svg.innerHTML = '<filter id="op-rough-vi" x="-8%" y="-15%" width="116%" height="130%" color-interpolation-filters="sRGB">' +
       '<feTurbulence type="fractalNoise" baseFrequency="0.004 0.012" numOctaves="1" seed="7" result="t"></feTurbulence>' +
       '<feGaussianBlur in="t" stdDeviation="10" result="n"></feGaussianBlur>' +
-      '<feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap></filter>';
+      '<feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G" result="d"></feDisplacementMap>' +
+      '<feGaussianBlur in="d" stdDeviation="1.4" result="s"></feGaussianBlur>' +
+      '<feComponentTransfer in="s"><feFuncA type="linear" slope="5" intercept="-2"></feFuncA></feComponentTransfer></filter>';
     document.body.appendChild(svg);
     var st = document.createElement("style");
     st.textContent = 'html[lang="vi"] [style*="op-rough"]{filter:url(#op-rough-vi) !important}' +

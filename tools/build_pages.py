@@ -119,7 +119,9 @@ input:focus,select:focus,textarea:focus{{outline:3px solid #FF4F93;outline-offse
 <filter id="op-rough" x="-8%" y="-15%" width="116%" height="130%" color-interpolation-filters="sRGB">
 <feTurbulence type="fractalNoise" baseFrequency="0.004 0.012" numOctaves="1" seed="7" result="t"></feTurbulence>
 <feGaussianBlur in="t" stdDeviation="10" result="n"></feGaussianBlur>
-<feDisplacementMap in="SourceGraphic" in2="n" scale="7" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap>
+<feDisplacementMap in="SourceGraphic" in2="n" scale="7" xChannelSelector="R" yChannelSelector="G" result="d"></feDisplacementMap>
+<feGaussianBlur in="d" stdDeviation="1.4" result="s"></feGaussianBlur>
+<feComponentTransfer in="s"><feFuncA type="linear" slope="5" intercept="-2"></feFuncA></feComponentTransfer>
 </filter>
 </svg>
 <header style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 5%">
