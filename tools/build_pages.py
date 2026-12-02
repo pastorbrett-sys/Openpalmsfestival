@@ -57,6 +57,7 @@ PAGES = {
             ("text", "v2-name", "name", "Your name", True, "", None, False, ""),
             ("email", "v2-email", "email", "Email", True, "you@example.com", None, False, ""),
             ("select", "v2-type", "category", "What you sell", True, "", ["Food and drink", "Makers and merch", "Other"], False, ""),
+            ("checks", "v2-diet", "dietary", "Food options you offer", False, "", ["Vegetarian", "Vegan", "Halal", "Kosher"], True, ""),
             ("text", "v2-fb", "facebook", "Facebook", False, "Page name or link", None, False, "Your following helps us choose vendors and spread the word."),
             ("text", "v2-tt", "tiktok", "TikTok", False, "@yourshop", None, False, ""),
             ("text", "v2-ig", "instagram", "Instagram", False, "@yourshop", None, False, ""),
