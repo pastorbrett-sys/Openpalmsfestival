@@ -16,9 +16,9 @@
 })();
 
 // Focus ring: each field you click into gets the next brand colour
-// (pink, blue, turquoise, dark yellow), skipping any colour too close to the background it sits on.
+// (blue, turquoise, dark yellow), skipping any colour too close to the background it sits on.
 (function () {
-  var COLORS = ["#FF4F93", "#4FA9E3", "#1FB8A6", "#E8A900"];
+  var COLORS = ["#4FA9E3", "#1FB8A6", "#E8A900"];
   var i = -1;
   var st = document.createElement("style");
   st.textContent = "input:focus,select:focus,textarea:focus{outline:3px solid var(--op-focus,#4FA9E3) !important;outline-offset:2px;transition:outline-color .15s ease}";

@@ -132,7 +132,7 @@ input:focus,select:focus,textarea:focus{{outline:3px solid var(--op-focus,#4FA9E
 </header>
 """
 
-FOOT = """<script src="assets/sheet.js?v=3"></script>
+FOOT = """<script src="assets/sheet.js?v=4"></script>
 <script src="assets/i18n.js"></script>
 <script>
 if(new URLSearchParams(location.search).get("from")==="links"||/\\/links\\/?(\\?|#|$)/.test(document.referrer)){
