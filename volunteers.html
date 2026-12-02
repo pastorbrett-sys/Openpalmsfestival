@@ -13,7 +13,7 @@
 <style>
 body{margin:0;background:#F1EADB;color:#161412;font-family:'Public Sans',Arial,sans-serif;font-size:19px;line-height:1.5}
 a{color:#161412}a:hover{color:#B3134F}
-input:focus,select:focus,textarea:focus{outline:3px solid #FF4F93;outline-offset:2px}
+input:focus,select:focus,textarea:focus{outline:3px solid var(--op-focus,#4FA9E3);outline-offset:2px}
 @media (max-width:700px){.op-long{display:none}.op-hdr-logo{height:30px !important}.op-hdr-right{gap:12px !important}#op-back{font-size:14px !important;letter-spacing:1px !important}.op-form{padding:22px !important}.op-band{padding-top:48px !important}}
 </style>
 </head>
@@ -60,7 +60,7 @@ input:focus,select:focus,textarea:focus{outline:3px solid #FF4F93;outline-offset
 </form>
 </section>
 </main>
-<script src="assets/sheet.js?v=2"></script>
+<script src="assets/sheet.js?v=3"></script>
 <script src="assets/i18n.js"></script>
 <script>
 if(new URLSearchParams(location.search).get("from")==="links"||/\/links\/?(\?|#|$)/.test(document.referrer)){
