@@ -156,7 +156,9 @@ input:focus,select:focus,textarea:focus{outline:3px solid var(--op-focus,#4FA9E3
   var msg=document.getElementById("op-form-msg"), form=document.querySelector("#op-package form");
   form.addEventListener("submit",function(ev){ev.preventDefault(); if(ev.submitter!==sb) sb.click();});
   if(sb) sb.addEventListener("click",function(ev){
-    lf.value=vi()?"vi":"en";
+    var chosen=null; try{chosen=localStorage.getItem("op-lang");}catch(e){}
+    var ql=new URLSearchParams(location.search).get("lang");
+    lf.value=(ql||chosen||(vi()?"vi":"en"))==="vi"?"vi":"en";
     var bad=[].slice.call(form.querySelectorAll("input,textarea,select")).filter(function(el){return el.willValidate&&!el.checkValidity();});
     if(bad.length){
       ev.preventDefault();
