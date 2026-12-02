@@ -61,7 +61,9 @@ PAGES = {
             ("text", "v2-tt", "tiktok", "TikTok", False, "@yourshop", None, False, ""),
             ("text", "v2-ig", "instagram", "Instagram", False, "@yourshop", None, False, ""),
             ("text", "v2-web", "website", "Website", False, "yourshop.com", None, False, ""),
-            ("text", "v2-phone", "phone", "Phone or WhatsApp", False, "+84 …", None, False, ""),
+            ("tel", "v2-phone", "phone", "Phone", False, "+84 …", None, False, ""),
+            ("tel", "v2-wa", "whatsapp", "WhatsApp (if different)", False, "+84 …", None, False, ""),
+            ("tel", "v2-zalo", "zalo", "Zalo (if different)", False, "+84 …", None, False, ""),
             ("textarea", "v2-about", "details", "Tell us more", False, "What you sell, your price range, and anything you need for your stall.", None, True, ""),
         ],
         confirm=None,
@@ -74,7 +76,9 @@ PAGES = {
             ("text", "s-co", "company", "Company or organisation", True, "", None, False, ""),
             ("text", "s-name", "name", "Your name", True, "", None, False, ""),
             ("email", "s-email", "email", "Email", True, "you@company.com", None, False, ""),
-            ("text", "s-phone", "phone", "Phone or WhatsApp", False, "+84 …", None, False, ""),
+            ("tel", "s-phone", "phone", "Phone", False, "+84 …", None, False, ""),
+            ("tel", "s-wa", "whatsapp", "WhatsApp (if different)", False, "+84 …", None, False, ""),
+            ("tel", "s-zalo", "zalo", "Zalo (if different)", False, "+84 …", None, False, ""),
             ("text", "s-site", "website", "Website", False, "company.com", None, False, ""),
             ("select", "s-level", "interest", "What interests you", True, "", ["Presenting partner", "Stage partner", "Prayer Pavilion partner", "In-kind (product or services)", "Not sure yet"], False, ""),
             ("textarea", "s-about", "message", "Anything else", False, "Budget range, timing, what you’d like to get out of it.", None, True, ""),
@@ -88,7 +92,10 @@ PAGES = {
         fields=[
             ("text", "v-name", "name", "Your name", True, "", None, False, ""),
             ("email", "v-email", "email", "Email", True, "you@example.com", None, False, ""),
-            ("text", "v-ig", "instagram_or_whatsapp", "Instagram or WhatsApp", False, "@handle or +84 …", None, False, ""),
+            ("tel", "v-phone", "phone", "Phone", False, "+84 …", None, False, ""),
+            ("tel", "v-wa", "whatsapp", "WhatsApp (if different)", False, "+84 …", None, False, ""),
+            ("tel", "v-zalo", "zalo", "Zalo (if different)", False, "+84 …", None, False, ""),
+            ("text", "v-ig", "instagram", "Instagram", False, "@handle", None, False, ""),
             ("text", "v-city", "based_in", "Where you’re based", False, "City, country", None, False, ""),
             ("checks", "v-area", "areas", "Where you’d like to help", False, "", ["Gate and wristbands", "Grounds", "Food and bars", "Prayer Pavilion", "Setup and teardown", "Anywhere"], True, ""),
             ("text", "v-lang", "languages", "Languages you speak", False, "English, Vietnamese…", None, True, ""),
@@ -135,8 +142,8 @@ input:focus,select:focus,textarea:focus{{outline:3px solid var(--op-focus,#4FA9E
 </header>
 """
 
-FOOT = """<script src="assets/sheet.js?v=6"></script>
-<script src="assets/i18n.js"></script>
+FOOT = """<script src="assets/sheet.js?v=7"></script>
+<script src="assets/i18n.js?v=2"></script>
 <script>
 if(new URLSearchParams(location.search).get("from")==="links"||/\\/links\\/?(\\?|#|$)/.test(document.referrer)){
   document.getElementById("op-back").href="/links/";
