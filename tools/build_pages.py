@@ -123,11 +123,17 @@ input:focus,select:focus,textarea:focus{{outline:3px solid #FF4F93;outline-offse
 </svg>
 <header style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 5%">
 <a href="/" style="display: block"><img src="assets/logo-black.png" alt="Open Palms, back to home" style="display: block; height: 40px; width: auto"></a>
-<a href="/#involved" style="font-family: 'Oswald', 'Arial Narrow', sans-serif; font-weight: 600; font-size: 16px; letter-spacing: 2px; text-transform: uppercase; text-decoration: none; padding: 12px 0; white-space: nowrap">&larr; Back<span class="op-long"> to the site</span></a>
+<a id="op-back" href="/#involved" style="font-family: 'Oswald', 'Arial Narrow', sans-serif; font-weight: 600; font-size: 16px; letter-spacing: 2px; text-transform: uppercase; text-decoration: none; padding: 12px 0; white-space: nowrap">&larr; Back<span class="op-long"> to the site</span></a>
 </header>
 """
 
-FOOT = """<footer style="background: #161412; color: #F1EADB; padding: 48px 5% 56px; display: flex; flex-wrap: wrap; gap: 24px 48px; align-items: center; justify-content: space-between">
+FOOT = """<script>
+if(new URLSearchParams(location.search).get("from")==="links"){{
+  document.getElementById("op-back").href="/links/";
+  var n=document.querySelector('input[name="_next"]'); if(n) n.value+="&back=links";
+}}
+</script>
+<footer style="background: #161412; color: #F1EADB; padding: 48px 5% 56px; display: flex; flex-wrap: wrap; gap: 24px 48px; align-items: center; justify-content: space-between">
 <a href="/" style="display: block"><img src="assets/logo-paper.png" alt="Open Palms" style="display: block; height: 56px; width: auto"></a>
 <p style="margin: 0; font-size: 17px">Contact: <a href="mailto:festival@thetravelingchurch.com" style="color: #FFD23F">festival@thetravelingchurch.com</a></p>
 <div style="display: flex; gap: 8px; align-items: center">

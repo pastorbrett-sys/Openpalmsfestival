@@ -21,11 +21,12 @@ img{height:48px;width:auto}
 <img src="assets/logo-black.png" alt="Open Palms">
 <h1>Thank you.</h1>
 <p id="msg">We’ve got it. You’ll hear from us at the email you gave, first, before anyone else.</p>
-<a class="btn" href="/">Back to the site</a>
+<a class="btn" id="back" href="/">Back to the site</a>
 </main>
 <script>
 var m={artist:"We’ve got it. If we want you on the lineup, we’ll message you on Instagram, so keep an eye on your DMs and message requests.",sponsor:"We’ve got it. We’ll email you the sponsor deck and set up a call.",volunteer:"We’ve got it. We’ll email you as volunteer roles open up.",vendor:"We’ve got it. We’ll email you the vendor pack: stall fees, power and setup."};
 var k=new URLSearchParams(location.search).get("from");if(m[k])document.getElementById("msg").textContent=m[k];
+if(new URLSearchParams(location.search).get("back")==="links"){var b=document.getElementById("back");b.href="/links/";b.textContent="Back";}
 </script>
 </body>
 </html>
