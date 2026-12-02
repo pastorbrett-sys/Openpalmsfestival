@@ -1,8 +1,13 @@
 // Open Palms: writes each website form submission into the matching tab.
 // Paste into the "Open Palms Submissions" sheet: Extensions > Apps Script.
 
+// Column headers the script keeps in row 1 of each tab.
+const HEADERS = {
+  "Mailing List": ["Submitted at", "Name", "Email", "City", "Status"],
+};
+
 const TABS = {
-  "Mailing List": ["email", "city"],
+  "Mailing List": ["name", "email", "city"],
   "Artists": ["artist_name", "contact_name", "email", "instagram", "genre", "based_in", "listen_link", "about", "watching_instagram"],
   "Vendors": ["business", "name", "email", "category", "link", "phone", "details"],
   "Sponsors": ["company", "name", "email", "phone", "website", "interest", "message"],
@@ -22,6 +27,7 @@ function doPost(e) {
       sheet = ss.getSheetByName("Be first to know");
       if (sheet) sheet.setName("Mailing List");
     }
+    if (HEADERS[tab]) sheet.getRange(1, 1, 1, HEADERS[tab].length).setValues([HEADERS[tab]]);
     const row = [new Date()].concat(TABS[tab].map(function (f) {
       return String((p[f] || []).join(", ")).slice(0, 2000);
     }));
