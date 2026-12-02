@@ -507,19 +507,69 @@ function showGuide() {
   SpreadsheetApp.getActive().setActiveSheet(sh);
 }
 
-// Sponsors get a confirmation with the package they picked.
+// Sponsors get a branded confirmation with the package they picked.
 function afterSponsor(p) {
   const v = function (k) { return String((p[k] || [""])[0] || ""); };
+  const to = v("email");
+  if (!to) return;
   const items = v("interest").split(",").map(function (x) { return x.trim(); }).filter(String);
-  const list = items.length ? "<ul>" + items.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>" : "";
-  const name = esc(v("name")), co = esc(v("company"));
-  send(v("email"), "Open Palms: đã nhận gói tài trợ / we've got your sponsorship package",
-    "<p>Chào " + name + ",</p><p>Cảm ơn " + co + " đã quan tâm đồng hành cùng Open Palms Đà Nẵng." +
-    (items.length ? " Đây là những vị trí bạn đã chọn:</p>" + list : "</p>") +
-    "<p>Chúng tôi sẽ phản hồi trong vòng 2 ngày làm việc với báo giá và lịch trao đổi. Muốn thêm hoặc bớt vị trí? Chỉ cần trả lời email này.</p>" +
-    btn(SITE + "sponsors.html?lang=vi", "Xem lại các vị trí tài trợ"),
-    "<p>Hi " + name + ",</p><p>Thank you for your interest in partnering with Open Palms Da Nang" + (co ? ", and " + co : "") + "." +
-    (items.length ? " Here's what you picked:</p>" + list : "</p>") +
-    "<p>We'll get back to you within 2 business days with pricing and a time to talk. Want to add or change something? Just reply to this email.</p>" +
-    btn(SITE + "sponsors.html", "See all sponsorship options"));
+  MailApp.sendEmail({
+    to: to, name: MAIL.name, replyTo: MAIL.replyTo,
+    subject: items.length ? "Nice picks. Your Open Palms package is in." : "We've got your Open Palms enquiry.",
+    htmlBody: sponsorEmailHtml(v("name"), v("company"), items),
+  });
+}
+
+// Who sponsors deal with. Fill in the name (and an email or phone) and it shows in the confirmation email.
+const SPONSOR_CONTACT = { name: "", contact: "" };
+
+function sponsorEmailHtml(name, company, items) {
+  const INK = "#161412", PAPER = "#F1EADB", TURQ = "#1FB8A6", YEL = "#FFD23F", PINK = "#FF4F93", BLUE = "#4FA9E3";
+  const HEAD = "font-family:Oswald,'Arial Narrow',Impact,Arial,sans-serif;text-transform:uppercase;font-weight:700;";
+  const BODY = "font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.5;color:" + INK + ";";
+  const colors = [YEL, TURQ, PINK, BLUE];
+  const first = esc(String(name || "").split(" ")[0] || "there");
+  const picks = items.map(function (x, i) {
+    return '<tr><td style="padding:0 0 10px 0"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border:3px solid ' + INK + ';background:' + colors[i % 4] + '">' +
+      '<tr><td style="padding:12px 16px;' + HEAD + 'font-size:18px;letter-spacing:1px;color:' + INK + '">' + esc(x) + '</td>' +
+      '<td align="right" style="padding:12px 16px;' + HEAD + 'font-size:18px;color:' + INK + '">&#10003;</td></tr></table></td></tr>';
+  }).join("");
+  const step = function (n, color, title, text) {
+    return '<tr><td width="44" valign="top" style="padding:0 14px 14px 0"><div style="width:40px;height:40px;line-height:40px;text-align:center;border:3px solid ' + INK + ';background:' + color + ';' + HEAD + 'font-size:20px;color:' + INK + '">' + n + '</div></td>' +
+      '<td valign="top" style="padding:0 0 14px 0;' + BODY + '"><span style="' + HEAD + 'font-size:17px;letter-spacing:1px">' + title + '</span><br>' + text + '</td></tr>';
+  };
+  return '<!doctype html><html><body style="margin:0;padding:0;background:' + PAPER + '">' +
+    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:' + PAPER + '"><tr><td align="center" style="padding:28px 12px">' +
+    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px">' +
+    // logo
+    '<tr><td style="padding:0 0 18px 0"><img src="' + SITE + 'assets/logo-black.png" alt="Open Palms" height="44" style="display:block;height:44px;width:auto;border:0"></td></tr>' +
+    // hero band
+    '<tr><td style="background:' + TURQ + ';border:3px solid ' + INK + ';padding:30px 28px">' +
+    '<div style="display:inline-block;background:' + INK + ';color:' + PAPER + ';' + HEAD + 'font-size:13px;letter-spacing:3px;padding:4px 10px">Sponsors</div>' +
+    '<div style="' + HEAD + 'font-size:44px;line-height:1.02;color:' + INK + ';margin:16px 0 10px">' + (items.length ? 'Nice picks, ' + first + '.' : 'Hi ' + first + '.') + '</div>' +
+    '<div style="' + BODY + 'font-size:18px">' + (items.length ? 'The beach is big. Your name is about to be on it.' : 'Your enquiry just landed with us.') + '</div></td></tr>' +
+    // body
+    '<tr><td style="background:#FFFFFF;border:3px solid ' + INK + ';border-top:0;padding:28px">' +
+    (items.length ? '<div style="' + HEAD + 'font-size:22px;letter-spacing:1px;color:' + INK + ';margin:0 0 14px">' + (company ? esc(company) + '&rsquo;s package' : 'Your package') + '</div>' +
+      '<table role="presentation" width="100%" cellpadding="0" cellspacing="0">' + picks + '</table>' : '') +
+    '<div style="' + HEAD + 'font-size:22px;letter-spacing:1px;color:' + INK + ';margin:22px 0 14px">What happens next</div>' +
+    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0">' +
+    step(1, PINK, 'We look it over', 'Our team checks what you picked and what&rsquo;s still open.') +
+    step(2, YEL, 'Your point person reaches out', (SPONSOR_CONTACT.name ? esc(SPONSOR_CONTACT.name) + ' will be in touch soon' : 'They&rsquo;ll be in touch soon') + ', within 2 business days, with pricing tailored to your package.') +
+    step(3, BLUE, 'We talk, you lock it in', 'Every placement goes in writing, so you know exactly what you get.') +
+    '</table>' +
+    (SPONSOR_CONTACT.name ? '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:6px 0 18px;border:3px solid ' + INK + ';background:' + PAPER + '"><tr><td style="padding:14px 16px;' + BODY + '">' +
+      '<span style="' + HEAD + 'font-size:13px;letter-spacing:2px">Your point person</span><br><b style="font-size:18px">' + esc(SPONSOR_CONTACT.name) + '</b>' +
+      (SPONSOR_CONTACT.contact ? '<br>' + esc(SPONSOR_CONTACT.contact) : '') + '</td></tr></table>' : '') +
+    '<p style="' + BODY + 'margin:8px 0 22px">Want to add or swap something? Just reply to this email.</p>' +
+    '<a href="' + SITE + 'sponsors.html" style="display:inline-block;background:' + INK + ';color:' + PAPER + ';text-decoration:none;' + HEAD + 'font-size:16px;letter-spacing:2px;padding:14px 22px">See all placements &rarr;</a>' +
+    // vietnamese
+    '<div style="border-top:2px dashed ' + INK + ';margin:28px 0 0;padding:20px 0 0;' + BODY + 'font-size:15px">' +
+    '<b>Tiếng Việt:</b> Cảm ơn bạn! Chúng tôi đã nhận gói tài trợ' + (items.length ? ' gồm: ' + items.map(esc).join(", ") : '') +
+    '. Người phụ trách của bạn sẽ sớm liên hệ, trong vòng 2 ngày làm việc, kèm báo giá và lịch trao đổi. Muốn thêm hoặc đổi vị trí? Chỉ cần trả lời email này.</div>' +
+    '</td></tr>' +
+    // footer
+    '<tr><td style="padding:18px 4px;' + BODY + 'font-size:13px;color:#555">Open Palms &middot; A music festival for peace between religions &middot; Da Nang &middot; Summer 2027<br>' +
+    '<a href="' + SITE + '" style="color:' + INK + '">openpalmsfestival.com</a> &middot; festival@thetravelingchurch.com</td></tr>' +
+    '</table></td></tr></table></body></html>';
 }
