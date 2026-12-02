@@ -115,7 +115,7 @@ def build():
     t("Sponsors | Open Palms Festival", "Nhà tài trợ | Lễ hội Open Palms")
     o[0] = o[0].replace("</head>", CSS + "\n</head>")
     o.append("<main>")
-    o.append(band(TURQ, "Sponsors", "Nhà tài trợ", "Build your sponsorship.", "Xây dựng gói tài trợ của bạn.",
+    o.append(band(TURQ, "Sponsors", "Nhà tài trợ", "Build your sponsorship package.", "Xây dựng gói tài trợ của bạn.",
                   "No fixed tiers. Pick exactly the placements you want, send us your package, and we’ll come back with pricing and a call.",
                   "Không có gói cố định. Chọn đúng những vị trí bạn muốn, gửi gói của bạn, chúng tôi sẽ phản hồi báo giá và hẹn trao đổi."))
 
