@@ -56,11 +56,11 @@ input:focus,select:focus,textarea:focus{outline:3px solid #FF4F93;outline-offset
 </section>
 </main>
 <script>
-if(new URLSearchParams(location.search).get("from")==="links"||/\/links\/?(\?|#|$)/.test(document.referrer)){{
+if(new URLSearchParams(location.search).get("from")==="links"||/\/links\/?(\?|#|$)/.test(document.referrer)){
   document.getElementById("op-back").href="/links/";
   document.getElementById("op-home").href="/links/";
   var n=document.querySelector('input[name="_next"]'); if(n) n.value+="&back=links";
-}}
+}
 </script>
 <footer style="background: #161412; color: #F1EADB; padding: 48px 5% 56px; display: flex; flex-wrap: wrap; gap: 24px 48px; align-items: center; justify-content: space-between">
 <a href="/" style="display: block"><img src="assets/logo-paper.png" alt="Open Palms" style="display: block; height: 56px; width: auto"></a>
