@@ -127,7 +127,8 @@ input:focus,select:focus,textarea:focus{{outline:3px solid #FF4F93;outline-offse
 </header>
 """
 
-FOOT = """<script>
+FOOT = """<script src="assets/sheet.js"></script>
+<script>
 if(new URLSearchParams(location.search).get("from")==="links"||/\\/links\\/?(\\?|#|$)/.test(document.referrer)){
   document.getElementById("op-back").href="/links/";
   document.getElementById("op-home").href="/links/";
@@ -158,7 +159,7 @@ def build(slug, p):
     if p["notice"]:
         h, b = p["notice"]
         out.append(f'<div style="background: {YEL}; border: 3px solid {INK}; padding: 22px 26px; margin-bottom: 28px; transform: rotate(-.8deg)"><p style="margin: 0 0 6px; font-family: {OSW}; font-weight: 700; font-size: 30px; line-height: 1.1; text-transform: uppercase">{h}</p><p style="margin: 0">{b}</p></div>')
-    out.append(f'<form class="op-form" action="https://formsubmit.co/festival@thetravelingchurch.com" method="POST" style="background: {PAPER}; border: 3px solid {INK}; padding: 36px; display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">')
+    out.append(f'<form class="op-form" data-sheet="{p["tag"]}" action="https://formsubmit.co/festival@thetravelingchurch.com" method="POST" style="background: {PAPER}; border: 3px solid {INK}; padding: 36px; display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">')
     out.append(f'<input type="hidden" name="_subject" value="{p["subject"]}">\n<input type="hidden" name="_next" value="http://openpalmsfestival.com/thanks.html?from={p["thanks"]}">\n<input type="hidden" name="_captcha" value="false">\n<input type="hidden" name="_template" value="table">\n<input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="display: none">')
     for f in p["fields"]:
         out.append(field(*f))

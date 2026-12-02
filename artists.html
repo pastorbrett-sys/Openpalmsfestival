@@ -39,7 +39,7 @@ input:focus,select:focus,textarea:focus{outline:3px solid #FF4F93;outline-offset
 </section>
 <section style="max-width: 1000px; margin: -64px auto 0; padding: 0 5% 104px; position: relative">
 <div style="background: #FFD23F; border: 3px solid #161412; padding: 22px 26px; margin-bottom: 28px; transform: rotate(-.8deg)"><p style="margin: 0 0 6px; font-family: 'Oswald', 'Arial Narrow', sans-serif; font-weight: 700; font-size: 30px; line-height: 1.1; text-transform: uppercase">Watch your Instagram.</p><p style="margin: 0">We reach out to artists by Instagram DM. If you want to play, keep an eye on your DMs and message requests, and make sure the handle below is right.</p></div>
-<form class="op-form" action="https://formsubmit.co/festival@thetravelingchurch.com" method="POST" style="background: #F1EADB; border: 3px solid #161412; padding: 36px; display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+<form class="op-form" data-sheet="Artists" action="https://formsubmit.co/festival@thetravelingchurch.com" method="POST" style="background: #F1EADB; border: 3px solid #161412; padding: 36px; display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
 <input type="hidden" name="_subject" value="New Open Palms artist application">
 <input type="hidden" name="_next" value="http://openpalmsfestival.com/thanks.html?from=artist">
 <input type="hidden" name="_captcha" value="false">
@@ -58,6 +58,7 @@ input:focus,select:focus,textarea:focus{outline:3px solid #FF4F93;outline-offset
 </form>
 </section>
 </main>
+<script src="assets/sheet.js"></script>
 <script>
 if(new URLSearchParams(location.search).get("from")==="links"||/\/links\/?(\?|#|$)/.test(document.referrer)){
   document.getElementById("op-back").href="/links/";

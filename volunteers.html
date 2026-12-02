@@ -38,7 +38,7 @@ input:focus,select:focus,textarea:focus{outline:3px solid #FF4F93;outline-offset
 </div>
 </section>
 <section style="max-width: 1000px; margin: -64px auto 0; padding: 0 5% 104px; position: relative">
-<form class="op-form" action="https://formsubmit.co/festival@thetravelingchurch.com" method="POST" style="background: #F1EADB; border: 3px solid #161412; padding: 36px; display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+<form class="op-form" data-sheet="Volunteers" action="https://formsubmit.co/festival@thetravelingchurch.com" method="POST" style="background: #F1EADB; border: 3px solid #161412; padding: 36px; display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
 <input type="hidden" name="_subject" value="New Open Palms volunteer">
 <input type="hidden" name="_next" value="http://openpalmsfestival.com/thanks.html?from=volunteer">
 <input type="hidden" name="_captcha" value="false">
@@ -55,6 +55,7 @@ input:focus,select:focus,textarea:focus{outline:3px solid #FF4F93;outline-offset
 </form>
 </section>
 </main>
+<script src="assets/sheet.js"></script>
 <script>
 if(new URLSearchParams(location.search).get("from")==="links"||/\/links\/?(\?|#|$)/.test(document.referrer)){
   document.getElementById("op-back").href="/links/";
