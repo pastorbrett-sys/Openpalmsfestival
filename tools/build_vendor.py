@@ -81,12 +81,12 @@ def pack():
     # booth
     provided = [("A marked booth space, standard size", "Một khu gian hàng được đánh dấu, kích thước tiêu chuẩn", True),
                 ("Power at your booth", "Điện tại gian hàng", True),
-                ("Water access nearby", "Nguồn nước gần gian hàng", False),
                 ("Waste and recycling stations", "Điểm thu gom rác và tái chế", False),
                 ("Wristbands for your staff", "Vòng tay cho nhân viên của bạn", True),
                 ("Your stall listed in the festival guide", "Gian hàng của bạn có trong cẩm nang lễ hội", False)]
     bring = [("Your stall setup: tent, tables, counter", "Dụng cụ dựng gian hàng: lều, bàn, quầy"),
              ("Your equipment and stock", "Thiết bị và hàng hóa của bạn"),
+             ("Your own water. There are no taps at the booths.", "Nước của bạn. Không có vòi nước tại gian hàng."),
              ("Your staff", "Nhân viên của bạn"),
              ("Your sign with your name and prices", "Biển hiệu ghi tên và giá"),
              ("A fire extinguisher if you cook on site", "Bình chữa cháy nếu bạn nấu tại chỗ")]
@@ -328,7 +328,7 @@ STEPS = [
              SUB("Power and water", "Điện và nước"),
              F("select", "power", ("Power", "Điện"), True, opts=[("None", "Không cần"), ("Light: lights, phone, card reader", "Nhẹ: đèn, điện thoại, máy thanh toán"), ("Medium: fridge, blender, coffee machine", "Trung bình: tủ lạnh, máy xay, máy pha cà phê"), ("Heavy: fryer, oven, grill", "Nặng: nồi chiên, lò nướng, bếp nướng điện")]),
              F("textarea", "equipment", ("Your electric equipment", "Thiết bị điện của bạn"), False, ("Each item and its wattage, if you know it", "Từng thiết bị và công suất, nếu biết")),
-             F("select", "water", ("Water", "Nước"), True, opts=[("Not needed", "Không cần"), ("Nearby is fine", "Gần gian hàng là được"), ("I need a tap at my booth", "Tôi cần vòi nước tại gian hàng")]),
+             F("select", "water", ("Water", "Nước"), True, opts=[("Not needed", "Không cần"), ("I'll bring my own", "Tôi tự mang nước")], hint=("There are no water taps at the booths. Bring what you need.", "Không có vòi nước tại gian hàng. Hãy tự mang nước cần dùng.")),
              SUB("Cooking and safety", "Nấu nướng và an toàn"),
              F("select", "cooking", ("Cooking on site", "Nấu tại chỗ"), True, opts=[("No cooking", "Không nấu"), ("Electric only", "Chỉ dùng điện"), ("Gas (LPG)", "Gas (LPG)"), ("Charcoal or open flame", "Than hoặc lửa trần")]),
              F("select", "extinguisher", ("Will you bring a fire extinguisher?", "Bạn có mang bình chữa cháy không?"), True, opts=YES_NO, hint=("Required if you cook with gas or flame.", "Bắt buộc nếu nấu bằng gas hoặc lửa.")),

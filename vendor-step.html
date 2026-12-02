@@ -150,7 +150,7 @@ input:focus,select:focus,textarea:focus{outline:3px solid var(--op-focus,#4FA9E3
 <p style="flex: 1 1 100%; margin: 12px 0 0; font-family: 'Oswald', 'Arial Narrow', sans-serif; font-weight: 700; font-size: 24px; text-transform: uppercase; border-top: 3px solid #161412; padding-top: 18px">Power and water</p>
 <div style="flex: 1 1 240px; display: flex; flex-direction: column; gap: 6px"><label for="f-power" style="font-family: 'Oswald', 'Arial Narrow', sans-serif; font-weight: 600; font-size: 15px; letter-spacing: 2px; text-transform: uppercase">Power</label><select id="f-power" name="power" required style="box-sizing: border-box; width: 100%; height: 54px; padding: 0 14px; border: 3px solid #161412; background: #F1EADB; color: #161412; font: inherit"><option value="">Choose one</option><option value="None">None</option><option value="Light: lights, phone, card reader">Light: lights, phone, card reader</option><option value="Medium: fridge, blender, coffee machine">Medium: fridge, blender, coffee machine</option><option value="Heavy: fryer, oven, grill">Heavy: fryer, oven, grill</option></select></div>
 <div style="flex: 1 1 100%; display: flex; flex-direction: column; gap: 6px"><label for="f-equipment" style="font-family: 'Oswald', 'Arial Narrow', sans-serif; font-weight: 600; font-size: 15px; letter-spacing: 2px; text-transform: uppercase">Your electric equipment <span style="font-weight: 400; letter-spacing: 1px; text-transform: none">(optional)</span></label><textarea id="f-equipment" name="equipment" rows="5" placeholder="Each item and its wattage, if you know it" style="box-sizing: border-box; width: 100%; padding: 12px 14px; border: 3px solid #161412; background: #F1EADB; color: #161412; font: inherit; resize: vertical"></textarea></div>
-<div style="flex: 1 1 240px; display: flex; flex-direction: column; gap: 6px"><label for="f-water" style="font-family: 'Oswald', 'Arial Narrow', sans-serif; font-weight: 600; font-size: 15px; letter-spacing: 2px; text-transform: uppercase">Water</label><select id="f-water" name="water" required style="box-sizing: border-box; width: 100%; height: 54px; padding: 0 14px; border: 3px solid #161412; background: #F1EADB; color: #161412; font: inherit"><option value="">Choose one</option><option value="Not needed">Not needed</option><option value="Nearby is fine">Nearby is fine</option><option value="I need a tap at my booth">I need a tap at my booth</option></select></div>
+<div style="flex: 1 1 240px; display: flex; flex-direction: column; gap: 6px"><label for="f-water" style="font-family: 'Oswald', 'Arial Narrow', sans-serif; font-weight: 600; font-size: 15px; letter-spacing: 2px; text-transform: uppercase">Water</label><select id="f-water" name="water" required style="box-sizing: border-box; width: 100%; height: 54px; padding: 0 14px; border: 3px solid #161412; background: #F1EADB; color: #161412; font: inherit"><option value="">Choose one</option><option value="Not needed">Not needed</option><option value="I&#x27;ll bring my own">I&#x27;ll bring my own</option></select><p style="margin: 0; font-size: 15px">There are no water taps at the booths. Bring what you need.</p></div>
 <p style="flex: 1 1 100%; margin: 12px 0 0; font-family: 'Oswald', 'Arial Narrow', sans-serif; font-weight: 700; font-size: 24px; text-transform: uppercase; border-top: 3px solid #161412; padding-top: 18px">Cooking and safety</p>
 <div style="flex: 1 1 240px; display: flex; flex-direction: column; gap: 6px"><label for="f-cooking" style="font-family: 'Oswald', 'Arial Narrow', sans-serif; font-weight: 600; font-size: 15px; letter-spacing: 2px; text-transform: uppercase">Cooking on site</label><select id="f-cooking" name="cooking" required style="box-sizing: border-box; width: 100%; height: 54px; padding: 0 14px; border: 3px solid #161412; background: #F1EADB; color: #161412; font: inherit"><option value="">Choose one</option><option value="No cooking">No cooking</option><option value="Electric only">Electric only</option><option value="Gas (LPG)">Gas (LPG)</option><option value="Charcoal or open flame">Charcoal or open flame</option></select></div>
 <div style="flex: 1 1 240px; display: flex; flex-direction: column; gap: 6px"><label for="f-extinguisher" style="font-family: 'Oswald', 'Arial Narrow', sans-serif; font-weight: 600; font-size: 15px; letter-spacing: 2px; text-transform: uppercase">Will you bring a fire extinguisher?</label><select id="f-extinguisher" name="extinguisher" required style="box-sizing: border-box; width: 100%; height: 54px; padding: 0 14px; border: 3px solid #161412; background: #F1EADB; color: #161412; font: inherit"><option value="">Choose one</option><option value="Yes">Yes</option><option value="No">No</option></select><p style="margin: 0; font-size: 15px">Required if you cook with gas or flame.</p></div>
@@ -334,9 +334,9 @@ input:focus,select:focus,textarea:focus{outline:3px solid var(--op-focus,#4FA9E3
 "Your electric equipment": "Thiết bị điện của bạn",
 "Each item and its wattage, if you know it": "Từng thiết bị và công suất, nếu biết",
 "Water": "Nước",
+"There are no water taps at the booths. Bring what you need.": "Không có vòi nước tại gian hàng. Hãy tự mang nước cần dùng.",
 "Not needed": "Không cần",
-"Nearby is fine": "Gần gian hàng là được",
-"I need a tap at my booth": "Tôi cần vòi nước tại gian hàng",
+"I'll bring my own": "Tôi tự mang nước",
 "Cooking and safety": "Nấu nướng và an toàn",
 "Cooking on site": "Nấu tại chỗ",
 "No cooking": "Không nấu",
@@ -436,7 +436,6 @@ input:focus,select:focus,textarea:focus{outline:3px solid var(--op-focus,#4FA9E3
 "A marked booth space, standard size": "Một khu gian hàng được đánh dấu, kích thước tiêu chuẩn",
 "Amps:": "Công suất:",
 "Power at your booth": "Điện tại gian hàng",
-"Water access nearby": "Nguồn nước gần gian hàng",
 "Waste and recycling stations": "Điểm thu gom rác và tái chế",
 "How many:": "Số lượng:",
 "Wristbands for your staff": "Vòng tay cho nhân viên của bạn",
@@ -445,6 +444,7 @@ input:focus,select:focus,textarea:focus{outline:3px solid var(--op-focus,#4FA9E3
 "You bring": "Bạn mang theo",
 "Your stall setup: tent, tables, counter": "Dụng cụ dựng gian hàng: lều, bàn, quầy",
 "Your equipment and stock": "Thiết bị và hàng hóa của bạn",
+"Your own water. There are no taps at the booths.": "Nước của bạn. Không có vòi nước tại gian hàng.",
 "Your staff": "Nhân viên của bạn",
 "Your sign with your name and prices": "Biển hiệu ghi tên và giá",
 "A fire extinguisher if you cook on site": "Bình chữa cháy nếu bạn nấu tại chỗ",
