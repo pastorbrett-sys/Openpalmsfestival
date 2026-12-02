@@ -36,6 +36,12 @@ input:focus,select:focus,textarea:focus{outline:3px solid var(--op-focus,#4FA9E3
 .op-picked{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
 .op-picked li{display:flex;justify-content:space-between;gap:12px;align-items:center;border-bottom:2px dashed #161412;padding:8px 0}
 .op-picked button{border:0;background:none;font:inherit;text-decoration:underline;cursor:pointer;color:#161412}
+#op-sform button[type=submit]{transition:transform .08s ease,box-shadow .08s ease;box-shadow:5px 6px 0 #FF4F93}
+#op-sform button[type=submit]:active{transform:translate(4px,5px) rotate(-1deg)!important;box-shadow:0 0 0 #FF4F93}
+#op-sform button[disabled]{opacity:.85;cursor:wait;animation:op-pulse .9s ease-in-out infinite}
+@keyframes op-pulse{50%{box-shadow:5px 6px 0 #FFD23F}}
+@keyframes op-pop{0%{transform:scale(.6) rotate(-6deg);opacity:0}60%{transform:scale(1.04) rotate(1deg);opacity:1}100%{transform:scale(1) rotate(-1deg)}}
+#op-sent.on{display:block!important;animation:op-pop .5s cubic-bezier(.2,.9,.3,1.3) both}
 @media (max-width:700px){.op-items.op-big{grid-template-columns:1fr}#op-bar{width:calc(100% - 32px);justify-content:space-between}}
 </style>
 </head>
@@ -95,11 +101,7 @@ input:focus,select:focus,textarea:focus{outline:3px solid var(--op-focus,#4FA9E3
 <button type="button" class="op-item" data-key="wall" data-en="Sponsor wall" aria-pressed="false" style="--c: #4FA9E3"><span class="op-tick" aria-hidden="true"></span><span class="op-name">Sponsor wall</span><span>For local businesses: your name on the sponsor wall at the entrance.</span><span class="op-meta"><span class="op-chip">20 places</span><span>Price on request</span></span></button>
 </div></section>
 <section id="op-package" class="op-sec" style="padding-bottom: 120px"><h2 style="margin: 0 0 24px; font-family: 'Oswald', 'Arial Narrow', sans-serif; font-weight: 700; font-size: clamp(34px, 4.6vw, 60px); line-height: 1.04; text-transform: uppercase; filter: url(#op-rough)">Your package</h2>
-<form class="op-form" data-sheet="Sponsors" action="https://formsubmit.co/festival@thetravelingchurch.com" method="POST" style="background: #F1EADB; border: 3px solid #161412; padding: 36px; display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
-<input type="hidden" name="_subject" value="New Open Palms sponsor package">
-<input type="hidden" name="_next" value="https://openpalmsfestival.com/thanks.html?from=sponsor">
-<input type="hidden" name="_captcha" value="false">
-<input type="hidden" name="_template" value="table">
+<form class="op-form" id="op-sform" method="POST" style="background: #F1EADB; border: 3px solid #161412; padding: 36px; display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
 <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="display: none">
 <input type="hidden" name="interest" id="op-interest" value="">
 <input type="hidden" name="lang" id="op-lang-field" value="en">
@@ -114,7 +116,9 @@ input:focus,select:focus,textarea:focus{outline:3px solid var(--op-focus,#4FA9E3
 <div style="flex: 1 1 240px; display: flex; flex-direction: column; gap: 6px"><label for="f-website" style="font-family: 'Oswald', 'Arial Narrow', sans-serif; font-weight: 600; font-size: 15px; letter-spacing: 2px; text-transform: uppercase">Website <span style="font-weight: 400; letter-spacing: 1px; text-transform: none">(optional)</span></label><input id="f-website" name="website" type="text" placeholder="company.com" style="box-sizing: border-box; width: 100%; height: 54px; padding: 0 14px; border: 3px solid #161412; background: #F1EADB; color: #161412; font: inherit"></div>
 <div style="flex: 1 1 100%; display: flex; flex-direction: column; gap: 6px"><label for="f-message" style="font-family: 'Oswald', 'Arial Narrow', sans-serif; font-weight: 600; font-size: 15px; letter-spacing: 2px; text-transform: uppercase">Anything else <span style="font-weight: 400; letter-spacing: 1px; text-transform: none">(optional)</span></label><textarea id="f-message" name="message" rows="5" placeholder="Budget range, timing, ideas for your activation, or something you don’t see above." style="box-sizing: border-box; width: 100%; padding: 12px 14px; border: 3px solid #161412; background: #F1EADB; color: #161412; font: inherit; resize: vertical"></textarea></div>
 <div style="flex: 1 1 100%; margin-top: 8px"><button type="submit" style="height: 56px; padding: 0 28px; border: 0; background: #161412; color: #F1EADB; font-family: 'Oswald', 'Arial Narrow', sans-serif; font-weight: 700; font-size: 20px; letter-spacing: 3px; text-transform: uppercase; cursor: pointer; transform: rotate(-1deg)">Send my package</button><p id="op-form-msg" role="alert" style="display: none; margin: 14px 0 0; font-weight: 700; background: #FFD23F; border: 3px solid #161412; padding: 10px 14px"></p></div>
-</form></section>
+</form>
+<div id="op-sent" tabindex="-1" style="display: none; background: #1FB8A6; border: 3px solid #161412; padding: 40px 36px; box-shadow: 8px 10px 0 #161412"><p style="margin: 0 0 14px; display: inline-block; background: #161412; color: #F1EADB; font-family: 'Oswald', 'Arial Narrow', sans-serif; font-weight: 600; font-size: 14px; letter-spacing: 3px; padding: 4px 10px; text-transform: uppercase">Sent</p><h3 style="margin: 0; font-family: 'Oswald', 'Arial Narrow', sans-serif; font-weight: 700; font-size: clamp(40px, 7vw, 76px); line-height: 1; text-transform: uppercase; filter: url(#op-rough)">Package sent!</h3><p style="margin: 18px 0 0; font-size: 20px; max-width: 560px">Check your inbox: your confirmation is on its way. Your point person will reach out within 2 business days.</p><ul id="op-sent-list" class="op-picked" style="margin-top: 18px"></ul><a href="/" style="display: inline-block; margin-top: 22px; color: #161412; font-family: 'Oswald', 'Arial Narrow', sans-serif; font-weight: 600; letter-spacing: 2px; text-transform: uppercase">Back to the site</a></div>
+</section>
 <div id="op-bar" role="status"><span><b id="op-count">0</b> <span id="op-count-word">picked</span></span><a href="#op-package">Review package &rarr;</a></div>
 </main>
 <script>
@@ -150,6 +154,7 @@ input:focus,select:focus,textarea:focus{outline:3px solid var(--op-focus,#4FA9E3
   document.addEventListener("op-lang",render);
   var lf=document.getElementById("op-lang-field"), sb=document.querySelector('#op-package button[type=submit]');
   var msg=document.getElementById("op-form-msg"), form=document.querySelector("#op-package form");
+  form.addEventListener("submit",function(ev){ev.preventDefault(); if(ev.submitter!==sb) sb.click();});
   if(sb) sb.addEventListener("click",function(ev){
     lf.value=vi()?"vi":"en";
     var bad=[].slice.call(form.querySelectorAll("input,textarea,select")).filter(function(el){return el.willValidate&&!el.checkValidity();});
@@ -160,7 +165,25 @@ input:focus,select:focus,textarea:focus{outline:3px solid var(--op-focus,#4FA9E3
       msg.style.display="block";
       bad.forEach(function(el){el.style.outline="3px solid #FF4F93";el.addEventListener("input",function(){el.style.outline="";},{once:true});});
       bad[0].scrollIntoView({behavior:"smooth",block:"center"}); setTimeout(function(){bad[0].focus();},300);
-    } else { msg.style.display="none"; }
+      return;
+    }
+    ev.preventDefault();
+    if(form.querySelector('[name=_honey]').value) return;
+    msg.style.display="none";
+    var label=sb.textContent; sb.disabled=true; sb.textContent=vi()?"Đang gửi…":"Sending…";
+    var data=new URLSearchParams(new FormData(form)); data.append("_sheet","Sponsors");
+    fetch("https://script.google.com/macros/s/AKfycbyg2j4bFVGlCJl_n3ehdnAGTfOciFARRFby9a60g0WEM_NPLtwaW3TOLReIbJOEGahn/exec",{method:"POST",mode:"no-cors",body:data})
+    .then(function(){
+      var sl=document.getElementById("op-sent-list"); sl.innerHTML="";
+      items.filter(function(b){return b.getAttribute("aria-pressed")==="true";}).forEach(function(b){var li=document.createElement("li");li.textContent="✓  "+b.querySelector(".op-name").textContent;li.style.fontWeight="600";sl.appendChild(li);});
+      form.style.display="none"; bar.classList.remove("on"); bar.style.display="none";
+      var sent=document.getElementById("op-sent"); sent.classList.add("on");
+      document.getElementById("op-package").scrollIntoView({behavior:"smooth",block:"start"}); sent.focus({preventScroll:true});
+    }).catch(function(){
+      sb.disabled=false; sb.textContent=label;
+      msg.textContent=vi()?"Không gửi được. Kiểm tra kết nối và thử lại.":"That didn't send. Check your connection and try again.";
+      msg.style.display="block";
+    });
   });
   render();
 })();
@@ -398,6 +421,10 @@ input:focus,select:focus,textarea:focus{outline:3px solid var(--op-focus,#4FA9E3
 "Anything else": "Ghi chú khác",
 "Budget range, timing, ideas for your activation, or something you don’t see above.": "Ngân sách dự kiến, thời gian, ý tưởng hoạt động, hoặc điều bạn không thấy ở trên.",
 "Send my package": "Gửi gói của tôi",
+"Sent": "Đã gửi",
+"Package sent!": "Đã gửi gói!",
+"Check your inbox: your confirmation is on its way. Your point person will reach out within 2 business days.": "Kiểm tra hộp thư: email xác nhận đang được gửi. Người phụ trách sẽ liên hệ bạn trong vòng 2 ngày làm việc.",
+"Back to the site": "Về trang chủ",
 "picked": "đã chọn",
 "Review package": "Xem gói",
 "Remove": "Bỏ"

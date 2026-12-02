@@ -90,6 +90,12 @@ CSS = """<style>
 .op-picked{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
 .op-picked li{display:flex;justify-content:space-between;gap:12px;align-items:center;border-bottom:2px dashed #161412;padding:8px 0}
 .op-picked button{border:0;background:none;font:inherit;text-decoration:underline;cursor:pointer;color:#161412}
+#op-sform button[type=submit]{transition:transform .08s ease,box-shadow .08s ease;box-shadow:5px 6px 0 #FF4F93}
+#op-sform button[type=submit]:active{transform:translate(4px,5px) rotate(-1deg)!important;box-shadow:0 0 0 #FF4F93}
+#op-sform button[disabled]{opacity:.85;cursor:wait;animation:op-pulse .9s ease-in-out infinite}
+@keyframes op-pulse{50%{box-shadow:5px 6px 0 #FFD23F}}
+@keyframes op-pop{0%{transform:scale(.6) rotate(-6deg);opacity:0}60%{transform:scale(1.04) rotate(1deg);opacity:1}100%{transform:scale(1) rotate(-1deg)}}
+#op-sent.on{display:block!important;animation:op-pop .5s cubic-bezier(.2,.9,.3,1.3) both}
 @media (max-width:700px){.op-items.op-big{grid-template-columns:1fr}#op-bar{width:calc(100% - 32px);justify-content:space-between}}
 </style>"""
 
@@ -141,8 +147,8 @@ def build():
 
     # package + form
     o.append(f'<section id="op-package" class="op-sec" style="padding-bottom: 120px"><h2 style="{H2}">{t("Your package", "Gói của bạn")}</h2>')
-    o.append(f'<form class="op-form" data-sheet="Sponsors" action="https://formsubmit.co/festival@thetravelingchurch.com" method="POST" style="background: {PAPER}; border: 3px solid {INK}; padding: 36px; display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">')
-    o.append('<input type="hidden" name="_subject" value="New Open Palms sponsor package">\n<input type="hidden" name="_next" value="https://openpalmsfestival.com/thanks.html?from=sponsor">\n<input type="hidden" name="_captcha" value="false">\n<input type="hidden" name="_template" value="table">\n<input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="display: none">\n<input type="hidden" name="interest" id="op-interest" value="">\n<input type="hidden" name="lang" id="op-lang-field" value="en">')
+    o.append(f'<form class="op-form" id="op-sform" method="POST" style="background: {PAPER}; border: 3px solid {INK}; padding: 36px; display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">')
+    o.append('<input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="display: none">\n<input type="hidden" name="interest" id="op-interest" value="">\n<input type="hidden" name="lang" id="op-lang-field" value="en">')
     o.append(f'<div style="flex: 1 1 100%"><p id="op-empty" style="margin: 0; font-weight: 600">{t("Nothing picked yet. Tap the placements above, or just send your details and we’ll help you choose.", "Chưa chọn gì. Hãy chạm vào các vị trí ở trên, hoặc chỉ cần gửi thông tin, chúng tôi sẽ giúp bạn chọn.")}</p><ul id="op-picked" class="op-picked"></ul></div>')
     o.append(SUB("Your details", "Thông tin của bạn"))
     o.extend([
@@ -156,7 +162,14 @@ def build():
         F("textarea", "message", ("Anything else", "Ghi chú khác"), False, ("Budget range, timing, ideas for your activation, or something you don’t see above.", "Ngân sách dự kiến, thời gian, ý tưởng hoạt động, hoặc điều bạn không thấy ở trên.")),
     ])
     o.append(f'<div style="flex: 1 1 100%; margin-top: 8px"><button type="submit" style="height: 56px; padding: 0 28px; border: 0; background: {INK}; color: {PAPER}; font-family: {OSW}; font-weight: 700; font-size: 20px; letter-spacing: 3px; text-transform: uppercase; cursor: pointer; transform: rotate(-1deg)">{t("Send my package", "Gửi gói của tôi")}</button><p id="op-form-msg" role="alert" style="display: none; margin: 14px 0 0; font-weight: 700; background: {YEL}; border: 3px solid {INK}; padding: 10px 14px"></p></div>')
-    o.append("</form></section>")
+    o.append("</form>")
+    o.append(f'<div id="op-sent" tabindex="-1" style="display: none; background: {TURQ}; border: 3px solid {INK}; padding: 40px 36px; box-shadow: 8px 10px 0 {INK}">'
+             f'<p style="margin: 0 0 14px; display: inline-block; background: {INK}; color: {PAPER}; font-family: {OSW}; font-weight: 600; font-size: 14px; letter-spacing: 3px; padding: 4px 10px; text-transform: uppercase">{t("Sent", "Đã gửi")}</p>'
+             f'<h3 style="margin: 0; font-family: {OSW}; font-weight: 700; font-size: clamp(40px, 7vw, 76px); line-height: 1; text-transform: uppercase; filter: url(#op-rough)">{t("Package sent!", "Đã gửi gói!")}</h3>'
+             f'<p style="margin: 18px 0 0; font-size: 20px; max-width: 560px">{t("Check your inbox: your confirmation is on its way. Your point person will reach out within 2 business days.", "Kiểm tra hộp thư: email xác nhận đang được gửi. Người phụ trách sẽ liên hệ bạn trong vòng 2 ngày làm việc.")}</p>'
+             f'<ul id="op-sent-list" class="op-picked" style="margin-top: 18px"></ul>'
+             f'<a href="/" style="display: inline-block; margin-top: 22px; color: {INK}; font-family: {OSW}; font-weight: 600; letter-spacing: 2px; text-transform: uppercase">{t("Back to the site", "Về trang chủ")}</a></div>')
+    o.append("</section>")
     o.append(f'<div id="op-bar" role="status"><span><b id="op-count">0</b> <span id="op-count-word">{t("picked", "đã chọn")}</span></span><a href="#op-package">{t("Review package", "Xem gói")} &rarr;</a></div>')
     t("Remove", "Bỏ")
     o.append("</main>")
@@ -193,6 +206,7 @@ def build():
   document.addEventListener("op-lang",render);
   var lf=document.getElementById("op-lang-field"), sb=document.querySelector('#op-package button[type=submit]');
   var msg=document.getElementById("op-form-msg"), form=document.querySelector("#op-package form");
+  form.addEventListener("submit",function(ev){ev.preventDefault(); if(ev.submitter!==sb) sb.click();});
   if(sb) sb.addEventListener("click",function(ev){
     lf.value=vi()?"vi":"en";
     var bad=[].slice.call(form.querySelectorAll("input,textarea,select")).filter(function(el){return el.willValidate&&!el.checkValidity();});
@@ -203,7 +217,25 @@ def build():
       msg.style.display="block";
       bad.forEach(function(el){el.style.outline="3px solid #FF4F93";el.addEventListener("input",function(){el.style.outline="";},{once:true});});
       bad[0].scrollIntoView({behavior:"smooth",block:"center"}); setTimeout(function(){bad[0].focus();},300);
-    } else { msg.style.display="none"; }
+      return;
+    }
+    ev.preventDefault();
+    if(form.querySelector('[name=_honey]').value) return;
+    msg.style.display="none";
+    var label=sb.textContent; sb.disabled=true; sb.textContent=vi()?"Đang gửi…":"Sending…";
+    var data=new URLSearchParams(new FormData(form)); data.append("_sheet","Sponsors");
+    fetch("https://script.google.com/macros/s/AKfycbyg2j4bFVGlCJl_n3ehdnAGTfOciFARRFby9a60g0WEM_NPLtwaW3TOLReIbJOEGahn/exec",{method:"POST",mode:"no-cors",body:data})
+    .then(function(){
+      var sl=document.getElementById("op-sent-list"); sl.innerHTML="";
+      items.filter(function(b){return b.getAttribute("aria-pressed")==="true";}).forEach(function(b){var li=document.createElement("li");li.textContent="\u2713  "+b.querySelector(".op-name").textContent;li.style.fontWeight="600";sl.appendChild(li);});
+      form.style.display="none"; bar.classList.remove("on"); bar.style.display="none";
+      var sent=document.getElementById("op-sent"); sent.classList.add("on");
+      document.getElementById("op-package").scrollIntoView({behavior:"smooth",block:"start"}); sent.focus({preventScroll:true});
+    }).catch(function(){
+      sb.disabled=false; sb.textContent=label;
+      msg.textContent=vi()?"Không gửi được. Kiểm tra kết nối và thử lại.":"That didn't send. Check your connection and try again.";
+      msg.style.display="block";
+    });
   });
   render();
 })();
