@@ -19,7 +19,16 @@ const TABS = {
   "Volunteers": ["name", "email", "instagram_or_whatsapp", "based_in", "areas", "languages", "about"],
 };
 
+const TEAM_EMAIL = "festival@thetravelingchurch.com";
+
 function doPost(e) {
+  // Vendor checklist forms post JSON (fields + uploaded files) straight here, no FormSubmit.
+  if (e.postData && e.postData.contents && e.postData.contents.charAt(0) === "{") {
+    const body = JSON.parse(e.postData.contents);
+    const f = body.fields || {};
+    if ((f._honey || [""])[0]) return ContentService.createTextOutput("skip");
+    return checklist(f, body.files || []);
+  }
   const p = e.parameters || {};
   const tab = (p._sheet || [""])[0];
   if ((p._honey || [""])[0]) return ContentService.createTextOutput("skip");
@@ -46,7 +55,9 @@ function doPost(e) {
   return ContentService.createTextOutput("ok");
 }
 
-function checklist(p) {
+function checklist(p, files) {
+  files = files || [];
+  files.forEach(function (fl) { (p[fl.field] = p[fl.field] || []).push("(file emailed) " + fl.name); });
   const lock = LockService.getScriptLock();
   lock.waitLock(10000);
   try {
@@ -66,6 +77,7 @@ function checklist(p) {
     const row = [new Date()].concat(CHECKLIST_FIXED.map(val), [details.slice(0, 5000), ""]);
     sheet.appendRow(row);
     sheet.getRange(sheet.getLastRow(), 7).setWrap(true);
+    try { notifyTeam(p, files); } catch (err) { console.error(err); }
     try { afterStep(p); } catch (err) { console.error(err); }
   } finally {
     lock.releaseLock();
@@ -287,4 +299,25 @@ function remindVendors() {
       "<p>Hi " + esc(v.name) + ",</p><p>A quick reminder: <b>" + esc(v.business) + "</b> still has a few steps to finish:</p>" + d.left.en + btn(link, "Open your vendor portal"));
   });
   ui.alert("Done. " + due.length + " reminder(s) sent.");
+}
+
+// Emails the team every checklist step, with the vendor's files attached.
+function notifyTeam(p, files) {
+  const v = function (k) { return String((p[k] || []).join(", ")); };
+  const step = v("step"), biz = v("business") || "(no business name)";
+  const rows = Object.keys(p).filter(function (k) { return k.charAt(0) !== "_" && v(k); }).map(function (k) {
+    return '<tr><td style="padding:6px 10px;border:1px solid #ccc;font-weight:bold;vertical-align:top">' + esc(k.replace(/_/g, " ")) +
+      '</td><td style="padding:6px 10px;border:1px solid #ccc;white-space:pre-wrap">' + esc(v(k)) + "</td></tr>";
+  }).join("");
+  const attachments = files.map(function (fl) {
+    return Utilities.newBlob(Utilities.base64Decode(fl.data), fl.type || "application/octet-stream", fl.name);
+  });
+  const opts = {
+    to: TEAM_EMAIL, subject: "Vendor checklist: " + step + " (" + biz + ")", name: MAIL.name,
+    htmlBody: '<p style="font-family:Arial,sans-serif">' + esc(biz) + " sent <b>" + esc(step) + "</b>. It's also in the Vendor Checklist tab.</p>" +
+      '<table style="font-family:Arial,sans-serif;font-size:14px;border-collapse:collapse">' + rows + "</table>",
+    attachments: attachments,
+  };
+  if (v("email")) opts.replyTo = v("email");
+  MailApp.sendEmail(opts);
 }
