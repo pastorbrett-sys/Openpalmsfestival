@@ -197,7 +197,11 @@
     "Da Nang · Summer 2027": "Đà Nẵng · Mùa hè 2027",
     "Apply to be an artist": "Đăng ký biểu diễn",
     "Apply to be a sponsor": "Đăng ký tài trợ",
-    "Apply to volunteer": "Đăng ký tình nguyện"
+    "Apply to volunteer": "Đăng ký tình nguyện",
+    "A postage stamp of an open, upturned hand.": "Con tem in hình một bàn tay mở ngửa.",
+    "Every gift helps build a weekend of peace.": "Mỗi món quà góp phần xây nên ba ngày hòa bình.",
+    "Given through The Traveling Church, a US 501(c)(3) nonprofit.": "Quyên góp qua The Traveling Church, tổ chức phi lợi nhuận 501(c)(3) tại Mỹ.",
+    "Give for peace": "Góp cho hòa bình"
   };
 
   if (window.OP_VI_EXTRA) for (var k in window.OP_VI_EXTRA) VI[k] = window.OP_VI_EXTRA[k];

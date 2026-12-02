@@ -29,6 +29,12 @@ main{box-sizing:border-box;max-width:560px;margin:0 auto;padding:44px 20px 40px;
 .blue{background:#4FA9E3;transform:rotate(.7deg)}
 .ink{background:#161412;color:#F1EADB;box-shadow:5px 6px 0 #FF4F93}
 .ink:hover,.ink:focus-visible{color:#F1EADB;box-shadow:3px 4px 0 #FF4F93}
+.give{display:block;text-decoration:none;margin:6px 0 4px}
+.give img{display:block;width:100%;height:auto;transform:rotate(-1.5deg);margin:0 0 -6px}
+.give-btn{display:flex;border:3px solid #161412;box-shadow:5px 6px 0 #161412;transform:rotate(.5deg);transition:transform .12s ease,box-shadow .12s ease;align-items:center;justify-content:center;gap:12px;min-height:66px;background:#FFD23F;color:#161412;font-family:'Oswald','Arial Narrow',sans-serif;font-weight:700;font-size:clamp(18px,5.2vw,24px);letter-spacing:.5px;text-transform:uppercase}
+.give-btn>span{font-size:26px}
+.give:hover .give-btn,.give:focus-visible .give-btn{transform:translate(2px,2px);box-shadow:3px 4px 0 #161412}.give:focus-visible{outline:none}
+.give:active .give-btn{transform:translate(5px,6px);box-shadow:0 0 0 #161412}
 .small{margin-top:14px;text-align:center;font-size:15px}
 .small a{color:#161412}
 </style>
@@ -43,10 +49,11 @@ main{box-sizing:border-box;max-width:560px;margin:0 auto;padding:44px 20px 40px;
 <a class="bar yellow" href="/vendors.html?from=links">Apply to be a vendor <span aria-hidden="true">&rarr;</span></a>
 <a class="bar turq" href="/sponsors.html?from=links">Apply to be a sponsor <span aria-hidden="true">&rarr;</span></a>
 <a class="bar blue" href="/volunteers.html?from=links">Apply to volunteer <span aria-hidden="true">&rarr;</span></a>
+<a class="give" href="https://thetravelingchurch.com/donate" target="_blank" rel="noopener"><img src="/assets/give-stamp.webp" alt="A postage stamp of an open, upturned hand." width="1368" height="572"><span class="give-btn">Give for peace <span aria-hidden="true">&rarr;</span></span></a>
 <a class="bar ink" href="/#signup">Be first to know <span aria-hidden="true">&rarr;</span></a>
 
 <p class="small">A music festival for peace between religions.<br><a href="/">openpalmsfestival.com</a> · <a href="mailto:festival@thetravelingchurch.com">festival@thetravelingchurch.com</a></p>
 </main>
-<script src="/assets/i18n.js"></script>
+<script src="/assets/i18n.js?v=3"></script>
 </body>
 </html>
