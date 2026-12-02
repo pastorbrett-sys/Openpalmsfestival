@@ -145,8 +145,20 @@ def pack():
         o.append(f'<details style="{CARD}; padding: 18px 24px"><summary style="cursor: pointer; font-family: {OSW}; font-weight: 700; font-size: 22px; text-transform: uppercase">{t(q, qv)}</summary><p style="margin: 12px 0 0">{t(a, av)}{tail}</p></details>')
     o.append("</div></section>")
 
-    o.append(f'<section class="op-sec" style="padding-bottom: 104px; text-align: center"><h2 style="{H2}">{t("Ready to sell?", "Sẵn sàng bán hàng?")}</h2><a href="vendors.html" style="{BTN}">{t("Apply now", "Đăng ký ngay")}</a></section>')
+    o.append(f'<section id="op-cta" class="op-sec" style="padding-bottom: 104px; text-align: center"><h2 style="{H2}">{t("Ready to sell?", "Sẵn sàng bán hàng?")}</h2><a href="vendors.html" style="{BTN}">{t("Apply now", "Đăng ký ngay")}</a></section>')
+    o.append(f'<section id="op-cta-portal" class="op-sec" style="display: none; padding-bottom: 104px; text-align: center"><h2 style="{H2}">{t("Got it all?", "Đã nắm hết chưa?")}</h2><a class="op-toportal" href="vendor-portal.html" style="{BTN}">{t("Back to your checklist", "Về danh sách của bạn")}</a></section>')
     o.append("</main>")
+    o.append("""<script>
+(function(){
+  var q=new URLSearchParams(location.search), v=q.get("v"), n=q.get("n");
+  if(!v) return;
+  var url="vendor-portal.html?v="+encodeURIComponent(v)+(n?"&n="+encodeURIComponent(n):"");
+  document.getElementById("op-back").href=url;
+  document.querySelector(".op-toportal").href=url;
+  document.getElementById("op-cta").style.display="none";
+  document.getElementById("op-cta-portal").style.display="block";
+})();
+</script>""")
     o.append(foot())
     open(os.path.join(ROOT, "vendor-pack.html"), "w").write("\n".join(o))
 
@@ -188,7 +200,7 @@ def portal():
     for en, vi, when in nxt:
         o.append(f'<div style="{CARD}"><p style="{H3}">{t(en, vi)}</p><p style="margin: 0">{html.escape(when)}</p></div>')
     o.append("</div></section>")
-    o.append(f'<section class="op-sec" style="padding-bottom: 104px; display: flex; flex-wrap: wrap; gap: 18px 28px; align-items: center"><a href="vendor-pack.html" style="{BTN}; background: {YEL}; color: {INK}; border: 3px solid {INK}">{t("Read the vendor pack", "Đọc cẩm nang gian hàng")}</a>'
+    o.append(f'<section class="op-sec" style="padding-bottom: 104px; display: flex; flex-wrap: wrap; gap: 18px 28px; align-items: center"><a class="op-pack" href="vendor-pack.html" style="{BTN}; background: {YEL}; color: {INK}; border: 3px solid {INK}">{t("Read the vendor pack", "Đọc cẩm nang gian hàng")}</a>'
              f'<p style="margin: 0">{t("Stuck on anything? Email", "Cần hỗ trợ? Email")} <a href="mailto:festival@thetravelingchurch.com">festival@thetravelingchurch.com</a></p></section>')
     o.append("</main>")
     o.append("""<script>
@@ -209,6 +221,7 @@ def portal():
     document.getElementById("op-bar").style.width=(100*d/steps.length)+"%";
   }
   render();
+  document.querySelectorAll(".op-pack").forEach(function(a){a.href="vendor-pack.html"+(v?"?v="+encodeURIComponent(v)+(n?"&n="+encodeURIComponent(n):""):"");});
   if(v){ fetch("https://script.google.com/macros/s/AKfycbyg2j4bFVGlCJl_n3ehdnAGTfOciFARRFby9a60g0WEM_NPLtwaW3TOLReIbJOEGahn/exec?v="+encodeURIComponent(v))
     .then(function(r){return r.json()}).then(function(j){ (j.done||[]).forEach(function(k){ if(done.indexOf(k)<0) done.push(k); }); try{localStorage.setItem("op-vendor-"+v,JSON.stringify(done))}catch(e){} render(); }).catch(function(){}); }
 })();
@@ -264,7 +277,7 @@ STEPS = [
          intro=("Read the vendor pack, then confirm each point below and sign with your full name. This is your agreement with Open Palms.",
                 "Đọc cẩm nang gian hàng, sau đó xác nhận từng mục bên dưới và ký bằng họ tên đầy đủ. Đây là thỏa thuận của bạn với Open Palms."),
          fields=[
-             NOTE("Haven’t read it yet? Open the vendor pack first. It takes about five minutes.", "Chưa đọc? Hãy mở cẩm nang gian hàng trước. Chỉ mất khoảng năm phút."),
+             f'<div style="flex: 1 1 100%; background: {YEL}; border: 3px solid {INK}; padding: 16px 20px">{t("Haven’t read it yet?", "Chưa đọc?")} <a class="op-pack" href="vendor-pack.html" style="font-weight: 700">{t("Open the vendor pack first.", "Hãy mở cẩm nang gian hàng trước.")}</a> {t("It takes about five minutes.", "Chỉ mất khoảng năm phút.")}</div>',
              F("text", "name", ("Your full name", "Họ tên đầy đủ"), True),
              F("text", "role", ("Your role at the business", "Vai trò của bạn"), True, ("Owner, manager…", "Chủ, quản lý…")),
              F("email", "email", ("Email", "Email"), True, ("you@example.com", "ban@vidu.com")),
@@ -413,6 +426,7 @@ def steps():
   var f=wrap.querySelector("form");
   f.querySelector('[name="vendor_code"]').value=v; f.querySelector('[name="business"]').value=n;
   f.querySelector(".op-biz").textContent=n||"—";
+  wrap.querySelectorAll(".op-pack").forEach(function(a){a.href="vendor-pack.html"+(v?"?v="+encodeURIComponent(v)+(n?"&n="+encodeURIComponent(n):""):"");});
   f.querySelector('[name="_subject"]').value="Vendor checklist: "+step+(n?" ("+n+")":"");
   f.querySelector('[name="_next"]').value="https://openpalmsfestival.com/"+back+"done="+step;
   f.addEventListener("submit",function(ev){var big=[].some.call(f.querySelectorAll('input[type=file]'),function(i){return i.files[0]&&i.files[0].size>5e6});

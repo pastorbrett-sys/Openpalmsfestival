@@ -50,7 +50,7 @@ input:focus,select:focus,textarea:focus{outline:3px solid var(--op-focus,#4FA9E3
 <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="display: none">
 <input type="hidden" name="step" value="terms"><input type="hidden" name="vendor_code" value=""><input type="hidden" name="business" value="">
 <div style="flex: 1 1 100%; display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: baseline"><span style="font-family: 'Oswald', 'Arial Narrow', sans-serif; font-weight: 600; font-size: 15px; letter-spacing: 2px; text-transform: uppercase">Vendor</span><span class="op-biz" style="font-family: 'Oswald', 'Arial Narrow', sans-serif; font-weight: 700; font-size: 24px; text-transform: uppercase"></span></div>
-<div style="flex: 1 1 100%; background: #FFD23F; border: 3px solid #161412; padding: 16px 20px">Haven’t read it yet? Open the vendor pack first. It takes about five minutes.</div>
+<div style="flex: 1 1 100%; background: #FFD23F; border: 3px solid #161412; padding: 16px 20px">Haven’t read it yet? <a class="op-pack" href="vendor-pack.html" style="font-weight: 700">Open the vendor pack first.</a> It takes about five minutes.</div>
 <div style="flex: 1 1 240px; display: flex; flex-direction: column; gap: 6px"><label for="f-name" style="font-family: 'Oswald', 'Arial Narrow', sans-serif; font-weight: 600; font-size: 15px; letter-spacing: 2px; text-transform: uppercase">Your full name</label><input id="f-name" name="name" type="text" required style="box-sizing: border-box; width: 100%; height: 54px; padding: 0 14px; border: 3px solid #161412; background: #F1EADB; color: #161412; font: inherit"></div>
 <div style="flex: 1 1 240px; display: flex; flex-direction: column; gap: 6px"><label for="f-role" style="font-family: 'Oswald', 'Arial Narrow', sans-serif; font-weight: 600; font-size: 15px; letter-spacing: 2px; text-transform: uppercase">Your role at the business</label><input id="f-role" name="role" type="text" required placeholder="Owner, manager…" style="box-sizing: border-box; width: 100%; height: 54px; padding: 0 14px; border: 3px solid #161412; background: #F1EADB; color: #161412; font: inherit"></div>
 <div style="flex: 1 1 240px; display: flex; flex-direction: column; gap: 6px"><label for="f-email" style="font-family: 'Oswald', 'Arial Narrow', sans-serif; font-weight: 600; font-size: 15px; letter-spacing: 2px; text-transform: uppercase">Email</label><input id="f-email" name="email" type="email" required placeholder="you@example.com" style="box-sizing: border-box; width: 100%; height: 54px; padding: 0 14px; border: 3px solid #161412; background: #F1EADB; color: #161412; font: inherit"></div>
@@ -241,6 +241,7 @@ input:focus,select:focus,textarea:focus{outline:3px solid var(--op-focus,#4FA9E3
   var f=wrap.querySelector("form");
   f.querySelector('[name="vendor_code"]').value=v; f.querySelector('[name="business"]').value=n;
   f.querySelector(".op-biz").textContent=n||"—";
+  wrap.querySelectorAll(".op-pack").forEach(function(a){a.href="vendor-pack.html"+(v?"?v="+encodeURIComponent(v)+(n?"&n="+encodeURIComponent(n):""):"");});
   f.querySelector('[name="_subject"]').value="Vendor checklist: "+step+(n?" ("+n+")":"");
   f.querySelector('[name="_next"]').value="https://openpalmsfestival.com/"+back+"done="+step;
   f.addEventListener("submit",function(ev){var big=[].some.call(f.querySelectorAll('input[type=file]'),function(i){return i.files[0]&&i.files[0].size>5e6});
@@ -250,7 +251,9 @@ input:focus,select:focus,textarea:focus{outline:3px solid var(--op-focus,#4FA9E3
 <script src="assets/sheet.js?v=6"></script>
 <script>window.OP_VI_EXTRA = {
 "TBC": "Sẽ cập nhật",
-"Haven’t read it yet? Open the vendor pack first. It takes about five minutes.": "Chưa đọc? Hãy mở cẩm nang gian hàng trước. Chỉ mất khoảng năm phút.",
+"Haven’t read it yet?": "Chưa đọc?",
+"Open the vendor pack first.": "Hãy mở cẩm nang gian hàng trước.",
+"It takes about five minutes.": "Chỉ mất khoảng năm phút.",
 "Your full name": "Họ tên đầy đủ",
 "Your role at the business": "Vai trò của bạn",
 "Owner, manager…": "Chủ, quản lý…",
@@ -489,6 +492,8 @@ input:focus,select:focus,textarea:focus{outline:3px solid var(--op-focus,#4FA9E3
 "Email us and we’ll get back to you.": "Hãy email cho chúng tôi, chúng tôi sẽ phản hồi.",
 "Ready to sell?": "Sẵn sàng bán hàng?",
 "Apply now": "Đăng ký ngay",
+"Got it all?": "Đã nắm hết chưa?",
+"Back to your checklist": "Về danh sách của bạn",
 "Vendor portal | Open Palms Festival": "Cổng gian hàng | Lễ hội Open Palms",
 "Vendor portal": "Cổng gian hàng",
 "You’re in. Let’s get you ready.": "Bạn đã được chọn. Cùng chuẩn bị nhé.",
@@ -529,7 +534,6 @@ input:focus,select:focus,textarea:focus{outline:3px solid var(--op-focus,#4FA9E3
 "Read and sign.": "Đọc và ký.",
 "Read the vendor pack, then confirm each point below and sign with your full name. This is your agreement with Open Palms.": "Đọc cẩm nang gian hàng, sau đó xác nhận từng mục bên dưới và ký bằng họ tên đầy đủ. Đây là thỏa thuận của bạn với Open Palms.",
 "Send": "Gửi",
-"Back to your checklist": "Về danh sách của bạn",
 "Menu and prices.": "Thực đơn và giá.",
 "Send us exactly what you’ll sell and what it costs. We’ll approve it or come back to you with questions.": "Gửi cho chúng tôi chính xác những món bạn sẽ bán và giá. Chúng tôi sẽ duyệt hoặc liên hệ lại nếu có câu hỏi.",
 "Documents.": "Giấy tờ.",

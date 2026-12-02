@@ -57,7 +57,7 @@ input:focus,select:focus,textarea:focus{outline:3px solid var(--op-focus,#4FA9E3
 <div style="background: #F1EADB; border: 3px solid #161412; padding: 24px 26px"><p style="margin: 0 0 8px; font-family: 'Oswald', 'Arial Narrow', sans-serif; font-weight: 700; font-size: 24px; line-height: 1.15; text-transform: uppercase">Staff wristbands</p><p style="margin: 0">Picked up at check-in.</p></div>
 <div style="background: #F1EADB; border: 3px solid #161412; padding: 24px 26px"><p style="margin: 0 0 8px; font-family: 'Oswald', 'Arial Narrow', sans-serif; font-weight: 700; font-size: 24px; line-height: 1.15; text-transform: uppercase">Payout</p><p style="margin: 0">After the festival.</p></div>
 </div></section>
-<section class="op-sec" style="padding-bottom: 104px; display: flex; flex-wrap: wrap; gap: 18px 28px; align-items: center"><a href="vendor-pack.html" style="display: inline-flex; align-items: center; height: 56px; padding: 0 28px; background: #161412; color: #F1EADB; font-family: 'Oswald', 'Arial Narrow', sans-serif; font-weight: 700; font-size: 20px; letter-spacing: 3px; text-transform: uppercase; text-decoration: none; transform: rotate(-1deg); background: #FFD23F; color: #161412; border: 3px solid #161412">Read the vendor pack</a><p style="margin: 0">Stuck on anything? Email <a href="mailto:festival@thetravelingchurch.com">festival@thetravelingchurch.com</a></p></section>
+<section class="op-sec" style="padding-bottom: 104px; display: flex; flex-wrap: wrap; gap: 18px 28px; align-items: center"><a class="op-pack" href="vendor-pack.html" style="display: inline-flex; align-items: center; height: 56px; padding: 0 28px; background: #161412; color: #F1EADB; font-family: 'Oswald', 'Arial Narrow', sans-serif; font-weight: 700; font-size: 20px; letter-spacing: 3px; text-transform: uppercase; text-decoration: none; transform: rotate(-1deg); background: #FFD23F; color: #161412; border: 3px solid #161412">Read the vendor pack</a><p style="margin: 0">Stuck on anything? Email <a href="mailto:festival@thetravelingchurch.com">festival@thetravelingchurch.com</a></p></section>
 </main>
 <script>
 (function(){
@@ -77,6 +77,7 @@ input:focus,select:focus,textarea:focus{outline:3px solid var(--op-focus,#4FA9E3
     document.getElementById("op-bar").style.width=(100*d/steps.length)+"%";
   }
   render();
+  document.querySelectorAll(".op-pack").forEach(function(a){a.href="vendor-pack.html"+(v?"?v="+encodeURIComponent(v)+(n?"&n="+encodeURIComponent(n):""):"");});
   if(v){ fetch("https://script.google.com/macros/s/AKfycbyg2j4bFVGlCJl_n3ehdnAGTfOciFARRFby9a60g0WEM_NPLtwaW3TOLReIbJOEGahn/exec?v="+encodeURIComponent(v))
     .then(function(r){return r.json()}).then(function(j){ (j.done||[]).forEach(function(k){ if(done.indexOf(k)<0) done.push(k); }); try{localStorage.setItem("op-vendor-"+v,JSON.stringify(done))}catch(e){} render(); }).catch(function(){}); }
 })();
@@ -84,7 +85,9 @@ input:focus,select:focus,textarea:focus{outline:3px solid var(--op-focus,#4FA9E3
 <script src="assets/sheet.js?v=6"></script>
 <script>window.OP_VI_EXTRA = {
 "TBC": "Sẽ cập nhật",
-"Haven’t read it yet? Open the vendor pack first. It takes about five minutes.": "Chưa đọc? Hãy mở cẩm nang gian hàng trước. Chỉ mất khoảng năm phút.",
+"Haven’t read it yet?": "Chưa đọc?",
+"Open the vendor pack first.": "Hãy mở cẩm nang gian hàng trước.",
+"It takes about five minutes.": "Chỉ mất khoảng năm phút.",
 "Your full name": "Họ tên đầy đủ",
 "Your role at the business": "Vai trò của bạn",
 "Owner, manager…": "Chủ, quản lý…",
@@ -323,6 +326,8 @@ input:focus,select:focus,textarea:focus{outline:3px solid var(--op-focus,#4FA9E3
 "Email us and we’ll get back to you.": "Hãy email cho chúng tôi, chúng tôi sẽ phản hồi.",
 "Ready to sell?": "Sẵn sàng bán hàng?",
 "Apply now": "Đăng ký ngay",
+"Got it all?": "Đã nắm hết chưa?",
+"Back to your checklist": "Về danh sách của bạn",
 "Vendor portal | Open Palms Festival": "Cổng gian hàng | Lễ hội Open Palms",
 "Vendor portal": "Cổng gian hàng",
 "You’re in. Let’s get you ready.": "Bạn đã được chọn. Cùng chuẩn bị nhé.",
