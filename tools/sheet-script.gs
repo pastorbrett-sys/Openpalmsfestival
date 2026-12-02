@@ -35,7 +35,7 @@ function doPost(e) {
   if (tab === "Vendors" && !(p.link || [""])[0]) {
     // Vendor socials arrive as separate fields; they share one column in the sheet.
     p.link = [["facebook", "tiktok", "instagram", "website"].filter(function (k) { return (p[k] || [""])[0]; })
-      .map(function (k) { return k.charAt(0).toUpperCase() + k.slice(1) + ": " + p[k][0]; }).join("\n")];
+      .map(function (k) { return { facebook: "Facebook", tiktok: "TikTok", instagram: "Instagram", website: "Website" }[k] + ": " + p[k][0]; }).join("\n")];
   }
   if ((p._honey || [""])[0]) return ContentService.createTextOutput("skip");
   if (tab === CHECKLIST) return checklist(p);
@@ -201,6 +201,8 @@ function doGet(e) {
 // ---------------------------------------------------------------- team menu in the sheet
 function onOpen() {
   SpreadsheetApp.getUi().createMenu("Open Palms")
+    .addItem("Invite a vendor (approved in person)", "inviteVendor")
+    .addSeparator()
     .addItem("Accept selected vendors", "acceptVendors")
     .addItem("Waitlist selected vendors", "waitlistVendors")
     .addItem("Decline selected vendors", "declineVendors")
@@ -244,13 +246,7 @@ function acceptVendors() {
     s.sh.getRange(r, cLink).setValue(link);
     s.sh.getRange(r, cStatus).setValue("Invited");
     if (!s.sh.getRange(r, cFest).getValue()) s.sh.getRange(r, cFest).setValue(FESTIVAL);
-    send(v.email, "Open Palms: bạn đã được chọn! / You're in!",
-      "<p>Chào " + esc(v.name) + ",</p><p>Chúc mừng! <b>" + esc(v.business) + "</b> đã được chọn bán hàng tại Open Palms Đà Nẵng.</p>" +
-      "<p>Bước tiếp theo: mở cổng gian hàng riêng của bạn và hoàn thành 6 bước (ký điều khoản, thực đơn, giấy tờ, nhu cầu gian hàng, thanh toán, vòng tay). Hãy giữ đường dẫn này, đây là trang riêng của bạn.</p>" +
-      btn(link + "&lang=vi", "Mở cổng gian hàng") + '<p>Cẩm nang gian hàng: <a href="' + SITE + 'vendor-pack.html?lang=vi">' + SITE + "vendor-pack.html</a></p>",
-      "<p>Hi " + esc(v.name) + ",</p><p>Good news: <b>" + esc(v.business) + "</b> is in. You're selling at Open Palms Da Nang.</p>" +
-      "<p>Next, open your private vendor portal and work through the 6 steps: sign the terms, menu, documents, booth needs, payment and wristbands. Keep this link; it's your own page.</p>" +
-      btn(link, "Open your vendor portal") + '<p>Vendor pack: <a href="' + SITE + 'vendor-pack.html">' + SITE + "vendor-pack.html</a></p>");
+    acceptEmail(v, link);
   });
   SpreadsheetApp.getUi().alert("Done. " + s.rows.length + " vendor(s) accepted and emailed. Their portal links are in the Portal link column.");
 }
@@ -326,4 +322,40 @@ function notifyTeam(p, files) {
   };
   if (v("email")) opts.replyTo = v("email");
   MailApp.sendEmail(opts);
+}
+
+function acceptEmail(v, link) {
+  send(v.email, "Open Palms: bạn đã được chọn! / You're in!",
+      "<p>Chào " + esc(v.name) + ",</p><p>Chúc mừng! <b>" + esc(v.business) + "</b> đã được chọn bán hàng tại Open Palms Đà Nẵng.</p>" +
+      "<p>Bước tiếp theo: mở cổng gian hàng riêng của bạn và hoàn thành 6 bước (ký điều khoản, thực đơn, giấy tờ, nhu cầu gian hàng, thanh toán, vòng tay). Hãy giữ đường dẫn này, đây là trang riêng của bạn.</p>" +
+      btn(link + "&lang=vi", "Mở cổng gian hàng") + '<p>Cẩm nang gian hàng: <a href="' + SITE + 'vendor-pack.html?lang=vi">' + SITE + "vendor-pack.html</a></p>",
+      "<p>Hi " + esc(v.name) + ",</p><p>Good news: <b>" + esc(v.business) + "</b> is in. You're selling at Open Palms Da Nang.</p>" +
+      "<p>Next, open your private vendor portal and work through the 6 steps: sign the terms, menu, documents, booth needs, payment and wristbands. Keep this link; it's your own page.</p>" +
+      btn(link, "Open your vendor portal") + '<p>Vendor pack: <a href="' + SITE + 'vendor-pack.html">' + SITE + "vendor-pack.html</a></p>");
+}
+
+// For vendors approved in person: no application needed. Asks for their details,
+// adds them to the Vendors tab, makes their portal link and (if an email is given) sends it.
+function inviteVendor() {
+  const ui = SpreadsheetApp.getUi();
+  const ask = function (q, hint) {
+    const r = ui.prompt("Invite a vendor", q + (hint ? "\n\n" + hint : ""), ui.ButtonSet.OK_CANCEL);
+    return r.getSelectedButton() === ui.Button.OK ? r.getResponseText().trim() : null;
+  };
+  const business = ask("Business name"); if (!business) return;
+  const name = ask("Contact name"); if (name === null) return;
+  const email = ask("Their email", "Leave it blank to just get the link and send it yourself (Zalo, WhatsApp…)."); if (email === null) return;
+  const what = ask("What they sell", "For example: Food and drink, Makers and merch."); if (what === null) return;
+  const sh = SpreadsheetApp.getActive().getSheetByName("Vendors");
+  sh.appendRow([new Date(), business, name, email, what, "", "", "Invited in person"]);
+  const r = sh.getLastRow();
+  const code = "DN-" + Utilities.getUuid().replace(/-/g, "").slice(0, 6).toUpperCase();
+  const link = portalLink(code, business);
+  sh.getRange(r, col(sh, "Vendor code")).setValue(code);
+  sh.getRange(r, col(sh, "Portal link")).setValue(link);
+  sh.getRange(r, col(sh, "Status")).setValue("Invited");
+  sh.getRange(r, col(sh, "Festival")).setValue(FESTIVAL);
+  col(sh, "Steps done");
+  if (email) acceptEmail({ business: business, name: name, email: email }, link);
+  ui.alert(business + " is in.", (email ? "Their portal link was emailed to " + email + ".\n\n" : "") + "Portal link (also saved in the sheet):\n" + link, ui.ButtonSet.OK);
 }
