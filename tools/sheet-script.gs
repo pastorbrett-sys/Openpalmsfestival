@@ -515,6 +515,7 @@ const EMAIL_ITEMS = {"Tour title partner": ["tour-title", "Đối tác danh hi�
 // Sponsors get a branded confirmation with the package they picked, in the language they used on the page.
 function afterSponsor(p) {
   const v = function (k) { return String((p[k] || [""])[0] || ""); };
+  try { notifyTeamSponsor(p); } catch (err) { console.error(err); }
   const to = v("email");
   if (!to) return;
   const lang = v("lang") === "vi" ? "vi" : "en";
@@ -601,4 +602,17 @@ function sponsorEmailHtml(name, company, items, lang) {
     '<tr><td style="padding:18px 4px;' + BODY + 'font-size:13px;color:#555">Open Palms &middot; ' + T.foot + '<br>' +
     '<a href="' + SITE + (vi ? '?lang=vi' : '') + '" style="color:' + INK + '">openpalmsfestival.com</a> &middot; festival@thetravelingchurch.com</td></tr>' +
     '</table></td></tr></table></body></html>';
+}
+
+// The team gets every sponsor package at festival@ (replaces the FormSubmit email).
+function notifyTeamSponsor(p) {
+  const v = function (k) { return String((p[k] || []).join(", ")); };
+  const rows = ["company", "name", "email", "phone", "whatsapp", "zalo", "website", "interest", "message", "lang"].filter(function (k) { return v(k); }).map(function (k) {
+    return '<tr><td style="padding:6px 10px;border:1px solid #ccc;font-weight:bold;vertical-align:top">' + esc(k === "interest" ? "picked" : k) +
+      '</td><td style="padding:6px 10px;border:1px solid #ccc;white-space:pre-wrap">' + esc(v(k)) + "</td></tr>";
+  }).join("");
+  const opts = { to: TEAM_EMAIL, name: MAIL.name, subject: "New sponsor package: " + (v("company") || v("name") || "(no name)"),
+    htmlBody: '<p style="font-family:Arial,sans-serif">A sponsor sent a package. It\'s also in the Sponsors tab.</p><table style="font-family:Arial,sans-serif;font-size:14px;border-collapse:collapse">' + rows + "</table>" };
+  if (v("email")) opts.replyTo = v("email");
+  MailApp.sendEmail(opts);
 }
