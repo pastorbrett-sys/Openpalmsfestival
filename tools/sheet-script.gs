@@ -30,7 +30,7 @@ const TAB_INFO = {
     "New applications land here as New. They get a confirmation email automatically.",
     "To decide: click their row, then Open Palms menu > Accept, Waitlist or Decline. It asks before emailing.",
     "Accept emails them their private portal link.",
-    "Met someone in person? Open Palms menu > Send someone the vendor application. Everyone applies.",
+    "Met someone in person? Open Palms menu > Invite a vendor.",
     "Status, Vendor code, Portal link and Steps done fill in by themselves. Don't edit the code or link."]],
   "Vendor Checklist": ["Vendor checklist", [
     "One row for each step a vendor finishes in their portal.",
@@ -266,7 +266,7 @@ function onOpen() {
   SpreadsheetApp.getUi().createMenu("Open Palms")
     .addItem("How to use this sheet", "showGuide")
     .addSeparator()
-    .addItem("Send someone the vendor application", "inviteVendor")
+    .addItem("Invite a vendor (approved in person)", "inviteVendor")
     .addSeparator()
     .addItem("Accept selected vendors", "acceptVendors")
     .addItem("Waitlist selected vendors", "waitlistVendors")
@@ -399,22 +399,30 @@ function acceptEmail(v, link) {
       btn(link, "Open your vendor portal") + '<p>Vendor pack: <a href="' + SITE + 'vendor-pack.html">' + SITE + "vendor-pack.html</a></p>");
 }
 
-// For vendors you meet in person: everyone still applies, so this just sends them the application.
+// For vendors approved in person: no application needed. Asks for their details,
+// adds them to the Vendors tab, makes their portal link and (if an email is given) sends it.
 function inviteVendor() {
   const ui = SpreadsheetApp.getUi();
   const ask = function (q, hint) {
-    const r = ui.prompt("Send the vendor application", q + (hint ? "\n\n" + hint : ""), ui.ButtonSet.OK_CANCEL);
+    const r = ui.prompt("Invite a vendor", q + (hint ? "\n\n" + hint : ""), ui.ButtonSet.OK_CANCEL);
     return r.getSelectedButton() === ui.Button.OK ? r.getResponseText().trim() : null;
   };
-  const link = SITE + "vendors.html";
-  const name = ask("Their name"); if (name === null) return;
+  const business = ask("Business name"); if (!business) return;
+  const name = ask("Contact name"); if (name === null) return;
   const email = ask("Their email", "Leave it blank to just get the link and send it yourself (Zalo, WhatsApp…)."); if (email === null) return;
-  if (email) {
-    send(email, "Open Palms: mời bạn đăng ký gian hàng / your invitation to sell",
-      "<p>Chào " + esc(name) + ",</p><p>Rất vui được gặp bạn! Chúng tôi muốn mời bạn bán hàng tại Open Palms Đà Nẵng. Hãy điền đơn đăng ký ngắn này, chúng tôi sẽ phản hồi nhanh.</p>" + btn(link + "?lang=vi", "Đăng ký gian hàng"),
-      "<p>Hi " + esc(name) + ",</p><p>Great to meet you! We'd love you to sell at Open Palms Da Nang. Fill in this short application and we'll get back to you quickly.</p>" + btn(link, "Apply to sell"));
-  }
-  ui.alert(email ? "Sent to " + email + "." : "Here's the link to send.", "Application link:\n" + link + "\n\nWhen they apply they'll show up on the Vendors tab as New. Select their row, then Open Palms > Accept.", ui.ButtonSet.OK);
+  const what = ask("What they sell", "For example: Food and drink, Makers and merch."); if (what === null) return;
+  const sh = SpreadsheetApp.getActive().getSheetByName("Vendors");
+  sh.appendRow([new Date(), business, name, email, what, "", "", "Invited in person"]);
+  const r = sh.getLastRow();
+  const code = "DN-" + Utilities.getUuid().replace(/-/g, "").slice(0, 6).toUpperCase();
+  const link = portalLink(code, business);
+  sh.getRange(r, col(sh, "Vendor code")).setValue(code);
+  sh.getRange(r, col(sh, "Portal link")).setValue(link);
+  sh.getRange(r, col(sh, "Status")).setValue("Invited");
+  sh.getRange(r, col(sh, "Festival")).setValue(FESTIVAL);
+  col(sh, "Steps done");
+  if (email) acceptEmail({ business: business, name: name, email: email }, link);
+  ui.alert(business + " is in.", (email ? "Their portal link was emailed to " + email + ".\n\n" : "") + "Portal link (also saved in the sheet):\n" + link, ui.ButtonSet.OK);
 }
 
 // ---------------------------------------------------------------- "How to use" tab
@@ -434,10 +442,9 @@ const GUIDE_ROWS = [
   ["2. YOU: click their row (or several), then Open Palms menu > Accept, Waitlist or Decline. It asks before sending anything."],
   ["3. Accept makes their vendor code and private portal link, saves both in the row, and emails them the link."],
   [""],
-  ["# You met a vendor in person"],
-  ["Everyone fills in the application, even people you already want."],
-  ["YOU: Open Palms menu > Send someone the vendor application. Leave the email blank to get the link and send it on Zalo or WhatsApp."],
-  ["When they apply, select their row and Accept."],
+  ["# You approved someone in person"],
+  ["YOU: Open Palms menu > Invite a vendor. Type their business, name, email and what they sell."],
+  ["Leave the email blank to just get the link on screen and send it yourself on Zalo or WhatsApp."],
   [""],
   ["# A vendor works through their checklist"],
   ["Each step adds a row to Vendor Checklist, emails festival@ with any files attached, and emails the vendor what's left."],
