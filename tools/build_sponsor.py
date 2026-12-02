@@ -142,7 +142,7 @@ def build():
     # package + form
     o.append(f'<section id="op-package" class="op-sec" style="padding-bottom: 120px"><h2 style="{H2}">{t("Your package", "Gói của bạn")}</h2>')
     o.append(f'<form class="op-form" data-sheet="Sponsors" action="https://formsubmit.co/festival@thetravelingchurch.com" method="POST" style="background: {PAPER}; border: 3px solid {INK}; padding: 36px; display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">')
-    o.append('<input type="hidden" name="_subject" value="New Open Palms sponsor package">\n<input type="hidden" name="_next" value="https://openpalmsfestival.com/thanks.html?from=sponsor">\n<input type="hidden" name="_captcha" value="false">\n<input type="hidden" name="_template" value="table">\n<input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="display: none">\n<input type="hidden" name="interest" id="op-interest" value="">')
+    o.append('<input type="hidden" name="_subject" value="New Open Palms sponsor package">\n<input type="hidden" name="_next" value="https://openpalmsfestival.com/thanks.html?from=sponsor">\n<input type="hidden" name="_captcha" value="false">\n<input type="hidden" name="_template" value="table">\n<input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="display: none">\n<input type="hidden" name="interest" id="op-interest" value="">\n<input type="hidden" name="lang" id="op-lang-field" value="en">')
     o.append(f'<div style="flex: 1 1 100%"><p id="op-empty" style="margin: 0; font-weight: 600">{t("Nothing picked yet. Tap the placements above, or just send your details and we’ll help you choose.", "Chưa chọn gì. Hãy chạm vào các vị trí ở trên, hoặc chỉ cần gửi thông tin, chúng tôi sẽ giúp bạn chọn.")}</p><ul id="op-picked" class="op-picked"></ul></div>')
     o.append(SUB("Your details", "Thông tin của bạn"))
     o.extend([
@@ -191,6 +191,8 @@ def build():
   var pick=new URLSearchParams(location.search).get("pick");
   if(pick) pick.split(",").forEach(function(k){var b=document.querySelector('.op-item[data-key="'+k+'"]'); if(b&&!b.disabled){b.click();}});
   document.addEventListener("op-lang",render);
+  var lf=document.getElementById("op-lang-field"), sb=document.querySelector('#op-package button[type=submit]');
+  if(sb) sb.addEventListener("click",function(){lf.value=vi()?"vi":"en";});
   render();
 })();
 </script>""")
