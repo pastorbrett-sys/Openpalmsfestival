@@ -23,14 +23,33 @@ const TABS = {
 // Every data tab has a title (row 1) and instructions (row 2) above the table; column headers sit on row HR.
 const HR = 4;
 const TAB_INFO = {
-  "Mailing List": ["Mailing list", "People who tapped Keep me posted on the website. New sign-ups appear at the bottom by themselves."],
-  "Vendors": ["Vendors", "Applications land here as New and get a confirmation email. To decide: click a row, then Open Palms menu > Accept, Waitlist or Decline (it asks before emailing). Met someone in person? Open Palms > Invite a vendor. Status, Vendor code, Portal link and Steps done fill in by themselves: don't edit the code or link."],
-  "Vendor Checklist": ["Vendor checklist", "One row for each step a vendor finishes in their portal. Their files are emailed to festival@. Read each step, then type an x in Reviewed. Steps done on the Vendors tab updates by itself."],
-  "Artists": ["Artists", "Artist applications. We reach out by Instagram DM. Use the last columns to track who you've contacted."],
-  "Sponsors": ["Sponsors", "Sponsor enquiries. Reply from festival@ and use the last columns to track each conversation."],
-  "Volunteers": ["Volunteers", "Volunteer sign-ups. Use the last columns to track who you've placed and where."],
+  "Mailing List": ["Mailing list", [
+    "People who tapped Keep me posted on the website.",
+    "New sign-ups appear at the bottom by themselves."]],
+  "Vendors": ["Vendors", [
+    "New applications land here as New. They get a confirmation email automatically.",
+    "To decide: click their row, then Open Palms menu > Accept, Waitlist or Decline. It asks before emailing.",
+    "Accept emails them their private portal link.",
+    "Met someone in person? Open Palms menu > Invite a vendor.",
+    "Status, Vendor code, Portal link and Steps done fill in by themselves. Don't edit the code or link."]],
+  "Vendor Checklist": ["Vendor checklist", [
+    "One row for each step a vendor finishes in their portal.",
+    "Their files are emailed to festival@.",
+    "Read each step, then type an x in Reviewed.",
+    "Steps done on the Vendors tab updates by itself."]],
+  "Artists": ["Artists", [
+    "Artist applications.",
+    "We reach out by Instagram DM. Use the last columns to track who you've contacted."]],
+  "Sponsors": ["Sponsors", [
+    "Sponsor enquiries.",
+    "Reply from festival@ and use the last columns to track each conversation."]],
+  "Volunteers": ["Volunteers", [
+    "Volunteer sign-ups.",
+    "Use the last columns to track who you've placed and where."]],
 };
-const NOTE_KEEP = "Don't rename this tab or change the column headers: the website writes to them by name. Full guide: Open Palms menu > How to use this sheet.";
+const NOTE_KEEP = ["Don't rename this tab or change the column headers. The website writes to them by name.",
+  "Full guide: Open Palms menu > How to use this sheet."];
+function tabNote(name) { return TAB_INFO[name][1].concat(NOTE_KEEP).map(function (l) { return "•  " + l; }).join("\n"); }
 
 // Adds the title and instructions above each tab's table, once. Safe to run any time.
 function setupTabs() {
@@ -38,7 +57,10 @@ function setupTabs() {
   Object.keys(TAB_INFO).forEach(function (name) {
     const sh = ss.getSheetByName(name);
     if (!sh) return;
-    if (String(sh.getRange(1, 1).getValue()) === TAB_INFO[name][0]) return; // already set up
+    if (String(sh.getRange(1, 1).getValue()) === TAB_INFO[name][0]) {      // already set up: refresh the note if it changed
+      if (String(sh.getRange(2, 1).getValue()) !== tabNote(name)) decorateTab(sh, name);
+      return;
+    }
     if (String(sh.getRange(1, 1).getValue()) !== "Submitted at") return;     // unexpected layout: leave it alone
     sh.insertRowsBefore(1, HR - 1);
     decorateTab(sh, name);
@@ -46,12 +68,13 @@ function setupTabs() {
 }
 
 function decorateTab(sh, name) {
-  const width = Math.max(sh.getLastColumn(), 8);
-  sh.getRange(1, 1, 3, width).breakApart().setBackground(null).setFontColor("#161412").setFontWeight("normal");
-  sh.getRange(1, 1, 1, width).merge().setValue(TAB_INFO[name][0]).setFontSize(18).setFontWeight("bold").setVerticalAlignment("middle");
-  sh.getRange(2, 1, 1, width).merge().setValue(TAB_INFO[name][1] + "\n" + NOTE_KEEP).setWrap(true).setFontSize(11).setFontWeight("normal").setVerticalAlignment("top").setBackground("#F1EADB");
-  sh.getRange(3, 1, 1, width).merge().setValue("");
-  sh.setRowHeight(1, 40); sh.setRowHeight(2, 64); sh.setRowHeight(3, 10);
+  const all = Math.max(sh.getLastColumn(), 8), box = Math.min(all, 5);
+  sh.getRange(1, 1, 3, all).breakApart().setBackground(null).setFontColor("#161412").setFontWeight("normal").setValue("");
+  sh.getRange(1, 1, 1, box).merge().setValue(TAB_INFO[name][0]).setFontSize(18).setFontWeight("bold").setVerticalAlignment("middle");
+  const lines = TAB_INFO[name][1].length + NOTE_KEEP.length;
+  sh.getRange(2, 1, 1, box).merge().setValue(tabNote(name)).setWrap(true).setFontSize(11)
+    .setVerticalAlignment("middle").setBackground("#F1EADB");
+  sh.setRowHeight(1, 40); sh.setRowHeight(2, 22 * lines + 16); sh.setRowHeight(3, 10);
   sh.setFrozenRows(HR);
 }
 
