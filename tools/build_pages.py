@@ -48,6 +48,21 @@ PAGES = {
         ],
         confirm="I’ll keep an eye on my Instagram DMs.",
     ),
+    "vendors": dict(
+        color=YEL, tag="Vendors", title="Sell at Open Palms.",
+        intro="We’re building a market by the sea, with local food, drink and makers from Da Nang and beyond. Three days, thousands of people, one beach.",
+        notice=None, subject="New Open Palms vendor application", button="Send application", thanks="vendor",
+        fields=[
+            ("text", "v2-biz", "business", "Business name", True, "", None, False, ""),
+            ("text", "v2-name", "name", "Your name", True, "", None, False, ""),
+            ("email", "v2-email", "email", "Email", True, "you@example.com", None, False, ""),
+            ("select", "v2-type", "category", "What you sell", True, "", ["Food and drink", "Makers and merch", "Other"], False, ""),
+            ("text", "v2-link", "link", "Instagram or website", False, "@yourshop", None, False, ""),
+            ("text", "v2-phone", "phone", "Phone or WhatsApp", False, "+84 …", None, False, ""),
+            ("textarea", "v2-about", "details", "Tell us more", False, "What you sell, your price range, and anything you need for your stall.", None, True, ""),
+        ],
+        confirm=None,
+    ),
     "sponsors": dict(
         color=TURQ, tag="Sponsors", title="Back the weekend.",
         intro="Put your name behind three days that show peace is possible. Stages, the Prayer Pavilion, water stations and the welcome plaza can all carry a partner. Tell us who you are and we’ll send the sponsor deck.",
