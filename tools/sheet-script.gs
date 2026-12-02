@@ -200,7 +200,10 @@ function doGet(e) {
 
 // ---------------------------------------------------------------- team menu in the sheet
 function onOpen() {
+  try { buildGuide(false); } catch (err) { console.error(err); }
   SpreadsheetApp.getUi().createMenu("Open Palms")
+    .addItem("How to use this sheet", "showGuide")
+    .addSeparator()
     .addItem("Invite a vendor (approved in person)", "inviteVendor")
     .addSeparator()
     .addItem("Accept selected vendors", "acceptVendors")
@@ -358,4 +361,66 @@ function inviteVendor() {
   col(sh, "Steps done");
   if (email) acceptEmail({ business: business, name: name, email: email }, link);
   ui.alert(business + " is in.", (email ? "Their portal link was emailed to " + email + ".\n\n" : "") + "Portal link (also saved in the sheet):\n" + link, ui.ButtonSet.OK);
+}
+
+// ---------------------------------------------------------------- "How to use" tab
+const GUIDE = "How to use";
+const GUIDE_ROWS = [
+  ["# Open Palms Submissions: how to use"],
+  ["Every form on openpalmsfestival.com fills this sheet by itself. You only act where it says YOU."],
+  [""],
+  ["# The tabs"],
+  ["Mailing List: people who tapped \"Keep me posted\"."],
+  ["Vendors: vendor applications, plus everyone you accept or invite. Status shows where each one is."],
+  ["Vendor Checklist: one row for every step a vendor finishes in their portal."],
+  ["Artists, Sponsors, Volunteers: their applications."],
+  [""],
+  ["# A vendor applies"],
+  ["1. They land in Vendors as New and get a confirmation email automatically."],
+  ["2. YOU: click their row (or several), then Open Palms menu > Accept, Waitlist or Decline. It asks before sending anything."],
+  ["3. Accept makes their vendor code and private portal link, saves both in the row, and emails them the link."],
+  [""],
+  ["# You approved someone in person"],
+  ["YOU: Open Palms menu > Invite a vendor. Type their business, name, email and what they sell."],
+  ["Leave the email blank to just get the link on screen and send it yourself on Zalo or WhatsApp."],
+  [""],
+  ["# A vendor works through their checklist"],
+  ["Each step adds a row to Vendor Checklist, emails festival@ with any files attached, and emails the vendor what's left."],
+  ["Their Steps done column in Vendors updates by itself (for example 3/6). All six done = Checklist done."],
+  ["YOU: read each step, then type an x in the Reviewed column. Reply to the vendor if something needs fixing."],
+  [""],
+  ["# Reminders"],
+  ["YOU: Open Palms menu > Remind vendors with missing steps. It lists who gets one before sending."],
+  [""],
+  ["# Please don't"],
+  ["Rename tabs or change row 1 headers: the website writes to them by name."],
+  ["Delete or edit Vendor code or Portal link: they tie each vendor to their steps."],
+  [""],
+  ["# Good to know"],
+  ["The Open Palms menu appears a few seconds after the sheet opens. The first time you use it, Google asks you to allow it."],
+  ["Times are Vietnam time. Emails go out from your account as Open Palms Festival; replies go to festival@."],
+  ["Full process: https://claude.ai/artifact/PCeH5exqVXnP3vQsmAZG3L"],
+];
+
+function buildGuide(force) {
+  const ss = SpreadsheetApp.getActive();
+  let sh = ss.getSheetByName(GUIDE);
+  if (sh && !force) return sh;
+  if (!sh) sh = ss.insertSheet(GUIDE, 0);
+  sh.clear();
+  sh.getRange(1, 1, GUIDE_ROWS.length, 1).setValues(GUIDE_ROWS.map(function (r) { return [String(r[0]).replace(/^# /, "")]; }));
+  sh.setColumnWidth(1, 900);
+  sh.getRange(1, 1, GUIDE_ROWS.length, 1).setWrap(true).setVerticalAlignment("middle").setFontSize(11);
+  GUIDE_ROWS.forEach(function (r, i) {
+    if (String(r[0]).indexOf("# ") === 0) sh.getRange(i + 1, 1).setFontWeight("bold").setFontSize(i === 0 ? 16 : 13).setBackground(i === 0 ? "#FFD23F" : "#F1EADB");
+  });
+  sh.setTabColor("#161412");
+  sh.hideColumns(2, sh.getMaxColumns() - 1);
+  sh.setFrozenRows(1);
+  return sh;
+}
+
+function showGuide() {
+  const sh = buildGuide(false);
+  SpreadsheetApp.getActive().setActiveSheet(sh);
 }
