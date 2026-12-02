@@ -8,7 +8,11 @@
     var tab = f && f.getAttribute("data-sheet");
     if (!tab) return;
     try {
-      var data = new URLSearchParams(new FormData(f));
+      var data = new URLSearchParams();
+      new FormData(f).forEach(function (v, k) {
+        if (typeof v === "string") data.append(k, v);
+        else if (v && v.name) data.append(k, "(file sent by email) " + v.name);
+      });
       data.append("_sheet", tab);
       navigator.sendBeacon(SHEET_URL, data);
     } catch (e) {}

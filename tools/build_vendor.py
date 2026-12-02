@@ -196,6 +196,7 @@ def portal():
   var q=new URLSearchParams(location.search), v=q.get("v")||"", n=q.get("n");
   if(n) document.getElementById("op-vname").textContent=n;
   var done=[]; try{done=JSON.parse(localStorage.getItem("op-vendor-"+v)||"[]")}catch(e){}
+  var nd=q.get("done"); if(nd&&done.indexOf(nd)<0){done.push(nd); try{localStorage.setItem("op-vendor-"+v,JSON.stringify(done))}catch(e){}}
   var steps=document.querySelectorAll(".op-step");
   steps.forEach(function(li){
     var k=li.getAttribute("data-step"), a=li.querySelector(".op-start");
@@ -212,7 +213,212 @@ def portal():
     open(os.path.join(ROOT, "vendor-portal.html"), "w").write("\n".join(o))
 
 
+# ---------------------------------------------------------------- checklist step forms
+FIELD = f"box-sizing: border-box; width: 100%; height: 54px; padding: 0 14px; border: 3px solid {INK}; background: {PAPER}; color: {INK}; font: inherit"
+OPT = ("(optional)", "(không bắt buộc)")
+
+
+def F(kind, name, label, req=False, ph=None, opts=None, full=False, hint=None, accept="image/*,.pdf"):
+    """One form field. label/ph/hint are (en, vi) pairs; opts is a list of (en, vi)."""
+    fid = "f-" + name
+    lab = t(*label) + ("" if req or kind == "agree" else f' <span style="font-weight: 400; letter-spacing: 1px; text-transform: none">{t(*OPT)}</span>')
+    r = " required" if req else ""
+    p = f' placeholder="{t(*ph)}"' if ph else ""
+    flex = "1 1 100%" if full or kind in ("textarea", "checks", "agree") else "1 1 240px"
+    h = f'<p style="margin: 0; font-size: 15px">{t(*hint)}</p>' if hint else ""
+    if kind == "agree":
+        return (f'<label style="flex: {flex}; display: flex; gap: 12px; align-items: flex-start; font-weight: 600; cursor: pointer">'
+                f'<input type="checkbox" name="{name}" value="yes"{r} style="width: 22px; height: 22px; accent-color: {INK}; margin: 2px 0 0; flex: 0 0 auto"><span>{t(*label)}</span></label>')
+    if kind == "checks":
+        boxes = "".join(f'<label style="display: flex; gap: 10px; align-items: center; min-height: 44px; padding: 0 14px; border: 3px solid {INK}; cursor: pointer">'
+                        f'<input type="checkbox" name="{name}" value="{html.escape(e)}" style="width: 20px; height: 20px; accent-color: {INK}; margin: 0">{t(e, v)}</label>' for e, v in opts)
+        return f'<fieldset style="flex: {flex}; display: flex; flex-direction: column; gap: 6px; margin: 0; padding: 0; border: 0"><legend style="{LABEL}; padding: 0; margin-bottom: 6px">{lab}</legend><div style="display: flex; flex-wrap: wrap; gap: 10px">{boxes}</div>{h}</fieldset>'
+    if kind == "select":
+        o = f'<option value="">{t("Choose one", "Chọn một")}</option>' + "".join(f'<option value="{html.escape(e)}">{t(e, v)}</option>' for e, v in opts)
+        ctl = f'<select id="{fid}" name="{name}"{r} style="{FIELD}">{o}</select>'
+    elif kind == "textarea":
+        ctl = f'<textarea id="{fid}" name="{name}" rows="5"{r}{p} style="box-sizing: border-box; width: 100%; padding: 12px 14px; border: 3px solid {INK}; background: {PAPER}; color: {INK}; font: inherit; resize: vertical"></textarea>'
+    elif kind == "file":
+        ctl = f'<input id="{fid}" name="{name}" type="file" accept="{accept}"{r} style="{FIELD}; height: auto; padding: 12px 14px">'
+    else:
+        ctl = f'<input id="{fid}" name="{name}" type="{kind}"{r}{p} style="{FIELD}">'
+    return f'<div style="flex: {flex}; display: flex; flex-direction: column; gap: 6px"><label for="{fid}" style="{LABEL}">{lab}</label>{ctl}{h}</div>'
+
+
+def NOTE(en, vi, color=YEL):
+    return f'<div style="flex: 1 1 100%; background: {color}; border: 3px solid {INK}; padding: 16px 20px">{t(en, vi)}</div>'
+
+
+def SUB(en, vi):
+    return f'<p style="flex: 1 1 100%; margin: 12px 0 0; font-family: {OSW}; font-weight: 700; font-size: 24px; text-transform: uppercase; border-top: 3px solid {INK}; padding-top: 18px">{t(en, vi)}</p>'
+
+
+YES_NO = [("Yes", "Có"), ("No", "Không")]
+STEPS = [
+    dict(key="terms", color=PINK, title=("Read and sign.", "Đọc và ký."),
+         intro=("Read the vendor pack, then confirm each point below and sign with your full name. This is your agreement with Open Palms.",
+                "Đọc cẩm nang gian hàng, sau đó xác nhận từng mục bên dưới và ký bằng họ tên đầy đủ. Đây là thỏa thuận của bạn với Open Palms."),
+         fields=[
+             NOTE("Haven’t read it yet? Open the vendor pack first. It takes about five minutes.", "Chưa đọc? Hãy mở cẩm nang gian hàng trước. Chỉ mất khoảng năm phút."),
+             F("text", "name", ("Your full name", "Họ tên đầy đủ"), True),
+             F("text", "role", ("Your role at the business", "Vai trò của bạn"), True, ("Owner, manager…", "Chủ, quản lý…")),
+             F("email", "email", ("Email", "Email"), True, ("you@example.com", "ban@vidu.com")),
+             F("tel", "phone", ("Phone or WhatsApp", "Điện thoại hoặc WhatsApp"), True, ("+84 …", "+84 …")),
+             SUB("I agree that", "Tôi đồng ý rằng"),
+             F("agree", "agree_pack", ("I’ve read the vendor pack.", "Tôi đã đọc cẩm nang gian hàng."), True),
+             F("agree", "agree_fees", ("I accept the booth fee, the share of sales and the payment deadlines in the vendor pack.", "Tôi chấp nhận phí gian hàng, phần trăm doanh thu và hạn thanh toán trong cẩm nang."), True),
+             F("agree", "agree_menu", ("My menu and prices will be approved before the festival, and I’ll only sell what’s approved.", "Thực đơn và giá của tôi sẽ được duyệt trước lễ hội, và tôi chỉ bán những món đã được duyệt."), True),
+             F("agree", "agree_labels", ("Every dish will be labeled: vegetarian, vegan, halal, contains pork, contains alcohol.", "Mọi món sẽ được ghi nhãn: chay, thuần chay, halal, có thịt heo, có cồn."), True),
+             F("agree", "agree_cashless", ("All sales go through the Open Palms wristband system. No cash.", "Mọi giao dịch qua hệ thống vòng tay Open Palms. Không dùng tiền mặt."), True),
+             F("agree", "agree_safety", ("I’ll follow the food safety, fire and gas rules, and keep my documents valid through the festival.", "Tôi sẽ tuân thủ quy định an toàn thực phẩm, phòng cháy và gas, và giữ giấy tờ còn hiệu lực trong suốt lễ hội."), True),
+             F("agree", "agree_clean", ("No glass, no styrofoam, and I’ll leave my space clean.", "Không thủy tinh, không hộp xốp, và tôi sẽ giữ khu vực sạch sẽ."), True),
+             F("agree", "agree_cancel", ("I understand the cancellation and deposit refund terms.", "Tôi hiểu điều kiện hủy và hoàn tiền cọc."), True),
+             SUB("Sign", "Ký tên"),
+             F("text", "signature", ("Type your full name to sign", "Nhập họ tên đầy đủ để ký"), True, full=True, hint=("Typing your name here counts as your signature.", "Nhập tên tại đây được xem là chữ ký của bạn.")),
+         ]),
+    dict(key="menu", color=YEL, title=("Menu and prices.", "Thực đơn và giá."),
+         intro=("Send us exactly what you’ll sell and what it costs. We’ll approve it or come back to you with questions.",
+                "Gửi cho chúng tôi chính xác những món bạn sẽ bán và giá. Chúng tôi sẽ duyệt hoặc liên hệ lại nếu có câu hỏi."),
+         fields=[
+             F("text", "name", ("Your name", "Tên của bạn"), True),
+             F("email", "email", ("Email", "Email"), True, ("you@example.com", "ban@vidu.com")),
+             F("file", "menu_file", ("Upload your menu", "Tải lên thực đơn"), False, full=True, hint=("A photo or PDF of your menu with prices. Up to 5 MB.", "Ảnh hoặc PDF thực đơn có giá. Tối đa 5 MB.")),
+             F("textarea", "menu_items", ("Or type it here", "Hoặc nhập tại đây"), False, ("One item per line: name, price, labels. For example: Bánh mì chay, 35,000 VND, vegetarian", "Mỗi dòng một món: tên, giá, nhãn. Ví dụ: Bánh mì chay, 35.000 VND, chay")),
+             F("text", "budget_item", ("Your budget item", "Món giá bình dân"), True, ("Name and price", "Tên và giá"), hint=("At least one item everyone can afford.", "Ít nhất một món ai cũng mua được.")),
+             F("text", "price_range", ("Price range", "Khoảng giá"), True, ("Lowest to highest, in VND", "Thấp nhất đến cao nhất, VND")),
+             F("checks", "labels", ("Your menu includes", "Thực đơn của bạn có"), True, opts=[("Vegetarian", "Chay"), ("Vegan", "Thuần chay"), ("Halal", "Halal"), ("Contains pork", "Có thịt heo"), ("Contains alcohol", "Có cồn"), ("Gluten-free", "Không gluten")]),
+             F("text", "allergens", ("Common allergens", "Chất gây dị ứng"), False, ("Peanuts, shellfish, dairy…", "Đậu phộng, hải sản có vỏ, sữa…")),
+             F("select", "alcohol", ("Will you sell alcohol?", "Bạn có bán đồ uống có cồn không?"), True, opts=[("No", "Không"), ("Beer", "Bia"), ("Wine", "Rượu vang"), ("Spirits or cocktails", "Rượu mạnh hoặc cocktail")], hint=("Alcohol needs our approval and the right licence.", "Đồ uống có cồn cần được chấp thuận và có giấy phép phù hợp.")),
+             F("checks", "packaging", ("Your packaging", "Bao bì"), True, opts=[("Paper or card", "Giấy hoặc bìa"), ("Compostable", "Phân hủy sinh học"), ("Bamboo or leaf", "Tre hoặc lá"), ("Reusable", "Tái sử dụng"), ("Other", "Khác")], hint=("No glass and no styrofoam.", "Không thủy tinh và không hộp xốp.")),
+             F("textarea", "menu_notes", ("Anything else about your menu", "Ghi chú khác về thực đơn"), False),
+         ]),
+    dict(key="documents", color=TURQ, title=("Documents.", "Giấy tờ."),
+         intro=("Upload your licences and insurance. Photos or PDFs are fine. If something isn’t ready yet, tell us when you’ll have it.",
+                "Tải lên giấy phép và bảo hiểm. Ảnh hoặc PDF đều được. Nếu chưa có, hãy cho chúng tôi biết khi nào bạn có."),
+         fields=[
+             F("text", "name", ("Your name", "Tên của bạn"), True),
+             F("email", "email", ("Email", "Email"), True, ("you@example.com", "ban@vidu.com")),
+             SUB("Business licence", "Giấy phép kinh doanh"),
+             F("file", "licence_file", ("Upload your business licence", "Tải lên giấy phép kinh doanh"), False),
+             F("text", "tax_code", ("Tax code (MST)", "Mã số thuế (MST)"), False),
+             SUB("Food safety", "An toàn thực phẩm"),
+             F("file", "food_safety_file", ("Upload your food safety certificate", "Tải lên giấy chứng nhận an toàn thực phẩm"), False, hint=("Only for food and drink vendors.", "Chỉ dành cho gian hàng ăn uống.")),
+             F("date", "food_safety_expiry", ("Expiry date", "Ngày hết hạn"), False),
+             SUB("Insurance", "Bảo hiểm"),
+             F("file", "insurance_file", ("Upload your insurance certificate", "Tải lên giấy chứng nhận bảo hiểm"), False),
+             F("date", "insurance_expiry", ("Expiry date", "Ngày hết hạn"), False),
+             SUB("Not ready yet?", "Chưa có đủ?"),
+             F("textarea", "missing", ("What’s missing, and when you’ll have it", "Còn thiếu gì, và khi nào bạn có"), False),
+             NOTE("Each file can be up to 5 MB. If a file is bigger, email it to festival@thetravelingchurch.com with your business name.", "Mỗi tệp tối đa 5 MB. Nếu lớn hơn, hãy email đến festival@thetravelingchurch.com kèm tên gian hàng."),
+         ]),
+    dict(key="booth", color=BLUE, title=("Booth needs.", "Nhu cầu gian hàng."),
+         intro=("Tell us how you set up, so we can plan power, water, safety and where you go on the grounds.",
+                "Cho chúng tôi biết cách bạn dựng gian hàng, để lên kế hoạch điện, nước, an toàn và vị trí của bạn."),
+         fields=[
+             F("text", "name", ("Your name", "Tên của bạn"), True),
+             F("email", "email", ("Email", "Email"), True, ("you@example.com", "ban@vidu.com")),
+             SUB("Your space", "Không gian"),
+             F("select", "booth_size", ("Space you need", "Diện tích cần"), True, opts=[("3 × 3 m", "3 × 3 m"), ("3 × 6 m", "3 × 6 m"), ("Food truck or cart", "Xe bán đồ ăn hoặc xe đẩy"), ("Other", "Khác")]),
+             F("select", "tent", ("Your stall", "Gian hàng của bạn"), True, opts=[("I bring my own tent or stall", "Tôi tự mang lều hoặc quầy"), ("I need one", "Tôi cần được cung cấp")]),
+             SUB("Power and water", "Điện và nước"),
+             F("select", "power", ("Power", "Điện"), True, opts=[("None", "Không cần"), ("Light: lights, phone, card reader", "Nhẹ: đèn, điện thoại, máy thanh toán"), ("Medium: fridge, blender, coffee machine", "Trung bình: tủ lạnh, máy xay, máy pha cà phê"), ("Heavy: fryer, oven, grill", "Nặng: nồi chiên, lò nướng, bếp nướng điện")]),
+             F("textarea", "equipment", ("Your electric equipment", "Thiết bị điện của bạn"), False, ("Each item and its wattage, if you know it", "Từng thiết bị và công suất, nếu biết")),
+             F("select", "water", ("Water", "Nước"), True, opts=[("Not needed", "Không cần"), ("Nearby is fine", "Gần gian hàng là được"), ("I need a tap at my booth", "Tôi cần vòi nước tại gian hàng")]),
+             SUB("Cooking and safety", "Nấu nướng và an toàn"),
+             F("select", "cooking", ("Cooking on site", "Nấu tại chỗ"), True, opts=[("No cooking", "Không nấu"), ("Electric only", "Chỉ dùng điện"), ("Gas (LPG)", "Gas (LPG)"), ("Charcoal or open flame", "Than hoặc lửa trần")]),
+             F("select", "extinguisher", ("Will you bring a fire extinguisher?", "Bạn có mang bình chữa cháy không?"), True, opts=YES_NO, hint=("Required if you cook with gas or flame.", "Bắt buộc nếu nấu bằng gas hoặc lửa.")),
+             SUB("Staff and load-in", "Nhân viên và vào dựng"),
+             F("number", "staff_count", ("Staff at your booth", "Số nhân viên tại gian hàng"), True, ("2", "2")),
+             F("textarea", "staff_names", ("Staff names", "Tên nhân viên"), False, ("One per line, for their wristbands", "Mỗi dòng một tên, để làm vòng tay")),
+             F("select", "vehicle", ("Vehicle for load-in", "Phương tiện vào dựng"), True, opts=[("Motorbike", "Xe máy"), ("Car", "Ô tô"), ("Van", "Xe van"), ("Truck", "Xe tải"), ("None", "Không")]),
+             F("text", "plate", ("Licence plate", "Biển số xe"), False),
+             F("file", "setup_photo", ("Photo of your setup", "Ảnh gian hàng của bạn"), False, accept="image/*", hint=("From a past market or event, so we can see how you look.", "Từ một phiên chợ hoặc sự kiện trước, để chúng tôi hình dung gian hàng.")),
+             F("textarea", "booth_notes", ("Anything else we should know", "Điều khác chúng tôi nên biết"), False),
+         ]),
+    dict(key="payment", color=PINK, title=("Pay your booth fee.", "Thanh toán phí gian hàng."),
+         intro=("Pay the deposit or the full fee to lock in your spot, then tell us here so we can match your payment.",
+                "Đặt cọc hoặc thanh toán toàn bộ phí để giữ chỗ, sau đó báo cho chúng tôi tại đây để đối chiếu."),
+         fields=[
+             f'<div style="flex: 1 1 100%; background: {YEL}; border: 3px solid {INK}; padding: 16px 20px"><p style="margin: 0 0 8px; font-weight: 700">{t("How to pay", "Cách thanh toán")}</p>'
+             f'<p style="margin: 0">{t("Bank transfer details:", "Thông tin chuyển khoản:")} {TBC}</p><p style="margin: 6px 0 0">{t("Put your business name in the transfer note.", "Ghi tên gian hàng trong nội dung chuyển khoản.")}</p></div>',
+             F("text", "name", ("Your name", "Tên của bạn"), True),
+             F("email", "email", ("Email", "Email"), True, ("you@example.com", "ban@vidu.com")),
+             F("select", "paying", ("What you’re paying", "Bạn thanh toán"), True, opts=[("Deposit", "Tiền cọc"), ("Full booth fee", "Toàn bộ phí gian hàng"), ("Remaining balance", "Số tiền còn lại")]),
+             F("text", "amount", ("Amount paid", "Số tiền đã trả"), True, ("VND", "VND")),
+             F("select", "method", ("How you paid", "Hình thức thanh toán"), True, opts=[("Bank transfer", "Chuyển khoản ngân hàng"), ("MoMo", "MoMo"), ("Other", "Khác")]),
+             F("date", "paid_on", ("Date paid", "Ngày thanh toán"), True),
+             F("text", "payer", ("Name on the account you paid from", "Tên chủ tài khoản chuyển tiền"), True),
+             F("file", "receipt", ("Upload your transfer receipt", "Tải lên biên lai chuyển khoản"), False, hint=("A screenshot is fine.", "Ảnh chụp màn hình là được.")),
+             SUB("Invoice", "Hóa đơn"),
+             F("select", "invoice", ("Do you need a VAT invoice?", "Bạn có cần hóa đơn VAT (hóa đơn đỏ) không?"), True, opts=YES_NO),
+             F("text", "invoice_company", ("Company name for the invoice", "Tên công ty trên hóa đơn"), False),
+             F("text", "invoice_tax_code", ("Tax code for the invoice", "Mã số thuế trên hóa đơn"), False),
+             F("text", "invoice_address", ("Company address", "Địa chỉ công ty"), False, full=True),
+         ]),
+    dict(key="wristbands", color=YEL, title=("Wristband payments.", "Thanh toán bằng vòng tay."),
+         intro=("Every sale at Open Palms runs on wristbands. Tell us what you need at your counter and who we should train.",
+                "Mọi giao dịch tại Open Palms đều qua vòng tay. Cho chúng tôi biết bạn cần gì tại quầy và ai cần được hướng dẫn."),
+         fields=[
+             F("text", "name", ("Your name", "Tên của bạn"), True),
+             F("email", "email", ("Email", "Email"), True, ("you@example.com", "ban@vidu.com")),
+             SUB("At your counter", "Tại quầy"),
+             F("number", "registers", ("Payment points at your booth", "Số điểm thanh toán tại gian hàng"), True, ("1", "1"), hint=("How many people take payment at once.", "Số người thu tiền cùng lúc.")),
+             F("select", "device", ("Do you have a smartphone or tablet for the booth?", "Bạn có điện thoại thông minh hoặc máy tính bảng cho gian hàng không?"), True, opts=[("Yes, Android", "Có, Android"), ("Yes, iPhone or iPad", "Có, iPhone hoặc iPad"), ("No, we need a device", "Không, chúng tôi cần thiết bị")]),
+             F("select", "tips", ("Accept tips?", "Nhận tiền tip?"), True, opts=YES_NO),
+             SUB("Training", "Hướng dẫn"),
+             F("text", "trainee", ("Who should we train?", "Ai cần được hướng dẫn?"), True, ("Name", "Tên")),
+             F("tel", "trainee_phone", ("Their phone or WhatsApp", "Điện thoại hoặc WhatsApp của họ"), True, ("+84 …", "+84 …")),
+             F("select", "training_lang", ("Training language", "Ngôn ngữ hướng dẫn"), True, opts=[("Vietnamese", "Tiếng Việt"), ("English", "Tiếng Anh")]),
+             SUB("Payout", "Nhận tiền"),
+             F("text", "payout_name", ("Account holder name", "Tên chủ tài khoản"), True),
+             F("text", "payout_bank", ("Bank", "Ngân hàng"), True, ("Vietcombank, Techcombank…", "Vietcombank, Techcombank…")),
+             NOTE("Don’t send your account number here. We’ll collect it securely when the payment system is set up.", "Đừng gửi số tài khoản tại đây. Chúng tôi sẽ thu thập an toàn khi thiết lập hệ thống thanh toán.", TURQ),
+         ]),
+]
+
+
+def steps():
+    o = [head("Vendor checklist", "Your Open Palms vendor checklist step.", noindex=True)]
+    t("Vendor checklist | Open Palms Festival", "Danh sách gian hàng | Lễ hội Open Palms")
+    o.append("<main>")
+    for s in STEPS:
+        o.append(f'<div class="op-stepwrap" data-step="{s["key"]}" style="display: none">')
+        o.append(band(s["color"], "Vendor checklist", "Danh sách gian hàng", s["title"][0], s["title"][1], s["intro"][0], s["intro"][1]))
+        o.append('<section style="max-width: 1000px; margin: -64px auto 0; padding: 0 5% 104px; position: relative">')
+        o.append(f'<form class="op-form" data-sheet="Vendor Checklist" action="https://formsubmit.co/festival@thetravelingchurch.com" method="POST" enctype="multipart/form-data" style="background: {PAPER}; border: 3px solid {INK}; padding: 36px; display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">')
+        o.append(f'<input type="hidden" name="_subject" value="Vendor checklist: {s["key"]}">\n<input type="hidden" name="_next" value="https://openpalmsfestival.com/vendor-portal.html?done={s["key"]}">\n<input type="hidden" name="_captcha" value="false">\n<input type="hidden" name="_template" value="table">\n<input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="display: none">')
+        o.append(f'<input type="hidden" name="step" value="{s["key"]}"><input type="hidden" name="vendor_code" value=""><input type="hidden" name="business" value="">')
+        o.append(f'<div style="flex: 1 1 100%; display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: baseline"><span style="{LABEL}">{t("Vendor", "Gian hàng")}</span><span class="op-biz" style="font-family: {OSW}; font-weight: 700; font-size: 24px; text-transform: uppercase"></span></div>')
+        o.extend(s["fields"])
+        o.append(f'<div style="flex: 1 1 100%; display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: center; margin-top: 8px">'
+                 f'<button type="submit" style="flex: 0 0 auto; height: 56px; padding: 0 28px; border: 0; background: {INK}; color: {PAPER}; font-family: {OSW}; font-weight: 700; font-size: 20px; letter-spacing: 3px; text-transform: uppercase; cursor: pointer; transform: rotate(-1deg)">{t("Send", "Gửi")}</button>'
+                 f'<a class="op-toportal" href="vendor-portal.html" style="font-family: {OSW}; font-weight: 600; letter-spacing: 2px; text-transform: uppercase">{t("Back to your checklist", "Về danh sách của bạn")}</a></div>')
+        o.append("</form>\n</section>\n</div>")
+    o.append(f'<p class="op-nostep" style="display: none; max-width: 1000px; margin: 0 auto; padding: 72px 5%">{t("This step wasn’t found.", "Không tìm thấy bước này.")} <a href="vendor-portal.html">{t("Back to your checklist", "Về danh sách của bạn")}</a></p>')
+    o.append("</main>")
+    o.append("""<script>
+(function(){
+  var q=new URLSearchParams(location.search), step=q.get("step"), v=q.get("v")||"", n=q.get("n")||"";
+  var wrap=document.querySelector('.op-stepwrap[data-step="'+step+'"]');
+  if(!wrap){document.querySelector(".op-nostep").style.display="block";return;}
+  wrap.style.display="block";
+  var back="vendor-portal.html?"+(v?"v="+encodeURIComponent(v)+"&":"")+(n?"n="+encodeURIComponent(n)+"&":"");
+  document.querySelectorAll(".op-toportal, #op-back, .op-nostep a").forEach(function(a){a.href=back.replace(/[?&]$/,"");});
+  var f=wrap.querySelector("form");
+  f.querySelector('[name="vendor_code"]').value=v; f.querySelector('[name="business"]').value=n;
+  f.querySelector(".op-biz").textContent=n||"—";
+  f.querySelector('[name="_subject"]').value="Vendor checklist: "+step+(n?" ("+n+")":"");
+  f.querySelector('[name="_next"]').value="https://openpalmsfestival.com/"+back+"done="+step;
+  f.addEventListener("submit",function(ev){var big=[].some.call(f.querySelectorAll('input[type=file]'),function(i){return i.files[0]&&i.files[0].size>5e6});
+    if(big){alert("One of your files is over 5 MB. Please make it smaller or email it to festival@thetravelingchurch.com.");ev.preventDefault();}});
+})();
+</script>""")
+    o.append(foot())
+    open(os.path.join(ROOT, "vendor-step.html"), "w").write("\n".join(o))
+
+
 if __name__ == "__main__":
     pack()
     portal()
-    print("built vendor-pack.html, vendor-portal.html;", len(VI), "VI strings")
+    steps()
+    print("built vendor-pack, vendor-portal, vendor-step;", len(VI), "VI strings")
