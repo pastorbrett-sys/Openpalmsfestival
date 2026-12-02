@@ -12,7 +12,7 @@ ROOT = bv.ROOT
 
 # key, name (en, vi), line (en, vi), how many (en, vi), status
 GROUPS = [
-    (("Headline partnerships", "Đối tác chính"), YEL, [
+    (("Headline sponsorships", "Tài trợ chính"), YEL, [
         ("tour-title", ("Tour title partner", "Đối tác danh hiệu toàn chuyến"),
          ("Your name on Open Palms in all three cities: Da Nang, Abu Dhabi and the Holy Land.", "Tên của bạn gắn với Open Palms tại cả ba thành phố: Đà Nẵng, Abu Dhabi và Đất Thánh."),
          ("Only 1", "Chỉ 1"), None),
@@ -115,7 +115,7 @@ def build():
     t("Sponsors | Open Palms Festival", "Nhà tài trợ | Lễ hội Open Palms")
     o[0] = o[0].replace("</head>", CSS + "\n</head>")
     o.append("<main>")
-    o.append(band(TURQ, "Sponsors", "Nhà tài trợ", "Build your partnership.", "Xây dựng gói tài trợ của bạn.",
+    o.append(band(TURQ, "Sponsors", "Nhà tài trợ", "Build your sponsorship.", "Xây dựng gói tài trợ của bạn.",
                   "No fixed tiers. Pick exactly the placements you want, send us your package, and we’ll come back with pricing and a call.",
                   "Không có gói cố định. Chọn đúng những vị trí bạn muốn, gửi gói của bạn, chúng tôi sẽ phản hồi báo giá và hẹn trao đổi."))
 
