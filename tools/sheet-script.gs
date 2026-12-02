@@ -59,6 +59,7 @@ function setupTabs() {
     if (!sh) return;
     if (String(sh.getRange(1, 1).getValue()) === TAB_INFO[name][0]) {      // already set up: refresh the note if it changed
       if (String(sh.getRange(2, 1).getValue()) !== tabNote(name)) decorateTab(sh, name);
+      lockTop(sh);
       return;
     }
     if (String(sh.getRange(1, 1).getValue()) !== "Submitted at") return;     // unexpected layout: leave it alone
@@ -76,6 +77,14 @@ function decorateTab(sh, name) {
     .setVerticalAlignment("middle").setBackground("#F1EADB");
   sh.setRowHeight(1, 40); sh.setRowHeight(2, 22 * lines + 16); sh.setRowHeight(3, 10);
   sh.setFrozenRows(HR);
+  lockTop(sh);
+}
+
+// Keeps the title and instructions from being changed by accident: editing them shows a warning first.
+function lockTop(sh) {
+  const has = sh.getProtections(SpreadsheetApp.ProtectionType.RANGE).some(function (pr) { return pr.getDescription() === "Open Palms instructions"; });
+  if (has) return;
+  sh.getRange(1, 1, HR - 1, sh.getMaxColumns()).protect().setDescription("Open Palms instructions").setWarningOnly(true);
 }
 
 const TEAM_EMAIL = "festival@thetravelingchurch.com";
