@@ -2,7 +2,7 @@
 // Paste into the "Open Palms Submissions" sheet: Extensions > Apps Script.
 
 const TABS = {
-  "Be first to know": ["email", "city"],
+  "Mailing List": ["email", "city"],
   "Artists": ["artist_name", "contact_name", "email", "instagram", "genre", "based_in", "listen_link", "about", "watching_instagram"],
   "Vendors": ["business", "name", "email", "category", "link", "phone", "details"],
   "Sponsors": ["company", "name", "email", "phone", "website", "interest", "message"],
@@ -16,7 +16,12 @@ function doPost(e) {
   const lock = LockService.getScriptLock();
   lock.waitLock(10000);
   try {
-    const sheet = SpreadsheetApp.getActive().getSheetByName(tab);
+    const ss = SpreadsheetApp.getActive();
+    let sheet = ss.getSheetByName(tab);
+    if (!sheet && tab === "Mailing List") {
+      sheet = ss.getSheetByName("Be first to know");
+      if (sheet) sheet.setName("Mailing List");
+    }
     const row = [new Date()].concat(TABS[tab].map(function (f) {
       return String((p[f] || []).join(", ")).slice(0, 2000);
     }));
