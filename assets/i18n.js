@@ -1,0 +1,273 @@
+// Open Palms: English / Tiếng Việt switch.
+// Swaps every visible string (and placeholders, alt text, labels, page titles) for its Vietnamese version.
+// The choice is remembered on this device; ?lang=vi or ?lang=en in the address also works.
+(function () {
+  var VI = {
+    "Open Palms Festival | Da Nang, Vietnam": "Lễ hội Open Palms | Đà Nẵng, Việt Nam",
+    "Sections": "Các mục",
+    "What it is": "Lễ hội là gì",
+    "The weekend": "Ba ngày lễ hội",
+    "The grounds": "Khu lễ hội",
+    "Prayer Pavilion": "Nhà cầu nguyện",
+    "Where it goes": "Hành trình",
+    "Vendors": "Gian hàng",
+    "Be first to know": "Nhận tin sớm nhất",
+    "Menu": "Menu",
+    "Sections menu": "Menu các mục",
+    "What we believe": "Điều chúng tôi tin",
+    "Get involved": "Tham gia",
+    "Open Palms Music Festival Da Nang. A collage of palm trees, a festival crowd and an open upturned hand.": "Lễ hội âm nhạc Open Palms Đà Nẵng. Ảnh ghép hàng dừa, đám đông lễ hội và một bàn tay mở ngửa.",
+    "A music festival for peace between religions.": "Lễ hội âm nhạc vì hòa bình giữa các tôn giáo.",
+    "Three days": "Ba ngày",
+    "One beach": "Một bãi biển",
+    "Da Nang, Vietnam": "Đà Nẵng, Việt Nam",
+    "The invitation": "Lời mời",
+    "Be first to know.": "Nhận tin sớm nhất.",
+    "Dates, artists and tickets are still to come. Leave your name, email and home city, and you’ll hear before anyone else.": "Ngày diễn ra, nghệ sĩ và vé sẽ sớm được công bố. Hãy để lại tên, email và thành phố của bạn để nhận tin trước tất cả mọi người.",
+    "Name": "Tên",
+    "Your name": "Tên của bạn",
+    "Email": "Email",
+    "you@example.com": "ban@example.com",
+    "Home city": "Thành phố",
+    "Da Nang": "Đà Nẵng",
+    "Keep me posted": "Báo tin cho tôi",
+    "A real festival first. The peace is in who stands next to you.": "Trước hết là một lễ hội thật sự. Hòa bình nằm ở người đứng cạnh bạn.",
+    "Big artists, one stage, thousands of people.": "Nghệ sĩ lớn, một sân khấu, hàng nghìn người.",
+    "People come for the music.": "Mọi người đến vì âm nhạc.",
+    "The peace is in who ends up standing next to you.": "Hòa bình nằm ở người đứng cạnh bạn.",
+    "Collage of a raised open hand, a festival crowd and speaker stacks.": "Ảnh ghép một bàn tay mở giơ cao, đám đông lễ hội và dàn loa.",
+    "Five postage stamps side by side: a Buddha, the Om symbol, a cross, a crescent and star, and a Star of David.": "Năm con tem đặt cạnh nhau: tượng Phật, biểu tượng Om, thánh giá, trăng lưỡi liềm và ngôi sao, và Ngôi sao David.",
+    "We’re not the same. We can still love each other. Through music.": "Chúng ta không giống nhau. Nhưng vẫn có thể yêu thương nhau. Qua âm nhạc.",
+    "Nobody is asked to blend, convert or agree.": "Không ai bị yêu cầu hòa lẫn, cải đạo hay đồng ý.",
+    "Each faith stays fully itself.": "Mỗi đức tin vẫn trọn vẹn là chính mình.",
+    "Peace is something you do together.": "Hòa bình là điều chúng ta cùng nhau làm.",
+    "Why it exists": "Vì sao có lễ hội này",
+    "Religion makes the news when people fight. We want to show the other side.": "Tôn giáo lên bản tin khi người ta xung đột. Chúng tôi muốn cho thấy mặt còn lại.",
+    "Music is one of the few things every faith already shares.": "Âm nhạc là một trong số ít điều mà mọi đức tin đều có chung.",
+    "A weekend that shows peace instead of talking about it.": "Một dịp cuối tuần thể hiện hòa bình thay vì chỉ nói về nó.",
+    "Something people can stand inside, film and carry home.": "Một điều mọi người có thể đứng giữa, quay lại và mang về nhà.",
+    "Three days. One beach. Da Nang.": "Ba ngày. Một bãi biển. Đà Nẵng.",
+    "Three days of music on the beach in Da Nang, Vietnam.": "Ba ngày âm nhạc trên bãi biển Đà Nẵng, Việt Nam.",
+    "Vietnamese artists alongside international acts.": "Nghệ sĩ Việt Nam cùng nghệ sĩ quốc tế.",
+    "It starts with the faiths that live here: Buddhist and Christian communities, side by side.": "Bắt đầu từ những đức tin ngay tại đây: cộng đồng Phật giáo và Kitô giáo, bên cạnh nhau.",
+    "Open to everyone, of any faith or none.": "Chào đón tất cả mọi người, dù theo đức tin nào hay không theo đức tin nào.",
+    "Collage of a beach at dusk, palm trees, and a festival stage on the sand with boats in the water.": "Ảnh ghép bãi biển lúc hoàng hôn, hàng dừa và sân khấu lễ hội trên cát với thuyền trên mặt nước.",
+    "One path from the gate to the sea.": "Một lối đi từ cổng ra biển.",
+    "Walk in from the road, top up your wristband, and follow one wide path. The stage, the bars, the food and the Prayer Pavilion all branch off it.": "Đi vào từ đường lớn, nạp tiền vào vòng tay và theo một lối đi rộng. Sân khấu, quầy bar, khu ẩm thực và Nhà cầu nguyện đều rẽ ra từ lối này.",
+    "Concept map of the festival grounds: entrance and wristbands, welcome plaza, main stage and crowd field, bars, food market, second stage on the beach, and the Prayer Pavilion in a quiet garden.": "Bản đồ phác thảo khu lễ hội: lối vào và quầy vòng tay, quảng trường chào đón, sân khấu chính và khu khán giả, quầy bar, chợ ẩm thực, sân khấu thứ hai trên bãi biển, và Nhà cầu nguyện trong khu vườn yên tĩnh.",
+    "Concept sketch, not to scale. No venue is chosen yet. Select the map to open it full size.": "Bản phác thảo, không theo tỷ lệ. Chưa chọn địa điểm. Chạm vào bản đồ để xem cỡ lớn.",
+    "The Prayer Pavilion": "Nhà cầu nguyện",
+    "One pavilion. Everyone facing their own way.": "Một nhà cầu nguyện. Mỗi người hướng về phía của mình.",
+    "A shared prayer space on the grounds, open all weekend.": "Một không gian cầu nguyện chung trong khu lễ hội, mở cửa suốt ba ngày.",
+    "Set in a quiet garden, away from both stages.": "Nằm trong khu vườn yên tĩnh, cách xa cả hai sân khấu.",
+    "Designed with advice from each faith it serves.": "Được thiết kế với sự góp ý của từng đức tin mà nơi này phục vụ.",
+    "Layout of the shared Prayer Pavilion: prayer mats facing Mecca, chairs facing Jerusalem, an open center, and curtained bays for the Buddha statue, the Hindu statue and the cross.": "Sơ đồ Nhà cầu nguyện chung: thảm cầu nguyện hướng về Mecca, ghế hướng về Jerusalem, khoảng giữa để trống, và các gian có rèm cho tượng Phật, tượng Hindu và thánh giá.",
+    "Draft layout. Details are being checked with an adviser from each faith.": "Sơ đồ nháp. Các chi tiết đang được kiểm tra cùng cố vấn của từng đức tin.",
+    "Where it goes: Da Nang, Abu Dhabi, the Holy Land": "Hành trình: Đà Nẵng, Abu Dhabi, Đất Thánh",
+    "Where it goes: Da Nang, Abu Dhabi, the Holy Land. Three torn panels of a tropical beach, a desert skyline and old stone hills, with one open hand reaching across all three.": "Hành trình: Đà Nẵng, Abu Dhabi, Đất Thánh. Ba mảnh giấy xé: bãi biển nhiệt đới, đường chân trời sa mạc và những ngọn đồi đá cổ, với một bàn tay mở vươn qua cả ba.",
+    "It starts in Da Nang.": "Bắt đầu từ Đà Nẵng.",
+    "Each stop adds the faiths of that place.": "Mỗi điểm dừng thêm vào những đức tin của nơi đó.",
+    "It builds toward the Holy Land.": "Hướng tới Đất Thánh.",
+    "Where every religion stands on the same ground.": "Nơi mọi tôn giáo cùng đứng trên một mảnh đất.",
+    "The open hand stays the same.": "Bàn tay mở vẫn luôn như vậy.",
+    "Each city brings its own culture and artists.": "Mỗi thành phố mang đến văn hóa và nghệ sĩ của riêng mình.",
+    "The rest gets built together.": "Phần còn lại, chúng ta cùng nhau xây dựng.",
+    "Artists": "Nghệ sĩ",
+    "Play the first one. Any genre, any faith, or none.": "Biểu diễn ở mùa đầu tiên. Mọi thể loại, mọi đức tin, hoặc không theo đức tin nào.",
+    "I want to play": "Tôi muốn biểu diễn",
+    "Sponsors": "Nhà tài trợ",
+    "Put your name behind a weekend that shows peace.": "Đồng hành cùng một dịp cuối tuần thể hiện hòa bình.",
+    "I want to back it": "Tôi muốn tài trợ",
+    "Volunteers": "Tình nguyện viên",
+    "Help run the gate, the grounds and the Prayer Pavilion.": "Hỗ trợ ở cổng, trong khu lễ hội và tại Nhà cầu nguyện.",
+    "I want to help": "Tôi muốn giúp",
+    "Sell at Open Palms.": "Mở gian hàng tại Open Palms.",
+    "We’re building a market by the sea, with local food, drink and makers from Da Nang and beyond. Three days, thousands of people, one beach.": "Chúng tôi đang xây dựng một khu chợ bên biển với đồ ăn, thức uống và sản phẩm thủ công từ Đà Nẵng và khắp nơi. Ba ngày, hàng nghìn người, một bãi biển.",
+    "Food and drink": "Đồ ăn và thức uống",
+    "Street food, local favourites, coffee, smoothies, coconuts and dessert. Vegetarian and halal options especially welcome.": "Đồ ăn đường phố, món địa phương, cà phê, sinh tố, dừa và tráng miệng. Đặc biệt chào đón các lựa chọn chay và halal.",
+    "Makers and merch": "Đồ thủ công và vật phẩm",
+    "Local crafts, clothing, art, prints and beach gear from independent makers.": "Đồ thủ công địa phương, quần áo, tranh, ấn phẩm và đồ đi biển từ các nhà sản xuất độc lập.",
+    "How it works": "Cách thức hoạt động",
+    "The festival is cashless. Guests pay with their wristband.": "Lễ hội không dùng tiền mặt. Khách thanh toán bằng vòng tay.",
+    "Stalls sit in the market and by each stage.": "Các gian hàng nằm trong khu chợ và cạnh mỗi sân khấu.",
+    "Stall fees, power and setup details come in the vendor pack.": "Phí gian hàng, điện và chi tiết lắp đặt có trong bộ tài liệu dành cho gian hàng.",
+    "Apply to be a vendor": "Đăng ký mở gian hàng",
+    "Business name": "Tên cơ sở kinh doanh",
+    "What you sell": "Bạn bán gì",
+    "Choose one": "Chọn một",
+    "Other": "Khác",
+    "Instagram or website": "Instagram hoặc website",
+    "@yourshop": "@cuahangcuaban",
+    "Tell us more": "Kể thêm cho chúng tôi",
+    "What you sell, your price range, and anything you need for your stall.": "Bạn bán gì, khoảng giá, và những gì bạn cần cho gian hàng.",
+    "Send application": "Gửi đăng ký",
+    "We’ll reply with the vendor pack: stall fees, power and setup.": "Chúng tôi sẽ gửi bộ tài liệu gian hàng: phí, điện và lắp đặt.",
+    "Come with open palms.": "Hãy đến với bàn tay rộng mở.",
+    "The invitation: Come with open palms. Yellow paper with a turquoise palm tree and a pink festival crowd.": "Lời mời: Hãy đến với bàn tay rộng mở. Giấy vàng với cây dừa màu ngọc lam và đám đông lễ hội màu hồng.",
+    "This is the vision. The rest gets built together.": "Đây là tầm nhìn. Phần còn lại, chúng ta cùng nhau xây dựng.",
+    "Save the season": "Hãy dành thời gian",
+    "Summer 2027": "Mùa hè 2027",
+    "Contact:": "Liên hệ:",
+    "Open Palms on Instagram": "Open Palms trên Instagram",
+    "Open Palms on TikTok": "Open Palms trên TikTok",
+    "Open Palms on Facebook": "Open Palms trên Facebook",
+    "Full-size image": "Ảnh cỡ lớn",
+    "Close": "Đóng",
+    "Artists | Open Palms Festival": "Nghệ sĩ | Lễ hội Open Palms",
+    "Open Palms, back to home": "Open Palms, về trang chủ",
+    "← Back": "← Quay lại",
+    "to the site": "trang chủ",
+    "Play Open Palms.": "Biểu diễn tại Open Palms.",
+    "Any genre, any faith, or none. We’re looking for artists who want to make the case for peace with a stage, a crowd and three days on the beach in Da Nang.": "Mọi thể loại, mọi đức tin, hoặc không theo đức tin nào. Chúng tôi tìm những nghệ sĩ muốn lên tiếng cho hòa bình với một sân khấu, một đám đông và ba ngày trên bãi biển Đà Nẵng.",
+    "Watch your Instagram.": "Hãy để ý Instagram của bạn.",
+    "We reach out to artists by Instagram DM. If you want to play, keep an eye on your DMs and message requests, and make sure the handle below is right.": "Chúng tôi liên hệ nghệ sĩ qua tin nhắn Instagram. Nếu bạn muốn biểu diễn, hãy để ý hộp thư và mục tin nhắn chờ, và kiểm tra tên tài khoản bên dưới cho đúng.",
+    "Artist or band name": "Tên nghệ sĩ hoặc ban nhạc",
+    "Instagram": "Instagram",
+    "@yourhandle": "@taikhoancuaban",
+    "This is how we’ll contact you.": "Chúng tôi sẽ liên hệ bạn qua đây.",
+    "Genre": "Thể loại",
+    "(optional)": "(không bắt buộc)",
+    "Worship, hip hop, electronic, folk…": "Thánh ca, hip hop, nhạc điện tử, dân gian…",
+    "Where you’re based": "Nơi bạn sống",
+    "City, country": "Thành phố, quốc gia",
+    "Where we can hear you": "Nơi chúng tôi có thể nghe nhạc của bạn",
+    "Spotify, SoundCloud, YouTube…": "Spotify, SoundCloud, YouTube…",
+    "Tell us about you": "Giới thiệu về bạn",
+    "Your sound, your story, and why this festival matters to you.": "Âm nhạc của bạn, câu chuyện của bạn, và vì sao lễ hội này có ý nghĩa với bạn.",
+    "I’ll keep an eye on my Instagram DMs.": "Tôi sẽ để ý tin nhắn Instagram.",
+    "Send it": "Gửi",
+    "Vendors | Open Palms Festival": "Gian hàng | Lễ hội Open Palms",
+    "Phone or WhatsApp": "Điện thoại hoặc WhatsApp",
+    "Sponsors | Open Palms Festival": "Nhà tài trợ | Lễ hội Open Palms",
+    "Back the weekend.": "Đồng hành cùng lễ hội.",
+    "Put your name behind three days that show peace is possible. Stages, the Prayer Pavilion, water stations and the welcome plaza can all carry a partner. Tell us who you are and we’ll send the sponsor deck.": "Đồng hành cùng ba ngày cho thấy hòa bình là điều có thể. Sân khấu, Nhà cầu nguyện, điểm cấp nước và quảng trường chào đón đều có thể mang tên đối tác. Hãy cho chúng tôi biết bạn là ai, chúng tôi sẽ gửi hồ sơ tài trợ.",
+    "Company or organisation": "Công ty hoặc tổ chức",
+    "you@company.com": "ban@congty.com",
+    "Website": "Website",
+    "company.com": "congty.com",
+    "What interests you": "Bạn quan tâm đến",
+    "Presenting partner": "Đối tác đồng hành chính",
+    "Stage partner": "Đối tác sân khấu",
+    "Prayer Pavilion partner": "Đối tác Nhà cầu nguyện",
+    "In-kind (product or services)": "Tài trợ hiện vật (sản phẩm hoặc dịch vụ)",
+    "Not sure yet": "Chưa chắc chắn",
+    "Anything else": "Thông tin khác",
+    "Budget range, timing, what you’d like to get out of it.": "Ngân sách, thời gian, và điều bạn mong muốn nhận được.",
+    "Send enquiry": "Gửi yêu cầu",
+    "Volunteers | Open Palms Festival": "Tình nguyện viên | Lễ hội Open Palms",
+    "Help run it.": "Cùng vận hành lễ hội.",
+    "Open Palms runs on people. Help at the gate, on the grounds, at the bars or in the Prayer Pavilion, and be part of the first one in Da Nang.": "Open Palms được vận hành bởi con người. Hãy hỗ trợ ở cổng, trong khu lễ hội, tại quầy bar hoặc Nhà cầu nguyện, và trở thành một phần của mùa đầu tiên tại Đà Nẵng.",
+    "Instagram or WhatsApp": "Instagram hoặc WhatsApp",
+    "@handle or +84 …": "@taikhoan hoặc +84 …",
+    "Where you’d like to help": "Bạn muốn giúp ở đâu",
+    "Gate and wristbands": "Cổng và vòng tay",
+    "Grounds": "Khu lễ hội",
+    "Food and bars": "Ẩm thực và quầy bar",
+    "Setup and teardown": "Dựng và tháo dỡ",
+    "Anywhere": "Ở đâu cũng được",
+    "Languages you speak": "Ngôn ngữ bạn nói",
+    "English, Vietnamese…": "Tiếng Anh, tiếng Việt…",
+    "Experience, skills, or why you want to be part of it.": "Kinh nghiệm, kỹ năng, hoặc vì sao bạn muốn tham gia.",
+    "Sign me up": "Đăng ký cho tôi",
+    "Thank you | Open Palms Festival": "Cảm ơn bạn | Lễ hội Open Palms",
+    "Thank you.": "Cảm ơn bạn.",
+    "We’ve got it. You’ll hear from us at the email you gave, first, before anyone else.": "Chúng tôi đã nhận được. Bạn sẽ nhận tin qua email đã để lại, trước tất cả mọi người.",
+    "We’ve got it. If we want you on the lineup, we’ll message you on Instagram, so keep an eye on your DMs and message requests.": "Chúng tôi đã nhận được. Nếu bạn được chọn vào đội hình biểu diễn, chúng tôi sẽ nhắn tin qua Instagram, nên hãy để ý hộp thư và mục tin nhắn chờ.",
+    "We’ve got it. We’ll email you the sponsor deck and set up a call.": "Chúng tôi đã nhận được. Chúng tôi sẽ gửi hồ sơ tài trợ qua email và hẹn một cuộc gọi.",
+    "We’ve got it. We’ll email you as volunteer roles open up.": "Chúng tôi đã nhận được. Chúng tôi sẽ email cho bạn khi có vị trí tình nguyện.",
+    "We’ve got it. We’ll email you the vendor pack: stall fees, power and setup.": "Chúng tôi đã nhận được. Chúng tôi sẽ email bộ tài liệu gian hàng: phí, điện và lắp đặt.",
+    "Back to the site": "Về trang chủ",
+    "Back": "Quay lại",
+    "Open Palms Festival | Links": "Lễ hội Open Palms | Liên kết",
+    "Da Nang · Summer 2027": "Đà Nẵng · Mùa hè 2027",
+    "Apply to be an artist": "Đăng ký biểu diễn",
+    "Apply to be a sponsor": "Đăng ký tài trợ",
+    "Apply to volunteer": "Đăng ký tình nguyện"
+  };
+
+  var KEY = "op-lang";
+  var ATTRS = ["placeholder", "alt", "aria-label", "title"];
+  var SKIP = { SCRIPT: 1, STYLE: 1, NOSCRIPT: 1 };
+  var textNodes = [], attrNodes = [], titleEN = document.title;
+
+  function collect() {
+    var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (n) {
+        var p = n.parentNode;
+        if (!p || SKIP[p.nodeName] || p.closest("svg,.op-lang")) return NodeFilter.FILTER_REJECT;
+        return n.nodeValue.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+      }
+    });
+    var n;
+    while ((n = w.nextNode())) {
+      var key = n.nodeValue.replace(/\s+/g, " ").trim();
+      if (VI[key]) textNodes.push({ node: n, en: n.nodeValue, key: key });
+    }
+    document.querySelectorAll("*").forEach(function (el) {
+      ATTRS.forEach(function (a) {
+        var v = el.getAttribute(a);
+        if (v && VI[v.trim()]) attrNodes.push({ el: el, attr: a, en: v });
+      });
+    });
+  }
+
+  function apply(lang) {
+    var vi = lang === "vi";
+    textNodes.forEach(function (t) {
+      if (!vi) { t.node.nodeValue = t.en; return; }
+      var lead = t.en.match(/^\s*/)[0], trail = t.en.match(/\s*$/)[0];
+      t.node.nodeValue = lead + VI[t.key] + trail;
+    });
+    attrNodes.forEach(function (a) { a.el.setAttribute(a.attr, vi ? VI[a.en.trim()] : a.en); });
+    document.title = vi && VI[titleEN] ? VI[titleEN] : titleEN;
+    document.documentElement.lang = vi ? "vi" : "en";
+    document.querySelectorAll(".op-lang").forEach(function (b) {
+      b.setAttribute("aria-pressed", vi ? "true" : "false");
+      b.setAttribute("aria-label", vi ? "Switch to English" : "Chuyển sang tiếng Việt");
+      b.querySelector(".op-lang-vi").style.display = vi ? "none" : "flex";
+      b.querySelector(".op-lang-en").style.display = vi ? "flex" : "none";
+    });
+    // keep the choice when moving between pages of the site
+    document.querySelectorAll("a[href]").forEach(function (a) {
+      var h = a.getAttribute("href");
+      if (!h || /^(https?:|mailto:|#)/.test(h) && !/openpalmsfestival\.com/.test(h)) return;
+      try {
+        var u = new URL(h, location.href);
+        if (u.origin !== location.origin) return;
+        if (vi) u.searchParams.set("lang", "vi"); else u.searchParams.delete("lang");
+        a.setAttribute("href", u.pathname + u.search + u.hash);
+      } catch (e) {}
+    });
+    var next = document.querySelectorAll('input[name="_next"]');
+    next.forEach(function (n) {
+      try {
+        var u = new URL(n.value);
+        if (vi) u.searchParams.set("lang", "vi"); else u.searchParams.delete("lang");
+        n.value = u.toString();
+      } catch (e) {}
+    });
+  }
+
+  function current() {
+    var q = new URLSearchParams(location.search).get("lang");
+    if (q === "vi" || q === "en") { try { localStorage.setItem(KEY, q); } catch (e) {} return q; }
+    try { return localStorage.getItem(KEY) || "en"; } catch (e) { return "en"; }
+  }
+
+  window.opLangVI = VI;
+  window.opLang = current;
+
+  function init() {
+    collect();
+    document.querySelectorAll(".op-lang").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var lang = document.documentElement.lang === "vi" ? "en" : "vi";
+        try { localStorage.setItem(KEY, lang); } catch (e) {}
+        apply(lang);
+      });
+    });
+    apply(current());
+    document.dispatchEvent(new Event("op-lang-ready"));
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+})();

@@ -41,7 +41,7 @@ a{color:#161412}a:hover{color:#B3134F}
 
 <header style="position: relative; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 16px 32px; padding: 18px 5%; background: #F1EADB">
 <a href="#top" style="display: block; padding: 6px 0"><img src="assets/logo-black.png" alt="Open Palms" style="display: block; height: 44px; width: auto"></a>
-<nav class="op-nav" aria-label="Sections" style="flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px 28px; font-family: 'Oswald', 'Arial Narrow', sans-serif; font-weight: 600; font-size: 17px; letter-spacing: 2px; text-transform: uppercase">
+<nav class="op-nav" aria-label="Sections" style="flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px 22px; font-family: 'Oswald', 'Arial Narrow', sans-serif; font-weight: 600; font-size: 16px; letter-spacing: 1.5px; text-transform: uppercase">
 <a href="#what" style="text-decoration: none; padding: 12px 0">What it is</a>
 <a href="#weekend" style="text-decoration: none; padding: 12px 0">The weekend</a>
 <a href="#grounds" style="text-decoration: none; padding: 12px 0">The grounds</a>
@@ -50,6 +50,8 @@ a{color:#161412}a:hover{color:#B3134F}
 <a href="#vendors" style="text-decoration: none; padding: 12px 0">Vendors</a>
 <a href="#signup" style="text-decoration: none; background: #FF4F93; color: #FFFFFF; padding: 12px 20px; transform: rotate(1deg)">Be first to know</a>
 </nav>
+<div style="display: flex; align-items: center; gap: 12px">
+<button type="button" class="op-lang" aria-pressed="false" aria-label="Chuyển sang tiếng Việt" style="height: 52px; min-width: 52px; box-sizing: border-box; padding: 0 12px; border: 3px solid #161412; background: #F1EADB; color: #161412; font-family: 'Oswald', 'Arial Narrow', sans-serif; font-weight: 600; font-size: 17px; letter-spacing: 2px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; transform: rotate(-1.5deg)"><span class="op-lang-vi" style="display: flex; align-items: center; gap: 8px"><svg aria-hidden="true" width="30" height="20" viewBox="0 0 30 20" style="display:block"><rect width="30" height="20" fill="#DA251D"/><polygon fill="#FFFF00" points="15,4 16.18,7.64 20,7.64 16.91,9.88 18.09,13.52 15,11.28 11.91,13.52 13.09,9.88 10,7.64 13.82,7.64"/></svg>VI</span><span class="op-lang-en" style="display: none; align-items: center">EN</span></button>
 <details class="op-burger">
 <summary aria-label="Menu" style="width: 52px; height: 52px; box-sizing: border-box; background: #161412; display: flex; align-items: center; justify-content: center; transform: rotate(1.5deg)">
 <svg aria-hidden="true" width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="#F1EADB" stroke-width="3" stroke-linecap="round"><path d="M4 7h20"></path><path d="M4 14h20"></path><path d="M4 21h20"></path></svg>
@@ -66,6 +68,7 @@ a{color:#161412}a:hover{color:#B3134F}
 <a href="#signup" style="text-decoration: none; margin-top: 12px; background: #FF4F93; color: #FFFFFF; padding: 14px 18px; text-align: center">Be first to know</a>
 </nav>
 </details>
+</div>
 </header>
 
 <section id="top" style="position: relative">
@@ -341,5 +344,6 @@ document.querySelectorAll('.op-menu a').forEach(function(a){a.addEventListener('
   document.addEventListener("keydown",function(e){ if(e.key==="Escape"&&box.style.display==="flex") close(); });
 })();
 </script>
+<script src="assets/i18n.js"></script>
 </body>
 </html>
