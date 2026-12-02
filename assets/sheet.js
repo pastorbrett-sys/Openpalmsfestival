@@ -25,7 +25,10 @@
   var COLORS = ["#4FA9E3", "#1FB8A6", "#E8A900"];
   var i = -1;
   var st = document.createElement("style");
-  st.textContent = "input:focus,select:focus,textarea:focus{outline:3px solid var(--op-focus,#4FA9E3) !important;outline-offset:2px;transition:outline-color .15s ease}";
+  st.textContent = "input:focus,select:focus,textarea:focus{outline:3px solid var(--op-focus,#4FA9E3) !important;outline-offset:2px;transition:outline-color .15s ease}" +
+    "select{-webkit-appearance:none;-moz-appearance:none;appearance:none;padding-right:48px !important;" +
+    "background-image:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1.5 1.5l5.5 5.5 5.5-5.5' fill='none' stroke='%23161412' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E\") !important;" +
+    "background-repeat:no-repeat !important;background-position:right 18px center !important;background-size:14px 9px !important}";
   document.head.appendChild(st);
   function bgOf(el) {
     for (var n = el.parentElement; n; n = n.parentElement) {
