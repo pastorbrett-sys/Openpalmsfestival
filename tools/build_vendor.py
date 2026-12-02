@@ -404,8 +404,8 @@ def steps():
         o.append(f'<div class="op-stepwrap" data-step="{s["key"]}" style="display: none">')
         o.append(band(s["color"], "Vendor checklist", "Danh sách gian hàng", s["title"][0], s["title"][1], s["intro"][0], s["intro"][1]))
         o.append('<section style="max-width: 1000px; margin: -64px auto 0; padding: 0 5% 104px; position: relative">')
-        o.append(f'<form class="op-form" data-sheet="Vendor Checklist" action="https://formsubmit.co/festival@thetravelingchurch.com" method="POST" enctype="multipart/form-data" style="background: {PAPER}; border: 3px solid {INK}; padding: 36px; display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">')
-        o.append(f'<input type="hidden" name="_subject" value="Vendor checklist: {s["key"]}">\n<input type="hidden" name="_next" value="https://openpalmsfestival.com/vendor-portal.html?done={s["key"]}">\n<input type="hidden" name="_captcha" value="false">\n<input type="hidden" name="_template" value="table">\n<input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="display: none">')
+        o.append(f'<form class="op-form op-direct" method="POST" style="background: {PAPER}; border: 3px solid {INK}; padding: 36px; display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">')
+        o.append('<input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="display: none">')
         o.append(f'<input type="hidden" name="step" value="{s["key"]}"><input type="hidden" name="vendor_code" value=""><input type="hidden" name="business" value="">')
         o.append(f'<div style="flex: 1 1 100%; display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: baseline"><span style="{LABEL}">{t("Vendor", "Gian hàng")}</span><span class="op-biz" style="font-family: {OSW}; font-weight: 700; font-size: 24px; text-transform: uppercase"></span></div>')
         o.extend(s["fields"])
@@ -427,10 +427,27 @@ def steps():
   f.querySelector('[name="vendor_code"]').value=v; f.querySelector('[name="business"]').value=n;
   f.querySelector(".op-biz").textContent=n||"—";
   wrap.querySelectorAll(".op-pack").forEach(function(a){a.href="vendor-pack.html"+(v?"?v="+encodeURIComponent(v)+(n?"&n="+encodeURIComponent(n):""):"");});
-  f.querySelector('[name="_subject"]').value="Vendor checklist: "+step+(n?" ("+n+")":"");
-  f.querySelector('[name="_next"]').value="https://openpalmsfestival.com/"+back+"done="+step;
-  f.addEventListener("submit",function(ev){var big=[].some.call(f.querySelectorAll('input[type=file]'),function(i){return i.files[0]&&i.files[0].size>5e6});
-    if(big){alert("One of your files is over 5 MB. Please make it smaller or email it to festival@thetravelingchurch.com.");ev.preventDefault();}});
+  var URL_="https://script.google.com/macros/s/AKfycbyg2j4bFVGlCJl_n3ehdnAGTfOciFARRFby9a60g0WEM_NPLtwaW3TOLReIbJOEGahn/exec";
+  var next=back+"done="+step;
+  var vi=function(){return document.documentElement.lang==="vi";};
+  function b64(file){return new Promise(function(res,rej){var r=new FileReader();r.onload=function(){res(String(r.result).split(",")[1]||"")};r.onerror=rej;r.readAsDataURL(file);});}
+  f.addEventListener("submit",function(ev){
+    ev.preventDefault();
+    var inputs=[].slice.call(f.querySelectorAll('input[type=file]'));
+    if(inputs.some(function(i){return i.files[0]&&i.files[0].size>5e6})){alert(vi()?"Một tệp lớn hơn 5 MB. Hãy giảm dung lượng hoặc email đến festival@thetravelingchurch.com.":"One of your files is over 5 MB. Please make it smaller or email it to festival@thetravelingchurch.com.");return;}
+    var btn=f.querySelector('button[type=submit]'), label=btn.textContent; btn.disabled=true; btn.textContent=vi()?"Đang gửi…":"Sending…";
+    var fields={}, jobs=[];
+    new FormData(f).forEach(function(v,k){
+      if(typeof v==="string"){(fields[k]=fields[k]||[]).push(v);}
+      else if(v&&v.size){jobs.push(b64(v).then(function(d){return {field:k,name:v.name,type:v.type||"application/octet-stream",data:d};}));}
+    });
+    Promise.all(jobs).then(function(files){
+      return fetch(URL_,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({fields:fields,files:files})});
+    }).then(function(){location.href=next;}).catch(function(){
+      btn.disabled=false; btn.textContent=label;
+      alert(vi()?"Không gửi được. Kiểm tra kết nối và thử lại.":"That didn't send. Check your connection and try again.");
+    });
+  });
 })();
 </script>""")
     o.append(foot())
