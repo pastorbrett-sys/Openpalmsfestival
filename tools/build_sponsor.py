@@ -39,7 +39,7 @@ GROUPS = [
          ("A stage carries your name all weekend, on screens, signs and the lineup.", "Một sân khấu mang tên bạn suốt lễ hội, trên màn hình, biển hiệu và lịch biểu diễn."),
          ("3 stages", "3 sân khấu"), None),
         ("pavilion", ("Prayer Pavilion partner", "Đối tác Nhà cầu nguyện"),
-         ("For mission-aligned partners. Quiet, respectful recognition at the heart of the grounds.", "Dành cho đối tác cùng sứ mệnh. Ghi nhận nhẹ nhàng, trang trọng tại trung tâm khu lễ hội."),
+         ("Support a space for each faith to pray or meditate in its own way. Quiet, respectful recognition at the heart of the grounds.", "Hỗ trợ không gian để mỗi đức tin cầu nguyện hoặc thiền theo cách riêng. Ghi nhận nhẹ nhàng, trang trọng tại trung tâm khu lễ hội."),
          ("Only 1", "Chỉ 1"), None),
         ("arch", ("Entrance arch", "Cổng chào"),
          ("Every guest walks under your name, every day. The most photographed spot on site.", "Mọi vị khách đi qua tên bạn mỗi ngày. Nơi được chụp ảnh nhiều nhất."),
