@@ -1,0 +1,15 @@
+/* Shared button motion for every page: buttons lift on hover and press down on click. */
+.op-btn,.op-btn-ink,button[type=submit],.op-start,a.op-pack[style*="background"],a.op-toportal[style*="background"],a.btn,.op-lang,#op-bar a{
+  transition:transform .12s ease,box-shadow .12s ease!important;cursor:pointer}
+/* dark buttons get a yellow shadow, light/colored ones an ink shadow */
+.op-btn-ink,button[type=submit],.op-start,a.op-pack[style*="background"],a.op-toportal[style*="background"],a.btn{--op-sh:#FFD23F}
+.op-btn,.op-lang,#op-bar a{--op-sh:#161412}
+.op-btn:hover,.op-btn-ink:hover,button[type=submit]:not([disabled]):hover,.op-start:hover,a.op-pack[style*="background"]:hover,a.op-toportal[style*="background"]:hover,a.btn:hover,.op-lang:hover,#op-bar a:hover{
+  transform:translate(-2px,-3px) rotate(-1deg)!important;box-shadow:5px 6px 0 var(--op-sh)!important}
+.op-btn:active,.op-btn-ink:active,button[type=submit]:not([disabled]):active,.op-start:active,a.op-pack[style*="background"]:active,a.op-toportal[style*="background"]:active,a.btn:active,.op-lang:active,#op-bar a:active,
+.op-gi-btn:active,.op-give-btn:active,.bar:active{
+  transform:translate(3px,4px) rotate(0deg)!important;box-shadow:0 0 0 var(--op-sh,#161412)!important;transition-duration:.05s!important}
+.op-btn:focus-visible,.op-btn-ink:focus-visible,button[type=submit]:focus-visible,.op-start:focus-visible,a.op-pack:focus-visible,a.op-toportal:focus-visible,a.btn:focus-visible,.op-lang:focus-visible,#op-bar a:focus-visible{
+  outline:3px solid #FF4F93;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){
+  .op-btn,.op-btn-ink,button[type=submit],.op-start,a.op-pack,a.op-toportal,a.btn,.op-lang,#op-bar a,.op-gi,.op-gi-btn,.op-give-btn{transition:none!important}}

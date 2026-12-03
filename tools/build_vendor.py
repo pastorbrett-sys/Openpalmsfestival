@@ -146,7 +146,7 @@ def pack():
         o.append(f'<details style="{CARD}; padding: 18px 24px"><summary style="cursor: pointer; font-family: {OSW}; font-weight: 700; font-size: 22px; text-transform: uppercase">{t(q, qv)}</summary><p style="margin: 12px 0 0">{t(a, av)}{tail}</p></details>')
     o.append("</div></section>")
 
-    o.append(f'<section id="op-cta" class="op-sec" style="padding-bottom: 104px; text-align: center"><h2 style="{H2}">{t("Ready to sell?", "Sẵn sàng bán hàng?")}</h2><a href="vendors.html" style="{BTN}">{t("Apply now", "Đăng ký ngay")}</a></section>')
+    o.append(f'<section id="op-cta" class="op-sec" style="padding-bottom: 104px; text-align: center"><h2 style="{H2}">{t("Ready to sell?", "Sẵn sàng bán hàng?")}</h2><a href="vendors.html" class="op-btn-ink" style="{BTN}">{t("Apply now", "Đăng ký ngay")}</a></section>')
     o.append(f'<section id="op-cta-portal" class="op-sec" style="display: none; padding-bottom: 104px; text-align: center"><h2 style="{H2}">{t("Got it all?", "Đã nắm hết chưa?")}</h2><a class="op-toportal" href="vendor-portal.html" style="{BTN}">{t("Back to your checklist", "Về danh sách của bạn")}</a></section>')
     o.append("</main>")
     o.append("""<script>
