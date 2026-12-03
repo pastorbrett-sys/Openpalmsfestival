@@ -1,6 +1,6 @@
 /* Shared button motion for every page: buttons lift on hover and press down on click. */
 .op-btn,.op-btn-ink,button[type=submit],.op-start,a.op-pack[style*="background"],a.op-toportal[style*="background"],a.btn,.op-lang,#op-bar a{
-  transition:transform .12s ease,box-shadow .12s ease!important;cursor:pointer}
+  transition:transform .26s cubic-bezier(.34,1.7,.5,1),box-shadow .26s cubic-bezier(.34,1.7,.5,1)!important;cursor:pointer}
 /* dark buttons get a yellow shadow, light/colored ones an ink shadow */
 .op-btn-ink,button[type=submit],.op-start,a.op-pack[style*="background"],a.op-toportal[style*="background"],a.btn{--op-sh:#FFD23F}
 .op-btn,.op-lang,#op-bar a{--op-sh:#161412}
@@ -8,8 +8,23 @@
   transform:translate(-2px,-3px) rotate(-1deg)!important;box-shadow:5px 6px 0 var(--op-sh)!important}
 .op-btn:active,.op-btn-ink:active,button[type=submit]:not([disabled]):active,.op-start:active,a.op-pack[style*="background"]:active,a.op-toportal[style*="background"]:active,a.btn:active,.op-lang:active,#op-bar a:active,
 .op-gi-btn:active,.op-give-btn:active,.bar:active{
-  transform:translate(3px,4px) rotate(0deg)!important;box-shadow:0 0 0 var(--op-sh,#161412)!important;transition-duration:.05s!important}
+  transform:translate(3px,4px) rotate(0deg) scale(.97)!important;box-shadow:0 0 0 var(--op-sh,#161412)!important;transition-duration:.06s!important}
 .op-btn:focus-visible,.op-btn-ink:focus-visible,button[type=submit]:focus-visible,.op-start:focus-visible,a.op-pack:focus-visible,a.op-toportal:focus-visible,a.btn:focus-visible,.op-lang:focus-visible,#op-bar a:focus-visible{
   outline:3px solid #FF4F93;outline-offset:3px}
+/* springier hover on the homepage cards and buttons that have their own looks */
+.op-gi,.op-gi-btn,.op-give-btn,.bar,.op-item{transition-timing-function:cubic-bezier(.34,1.7,.5,1)!important;transition-duration:.26s!important}
+/* arrows nudge forward on hover */
+.op-arrow,.bar span[aria-hidden="true"],.op-btn span[aria-hidden="true"],.op-btn-ink span[aria-hidden="true"]{display:inline-block;transition:transform .26s cubic-bezier(.34,1.7,.5,1)}
+.op-give-btn:hover .op-arrow,.bar:hover span[aria-hidden="true"],.op-btn:hover span[aria-hidden="true"],.op-btn-ink:hover span[aria-hidden="true"]{transform:translateX(6px)}
+/* click: a quick pop, plus confetti from ui.js */
+@keyframes op-pop{0%{transform:translate(3px,4px) scale(.97)}45%{transform:translate(-3px,-4px) rotate(-2deg) scale(1.06)}100%{transform:translate(0,0) rotate(-1deg) scale(1)}}
+.op-popping{animation:op-pop .42s cubic-bezier(.34,1.7,.5,1) both!important}
+.op-bit{position:fixed;z-index:9999;width:9px;height:9px;pointer-events:none;border:2px solid #161412;animation:op-bit .55s cubic-bezier(.2,.8,.3,1) forwards}
+@keyframes op-bit{0%{transform:translate(-50%,-50%) scale(.4) rotate(0);opacity:1}100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1) rotate(var(--r));opacity:0}}
+/* sending: the form's button breathes until the page moves on */
+@keyframes op-breathe{50%{transform:translate(-1px,-2px) rotate(-1deg) scale(1.02)}}
+.op-sending{animation:op-breathe .9s ease-in-out infinite!important;cursor:wait!important}
 @media (prefers-reduced-motion:reduce){
+  .op-popping,.op-sending,.op-bit{animation:none!important}
+
   .op-btn,.op-btn-ink,button[type=submit],.op-start,a.op-pack,a.op-toportal,a.btn,.op-lang,#op-bar a,.op-gi,.op-gi-btn,.op-give-btn{transition:none!important}}
