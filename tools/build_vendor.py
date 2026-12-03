@@ -16,7 +16,7 @@ def t(en, vi):
 
 
 TBC = f'<span class="op-tbc" style="background: {PINK}; color: {INK}; padding: 1px 8px; font-weight: 700; white-space: nowrap">{t("TBC", "Sẽ cập nhật")}</span>'
-H2 = f"margin: 0 0 24px; font-family: {OSW}; font-weight: 700; font-size: clamp(34px, 4.6vw, 60px); line-height: 1.04; text-transform: uppercase; filter: url(#op-rough)"
+H2 = f"margin: 0 0 24px; font-family: {OSW}; font-weight: 700; font-size: clamp(34px, 4.6vw, 60px); line-height: 1.12; text-transform: uppercase; filter: url(#op-rough)"
 H3 = f"margin: 0 0 8px; font-family: {OSW}; font-weight: 700; font-size: 24px; line-height: 1.15; text-transform: uppercase"
 CARD = f"background: {PAPER}; border: 3px solid {INK}; padding: 24px 26px"
 BTN = f"display: inline-flex; align-items: center; height: 56px; padding: 0 28px; background: {INK}; color: {PAPER}; font-family: {OSW}; font-weight: 700; font-size: 20px; letter-spacing: 3px; text-transform: uppercase; text-decoration: none; transform: rotate(-1deg)"
@@ -27,7 +27,7 @@ EXTRA_CSS = "<style>.op-sec{max-width:1000px;margin:0 auto;padding:72px 5% 0}.op
 def band(color, tag_en, tag_vi, title_en, title_vi, intro_en, intro_vi):
     return (f'<section class="op-band" style="background: {color}; padding: 72px 5% 120px; clip-path: polygon(0 0, 100% 0, 100% 94%, 84% 100%, 61% 96%, 38% 100%, 17% 96%, 0 99%)">\n'
             f'<div style="max-width: 1000px; margin: 0 auto"><p style="{TAGSTYLE}">{t(tag_en, tag_vi)}</p>'
-            f'<h1 style="margin: 0; font-family: {OSW}; font-weight: 700; font-size: clamp(44px, 8vw, 104px); line-height: 1; text-transform: uppercase; filter: url(#op-rough)">{t(title_en, title_vi)}</h1>'
+            f'<h1 style="margin: 0; font-family: {OSW}; font-weight: 700; font-size: clamp(44px, 8vw, 104px); line-height: 1.12; text-transform: uppercase; filter: url(#op-rough)">{t(title_en, title_vi)}</h1>'
             f'<p style="margin: 24px 0 0; max-width: 660px; font-size: 21px">{t(intro_en, intro_vi)}</p></div>\n</section>')
 
 

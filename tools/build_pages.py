@@ -172,7 +172,7 @@ def build(slug, p):
     out = [HEAD.format(tag=p["tag"], intro=html.escape(p["intro"]))]
     out.append(f'<main>\n<section class="op-band" style="background: {p["color"]}; padding: 72px 5% 120px; clip-path: polygon(0 0, 100% 0, 100% 94%, 84% 100%, 61% 96%, 38% 100%, 17% 96%, 0 99%)">\n<div style="max-width: 1000px; margin: 0 auto">')
     out.append(f'<p style="display: inline-block; margin: 0 0 20px; background: {INK}; color: {PAPER}; font-family: {OSW}; font-weight: 600; font-size: 15px; letter-spacing: 3px; padding: 5px 12px; text-transform: uppercase">{p["tag"]}</p>')
-    out.append(f'<h1 style="margin: 0; font-family: {OSW}; font-weight: 700; font-size: clamp(44px, 8vw, 112px); line-height: 1; text-transform: uppercase; filter: url(#op-rough)">{p["title"]}</h1>')
+    out.append(f'<h1 style="margin: 0; font-family: {OSW}; font-weight: 700; font-size: clamp(44px, 8vw, 112px); line-height: 1.12; text-transform: uppercase; filter: url(#op-rough)">{p["title"]}</h1>')
     out.append(f'<p style="margin: 24px 0 0; max-width: 640px; font-size: 21px">{html.escape(p["intro"])}</p>\n</div>\n</section>')
     out.append('<section style="max-width: 1000px; margin: -64px auto 0; padding: 0 5% 104px; position: relative">')
     if p["notice"]:

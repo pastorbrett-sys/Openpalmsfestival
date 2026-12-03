@@ -196,7 +196,7 @@ def build():
     o.append("</form>")
     o.append(f'<div id="op-sent" tabindex="-1" style="display: none; background: {TURQ}; border: 3px solid {INK}; padding: 40px 36px; box-shadow: 8px 10px 0 {INK}">'
              f'<p style="margin: 0 0 14px; display: inline-block; background: {INK}; color: {PAPER}; font-family: {OSW}; font-weight: 600; font-size: 14px; letter-spacing: 3px; padding: 4px 10px; text-transform: uppercase">{t("Sent", "Đã gửi")}</p>'
-             f'<h3 style="margin: 0; font-family: {OSW}; font-weight: 700; font-size: clamp(40px, 7vw, 76px); line-height: 1; text-transform: uppercase; filter: url(#op-rough)">{t("Package sent!", "Đã gửi gói!")}</h3>'
+             f'<h3 style="margin: 0; font-family: {OSW}; font-weight: 700; font-size: clamp(40px, 7vw, 76px); line-height: 1.12; text-transform: uppercase; filter: url(#op-rough)">{t("Package sent!", "Đã gửi gói!")}</h3>'
              f'<p style="margin: 18px 0 0; font-size: 20px; max-width: 560px">{t("Check your inbox: your confirmation is on its way. Your point person will reach out within 2 business days.", "Kiểm tra hộp thư: email xác nhận đang được gửi. Người phụ trách sẽ liên hệ bạn trong vòng 2 ngày làm việc.")}</p>'
              f'<ul id="op-sent-list" class="op-picked" style="margin-top: 18px"></ul>'
              f'<a href="/" style="display: inline-block; margin-top: 22px; color: {INK}; font-family: {OSW}; font-weight: 600; letter-spacing: 2px; text-transform: uppercase">{t("Back to the site", "Về trang chủ")}</a></div>')
