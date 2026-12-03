@@ -44,7 +44,8 @@
   }).observe(document.documentElement, { subtree: true, attributes: true, attributeFilter: ["disabled"], childList: true, characterData: true });
 })();
 
-/* Animated favicon: the open hand waves hello every few seconds. Chrome, Edge and Firefox show it; Safari keeps the still icon. */
+/* Animated favicon: the open hand waves hello and the tile cycles pink, yellow, turquoise (half a second each).
+   Chrome, Edge and Firefox show it; Safari keeps the still icon. Background tabs run it slower. */
 (function () {
   if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   var c = document.createElement("canvas");
@@ -52,25 +53,31 @@
   c.width = c.height = 64;
   var x = c.getContext("2d");
   var hand = new Path2D("M30 58V30a5 5 0 0 1 10 0v22M40 50V22a5 5 0 0 1 10 0v28M50 50V26a5 5 0 0 1 10 0v26M60 52V36a5 5 0 0 1 10 0v24c0 16-10 26-24 26h-4c-10 0-16-6-20-14l-8-14a5 5 0 0 1 8-5l6 7");
-  function frame(deg) {
+  var colors = ["#FF4F93", "#FFD23F", "#1EC8C0"];
+  var angles = [0, 10, 18, 10, -6, -12, -6, 10, 18, 10, 0];
+  var cache = {};
+  function frame(ci, ai) {
+    var k = ci + ":" + ai;
+    if (cache[k]) return cache[k];
     x.clearRect(0, 0, 64, 64);
     x.save(); x.scale(.64, .64);
-    x.fillStyle = "#FFD23F";
+    x.fillStyle = colors[ci];
     x.beginPath(); if (x.roundRect) x.roundRect(0, 0, 100, 100, 22); else x.rect(0, 0, 100, 100); x.fill();
-    x.translate(50, 86); x.rotate(deg * Math.PI / 180); x.translate(-48, -88);
+    x.translate(50, 86); x.rotate(angles[ai] * Math.PI / 180); x.translate(-48, -88);
     x.strokeStyle = "#161412"; x.lineWidth = 8; x.lineCap = "round"; x.lineJoin = "round";
     x.stroke(hand); x.restore();
-    return c.toDataURL("image/png");
+    return (cache[k] = c.toDataURL("image/png"));
   }
-  var angles = [0, 10, 18, 10, -6, -12, -6, 10, 18, 10, 0];
-  var frames = angles.map(frame), still = frames[0];
   var links = Array.prototype.slice.call(document.querySelectorAll("link[rel~='icon']")).filter(function (l) { return !/apple/.test(l.rel); });
   if (!links.length) { var l = document.createElement("link"); l.rel = "icon"; document.head.appendChild(l); links = [l]; }
-  function set(u) { links.forEach(function (l) { l.type = "image/png"; l.href = u; }); }
-  var i = 0;
-  function wave() {
-    if (i < frames.length) { set(frames[i++]); setTimeout(wave, 70); }
-    else { i = 0; set(still); setTimeout(wave, 500); }
+  var last = "";
+  function set(u) { if (u === last) return; last = u; links.forEach(function (l) { l.type = "image/png"; l.href = u; }); }
+  var start = Date.now(), ai = 0, restUntil = start + 500;
+  function tick() {
+    var now = Date.now(), ci = Math.floor((now - start) / 500) % colors.length;
+    if (now >= restUntil) { ai++; if (ai >= angles.length) { ai = 0; restUntil = now + 500; } }
+    set(frame(ci, ai));
+    setTimeout(tick, 70);
   }
-  setTimeout(wave, 500);
+  tick();
 })();
