@@ -13,6 +13,13 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@400..700&family=Public+Sans:wght@400;600&display=swap">
 <style>
+.op-gi{transition:transform .18s ease,box-shadow .18s ease}
+.op-gi:hover{transform:rotate(0deg) translate(-4px,-4px)!important;box-shadow:8px 9px 0 #161412}
+.op-gi-btn{transition:transform .1s ease,box-shadow .1s ease,background .1s ease,color .1s ease}
+.op-gi-btn:hover{background:#F1EADB!important;color:#161412!important;transform:translate(-2px,-3px) rotate(-1deg);box-shadow:5px 6px 0 #161412}
+.op-gi-btn:active{transform:translate(2px,3px);box-shadow:0 0 0 #161412}
+.op-gi-btn:focus-visible{outline:3px solid #FFD23F;outline-offset:3px}
+
 html{scroll-behavior:smooth}
 body{margin:0;background:#F1EADB}
 a{color:#161412}a:hover{color:#B3134F}
@@ -216,20 +223,20 @@ a{color:#161412}a:hover{color:#B3134F}
 <p style="display: inline-block; margin: 0 0 20px; background: #FFD23F; font-family: 'Oswald', 'Arial Narrow', sans-serif; font-weight: 600; font-size: 15px; letter-spacing: 3px; padding: 5px 12px; text-transform: uppercase">Get involved</p>
 <h2 style="margin: 0; font-family: 'Oswald', 'Arial Narrow', sans-serif; font-weight: 700; font-size: clamp(36px, 5vw, 72px); line-height: 1.03; text-transform: uppercase; filter: url(#op-rough)">The rest gets built together.</h2>
 <div style="margin-top: 44px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 28px">
-<div style="background: #FF4F93; padding: 28px; display: flex; flex-direction: column; gap: 14px; transform: rotate(-1.2deg)">
+<div style="background: #FF4F93; padding: 28px; display: flex; flex-direction: column; gap: 14px; transform: rotate(-1.2deg)" class="op-gi">
 <h3 style="margin: 0; font-family: 'Oswald', 'Arial Narrow', sans-serif; font-weight: 700; font-size: 34px; text-transform: uppercase">Artists</h3>
 <p style="margin: 0; flex: 1">Play the first one. Any genre, any faith, or none.</p>
-<a href="artists.html" style="align-self: flex-start; background: #161412; color: #F1EADB; font-family: 'Oswald', 'Arial Narrow', sans-serif; font-weight: 600; font-size: 17px; letter-spacing: 2px; text-transform: uppercase; text-decoration: none; padding: 13px 20px">I want to play</a>
+<a href="artists.html" class="op-gi-btn" style="align-self: flex-start; background: #161412; color: #F1EADB; font-family: 'Oswald', 'Arial Narrow', sans-serif; font-weight: 600; font-size: 17px; letter-spacing: 2px; text-transform: uppercase; text-decoration: none; padding: 13px 20px">I want to play</a>
 </div>
-<div style="background: #1FB8A6; padding: 28px; display: flex; flex-direction: column; gap: 14px; transform: rotate(.9deg)">
+<div style="background: #1FB8A6; padding: 28px; display: flex; flex-direction: column; gap: 14px; transform: rotate(.9deg)" class="op-gi">
 <h3 style="margin: 0; font-family: 'Oswald', 'Arial Narrow', sans-serif; font-weight: 700; font-size: 34px; text-transform: uppercase">Sponsors</h3>
 <p style="margin: 0; flex: 1">Put your name behind a weekend that shows peace.</p>
-<a href="sponsors.html" style="align-self: flex-start; background: #161412; color: #F1EADB; font-family: 'Oswald', 'Arial Narrow', sans-serif; font-weight: 600; font-size: 17px; letter-spacing: 2px; text-transform: uppercase; text-decoration: none; padding: 13px 20px">I want to back it</a>
+<a href="sponsors.html" class="op-gi-btn" style="align-self: flex-start; background: #161412; color: #F1EADB; font-family: 'Oswald', 'Arial Narrow', sans-serif; font-weight: 600; font-size: 17px; letter-spacing: 2px; text-transform: uppercase; text-decoration: none; padding: 13px 20px">I want to back it</a>
 </div>
-<div style="background: #4FA9E3; padding: 28px; display: flex; flex-direction: column; gap: 14px; transform: rotate(-.7deg)">
+<div style="background: #4FA9E3; padding: 28px; display: flex; flex-direction: column; gap: 14px; transform: rotate(-.7deg)" class="op-gi">
 <h3 style="margin: 0; font-family: 'Oswald', 'Arial Narrow', sans-serif; font-weight: 700; font-size: 34px; text-transform: uppercase">Volunteers</h3>
 <p style="margin: 0; flex: 1">Help run the gate, the grounds and the Prayer Pavilion.</p>
-<a href="volunteers.html" style="align-self: flex-start; background: #161412; color: #F1EADB; font-family: 'Oswald', 'Arial Narrow', sans-serif; font-weight: 600; font-size: 17px; letter-spacing: 2px; text-transform: uppercase; text-decoration: none; padding: 13px 20px">I want to help</a>
+<a href="volunteers.html" class="op-gi-btn" style="align-self: flex-start; background: #161412; color: #F1EADB; font-family: 'Oswald', 'Arial Narrow', sans-serif; font-weight: 600; font-size: 17px; letter-spacing: 2px; text-transform: uppercase; text-decoration: none; padding: 13px 20px">I want to help</a>
 </div>
 </div>
 <div id="give" style="margin-top: 56px; display: flex; flex-wrap: wrap; align-items: center; gap: 28px 48px">
