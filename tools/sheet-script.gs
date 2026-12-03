@@ -630,7 +630,7 @@ function notifyTeamSponsor(p) {
 const LISTMONK = {
   url: "https://wonderful-hawk.pikapod.net",
   lists: { "Mailing List": [1], "Artists": [3], "Vendors": [4], "Sponsors": [6], "Volunteers": [5] },
-  welcome: { "Mailing List": 6 }, // E8 Welcome template, sent once per person
+  welcome: { "Mailing List": { en: 6, vi: 7 } }, // E8 Welcome templates by language, sent once per person
   from: "Open Palms <news@openpalmsfestival.com>"
 };
 
@@ -667,7 +667,7 @@ function toListmonk(tab, p) {
   const sub = lmFind(email);
   if (!sub) throw new Error("Listmonk: subscriber not found after sign-up");
   const attribs = Object.assign({}, sub.attribs || {}, extra);
-  const tpl = LISTMONK.welcome[tab];
+  const tpl = (LISTMONK.welcome[tab] || {})[extra.lang === "vi" ? "vi" : "en"];
   if (tpl && !attribs.welcomed) {
     const tx = lmFetch("/api/tx", "post", { subscriber_email: email, template_id: tpl, from_email: LISTMONK.from, content_type: "html" });
     if (tx.code === 200) attribs.welcomed = true;
