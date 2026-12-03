@@ -101,9 +101,12 @@ CSS = """<style>
 .op-tick{position:absolute;top:16px;right:16px;width:30px;height:30px;border:3px solid #161412;background:#F1EADB;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px}
 .op-item[aria-pressed="true"] .op-tick{background:#161412;color:#F1EADB}
 .op-name{font-family:'Oswald','Arial Narrow',sans-serif;font-weight:700;font-size:24px;line-height:1.1;text-transform:uppercase;padding-right:40px}
-.op-meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:auto;padding-top:6px;font-family:'Oswald','Arial Narrow',sans-serif;font-weight:600;font-size:14px;letter-spacing:2px;text-transform:uppercase}
-.op-lvl{font-size:18px;letter-spacing:1px}
-.op-chip{border:2px solid #161412;padding:2px 8px;background:#F1EADB}
+.op-meta{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin-top:auto;padding-top:6px;font-family:'Oswald','Arial Narrow',sans-serif;font-weight:600;font-size:14px;letter-spacing:2px;text-transform:uppercase}
+.op-left{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.op-price{margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;gap:2px;text-align:right}
+.op-lvl{font-size:22px;letter-spacing:1px;line-height:1}
+.op-por{font-size:11px;letter-spacing:1.5px;opacity:.75;white-space:nowrap}
+.op-chip{border:2px solid #161412;padding:2px 8px;background:#F1EADB;white-space:nowrap}
 .op-flag{padding:3px 9px;color:#F1EADB}
 #op-bar{position:fixed;left:50%;bottom:18px;transform:translate(-50%,140%);transition:transform .25s ease;z-index:20;display:flex;gap:16px;align-items:center;background:#161412;color:#F1EADB;padding:12px 14px 12px 22px;box-shadow:0 8px 0 rgba(22,20,18,.18);max-width:calc(100% - 32px);box-sizing:border-box}
 #op-bar.on{transform:translate(-50%,0)}
@@ -131,7 +134,8 @@ def item(key, name, line, qty, status, color):
     return (f'<button type="button" class="op-item" data-key="{key}" data-en="{html.escape(name[0])}" aria-pressed="false" style="--c: {color}"{dis}>'
             f'<span class="op-tick" aria-hidden="true"></span>'
             f'<span class="op-name">{t(*name)}</span><span>{t(*line)}</span>'
-            f'<span class="op-meta">{lvl}<span class="op-chip">{t(*qty)}</span>{flag}<span>{t("Price on request", "Giá theo yêu cầu")}</span></span></button>')
+            f'<span class="op-meta"><span class="op-left"><span class="op-chip">{t(*qty)}</span>{flag}</span>'
+            f'<span class="op-price">{lvl}<span class="op-por">{t("Price on request", "Giá theo yêu cầu")}</span></span></span></button>')
 
 
 def build():
