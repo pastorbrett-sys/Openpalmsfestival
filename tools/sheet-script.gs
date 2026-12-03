@@ -141,7 +141,6 @@ function doPost(e) {
   } finally {
     lock.releaseLock();
   }
-  try { toListmonk(tab, p); } catch (err) { console.error(err); }
   return ContentService.createTextOutput("ok");
 }
 
@@ -621,58 +620,4 @@ function notifyTeamSponsor(p) {
     htmlBody: '<p style="font-family:Arial,sans-serif">A sponsor sent a package. It\'s also in the Sponsors tab.</p><table style="font-family:Arial,sans-serif;font-size:14px;border-collapse:collapse">' + rows + "</table>" };
   if (v("email")) opts.replyTo = v("email");
   MailApp.sendEmail(opts);
-}
-
-// ---- Listmonk: every sign-up also lands on the matching email list ----
-// Needs two Script properties (Project Settings > Script properties): LISTMONK_USER and LISTMONK_TOKEN,
-// from an API user made in Listmonk (Users > New, type API).
-const LISTMONK = {
-  url: "https://wonderful-hawk.pikapod.net",
-  lists: { "Mailing List": [1], "Artists": [3], "Vendors": [4], "Sponsors": [6], "Volunteers": [5] },
-  welcome: { "Mailing List": 6 }, // E8 Welcome template, sent once to new mailing-list sign-ups
-  from: "Open Palms <news@openpalmsfestival.com>"
-};
-
-function lmFetch(path, method, body) {
-  const pr = PropertiesService.getScriptProperties();
-  const user = pr.getProperty("LISTMONK_USER"), token = pr.getProperty("LISTMONK_TOKEN");
-  if (!user || !token) throw new Error("Listmonk login is not set in Script properties");
-  const opts = { method: method, contentType: "application/json", muteHttpExceptions: true,
-    headers: { Authorization: "token " + user + ":" + token } };
-  if (body) opts.payload = JSON.stringify(body);
-  const res = UrlFetchApp.fetch(LISTMONK.url + path, opts);
-  let data = null;
-  try { data = JSON.parse(res.getContentText()).data; } catch (e) {}
-  return { code: res.getResponseCode(), data: data };
-}
-
-function toListmonk(tab, p) {
-  const lists = LISTMONK.lists[tab];
-  if (!lists) return;
-  const v = function (k) { return String((p[k] || [""])[0] || "").trim(); };
-  const email = v("email").toLowerCase();
-  if (!email || email.indexOf("@") < 1) return;
-  const name = v("name") || v("contact_name") || v("artist_name") || v("company") || v("business") || email.split("@")[0];
-  const attribs = { source: tab, lang: v("lang") || v("_lang") || "en" };
-  ["city", "business", "company", "artist_name", "based_in"].forEach(function (k) { if (v(k)) attribs[k] = v(k); });
-  const r = lmFetch("/api/subscribers", "post", { email: email, name: name, status: "enabled", lists: lists,
-    attribs: attribs, preconfirm_subscriptions: true });
-  const isNew = r.code === 200;
-  if (r.code === 409) {
-    // Already in Listmonk: add them to this list too, no second welcome.
-    const q = lmFetch("/api/subscribers?per_page=1&query=" +
-      encodeURIComponent("subscribers.email = '" + email.replace(/'/g, "''") + "'"), "get");
-    const sub = q.data && q.data.results && q.data.results[0];
-    if (sub) lmFetch("/api/subscribers/lists", "put", { ids: [sub.id], action: "add", target_list_ids: lists, status: "confirmed" });
-  } else if (!isNew) {
-    throw new Error("Listmonk said " + r.code);
-  }
-  const tpl = LISTMONK.welcome[tab];
-  if (tpl && isNew) lmFetch("/api/tx", "post", { subscriber_email: email, template_id: tpl, from_email: LISTMONK.from, content_type: "html" });
-}
-
-// Run from the editor to check the Listmonk connection. It only reads.
-function testListmonk() {
-  const r = lmFetch("/api/lists?per_page=all", "get");
-  Logger.log(r.code === 200 ? "Connected. Lists: " + r.data.results.map(function (l) { return l.name; }).join(", ") : "Not connected: " + r.code);
 }

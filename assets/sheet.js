@@ -1,5 +1,38 @@
 // Copies each form submission into the Open Palms Submissions Google Sheet,
 // alongside the email FormSubmit sends. Set SHEET_URL to the Apps Script web app URL.
+// Adds each sign-up to the matching Listmonk email list (Listmonk's public subscribe form, no key needed).
+(function () {
+  var LISTMONK = "https://wonderful-hawk.pikapod.net/subscription/form";
+  var LISTS = {
+    "Mailing List": "f5141591-ecda-40e7-975d-04c92ab9335b",
+    "Artists": "a460e4bb-ce02-4b4a-9291-30b53d3d7a44",
+    "Vendors": "8ca3753c-196f-4c03-862f-31a256360e0b",
+    "Sponsors": "6e549bd3-415b-41a9-b2e1-0c8cc66a2cdd",
+    "Volunteers": "fa41837d-01d7-4e32-b2cb-586b07d1d007"
+  };
+  window.opListmonk = function (tab, form) {
+    try {
+      var list = LISTS[tab];
+      var fd = new FormData(form);
+      if (!list || fd.get("_honey")) return;
+      var email = String(fd.get("email") || "").trim();
+      if (email.indexOf("@") < 1) return;
+      var name = String(fd.get("name") || fd.get("contact_name") || fd.get("artist_name") || fd.get("company") || fd.get("business") || "").trim();
+      var data = new URLSearchParams();
+      data.append("email", email);
+      data.append("name", name || email.split("@")[0]);
+      data.append("l", list);
+      data.append("nonce", "");
+      navigator.sendBeacon(LISTMONK, data);
+    } catch (e) {}
+  };
+  document.addEventListener("submit", function (ev) {
+    var f = ev.target;
+    var tab = f && f.getAttribute("data-sheet");
+    if (tab) window.opListmonk(tab, f);
+  }, true);
+})();
+
 (function () {
   var SHEET_URL = "https://script.google.com/macros/s/AKfycbyg2j4bFVGlCJl_n3ehdnAGTfOciFARRFby9a60g0WEM_NPLtwaW3TOLReIbJOEGahn/exec";
   if (!SHEET_URL) return;
@@ -14,7 +47,6 @@
         else if (v && v.name) data.append(k, "(file sent by email) " + v.name);
       });
       data.append("_sheet", tab);
-      data.append("_lang", document.documentElement.lang || "en");
       navigator.sendBeacon(SHEET_URL, data);
     } catch (e) {}
   }, true);

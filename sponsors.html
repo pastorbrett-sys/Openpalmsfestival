@@ -188,7 +188,7 @@ input:focus,select:focus,textarea:focus{outline:3px solid var(--op-focus,#4FA9E3
     if(form.querySelector('[name=_honey]').value) return;
     msg.style.display="none";
     var label=sb.textContent; sb.disabled=true; sb.textContent=vi()?"Đang gửi…":"Sending…";
-    var data=new URLSearchParams(new FormData(form)); data.append("_sheet","Sponsors");
+    var data=new URLSearchParams(new FormData(form)); data.append("_sheet","Sponsors"); if(window.opListmonk) window.opListmonk("Sponsors",form);
     fetch("https://script.google.com/macros/s/AKfycbyg2j4bFVGlCJl_n3ehdnAGTfOciFARRFby9a60g0WEM_NPLtwaW3TOLReIbJOEGahn/exec",{method:"POST",mode:"no-cors",body:data})
     .then(function(){
       var sl=document.getElementById("op-sent-list"); sl.innerHTML="";
@@ -205,7 +205,7 @@ input:focus,select:focus,textarea:focus{outline:3px solid var(--op-focus,#4FA9E3
   render();
 })();
 </script>
-<script src="assets/sheet.js?v=8"></script>
+<script src="assets/sheet.js?v=9"></script>
 <script>window.OP_VI_EXTRA = {
 "TBC": "Sẽ cập nhật",
 "Haven’t read it yet?": "Chưa đọc?",
