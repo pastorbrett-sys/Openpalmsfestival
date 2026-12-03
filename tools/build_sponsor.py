@@ -104,7 +104,9 @@ CSS = """<style>
 .op-meta{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin-top:auto;padding-top:6px;font-family:'Oswald','Arial Narrow',sans-serif;font-weight:600;font-size:14px;letter-spacing:2px;text-transform:uppercase}
 .op-left{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .op-price{margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;gap:5px;text-align:right}
-.op-lvl{font-size:22px;letter-spacing:1px;line-height:1}
+.op-lvl{display:inline-flex;font-size:22px;font-weight:700;line-height:1}
+.op-d{display:inline-block;width:.62em;text-align:center}
+.op-off{opacity:.25}
 .op-por{font-size:11px;letter-spacing:1.5px;opacity:.75;white-space:nowrap}
 .op-chip{border:2px solid #161412;padding:2px 8px;background:#F1EADB;white-space:nowrap}
 .op-flag{padding:3px 9px;color:#F1EADB}
@@ -130,7 +132,7 @@ def item(key, name, line, qty, status, color):
     dis = " disabled" if status == "sold" else ""
     lv = LEVEL[key]
     lvl = (f'<span class="op-lvl" role="img" aria-label="{t(f"Size {lv} of 4", f"Quy mô {lv} trên 4")}">'
-           f'<b>{"$" * lv}</b><span style="opacity: .25">{"$" * (4 - lv)}</span></span>')
+           + "".join(f'<span class="op-d{"" if k < lv else " op-off"}" aria-hidden="true">$</span>' for k in range(4)) + '</span>')
     return (f'<button type="button" class="op-item" data-key="{key}" data-en="{html.escape(name[0])}" aria-pressed="false" style="--c: {color}"{dis}>'
             f'<span class="op-tick" aria-hidden="true"></span>'
             f'<span class="op-name">{t(*name)}</span><span>{t(*line)}</span>'
