@@ -103,7 +103,7 @@ CSS = """<style>
 .op-name{font-family:'Oswald','Arial Narrow',sans-serif;font-weight:700;font-size:24px;line-height:1.1;text-transform:uppercase;padding-right:40px}
 .op-meta{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin-top:auto;padding-top:6px;font-family:'Oswald','Arial Narrow',sans-serif;font-weight:600;font-size:14px;letter-spacing:2px;text-transform:uppercase}
 .op-left{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.op-price{margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;gap:2px;text-align:right}
+.op-price{margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;gap:5px;text-align:right}
 .op-lvl{font-size:22px;letter-spacing:1px;line-height:1}
 .op-por{font-size:11px;letter-spacing:1.5px;opacity:.75;white-space:nowrap}
 .op-chip{border:2px solid #161412;padding:2px 8px;background:#F1EADB;white-space:nowrap}
