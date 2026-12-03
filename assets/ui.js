@@ -70,7 +70,7 @@
   var i = 0;
   function wave() {
     if (i < frames.length) { set(frames[i++]); setTimeout(wave, 70); }
-    else { i = 0; set(still); setTimeout(wave, 3200); }
+    else { i = 0; set(still); setTimeout(wave, 500); }
   }
-  setTimeout(wave, 1200);
+  setTimeout(wave, 500);
 })();
