@@ -21,6 +21,9 @@ GROUPS = [
          ("Only 1", "Chỉ 1"), None),
     ]),
     (("Open Palms Week and club nights", "Tuần lễ Open Palms và các đêm nhạc"), PINK, [
+        ("session-night", ("Host one club night", "Tài trợ một đêm nhạc"),
+         ("Sponsor a single Open Palms Session. Your name on that night’s poster, stage and video.", "Tài trợ một đêm Open Palms Session. Tên bạn trên áp phích, sân khấu và video của đêm đó."),
+         ("Per night", "Mỗi đêm"), None),
         ("week", ("Open Palms Week partner", "Đối tác Tuần lễ Open Palms"),
          ("The whole week around the festival: pre-parties across Da Nang, nightly after-parties and city events. “Open Palms Week, presented by you” on all of it.", "Cả tuần quanh lễ hội: tiệc mở màn khắp Đà Nẵng, tiệc sau mỗi đêm và các sự kiện trong thành phố. “Tuần lễ Open Palms, giới thiệu bởi bạn” trên tất cả."),
          ("Only 1", "Chỉ 1"), None),
@@ -30,9 +33,6 @@ GROUPS = [
         ("sessions", ("Club night series sponsor", "Nhà tài trợ chuỗi đêm nhạc"),
          ("Open Palms Sessions: small club nights with local artists at Da Nang venues, in the months before the festival. Your name on every poster, stage and video.", "Open Palms Sessions: những đêm nhạc nhỏ cùng nghệ sĩ địa phương tại các địa điểm ở Đà Nẵng, trong những tháng trước lễ hội. Tên bạn trên mọi áp phích, sân khấu và video."),
          ("Only 1", "Chỉ 1"), None),
-        ("session-night", ("Host one club night", "Tài trợ một đêm nhạc"),
-         ("Sponsor a single Open Palms Session. Your name on that night’s poster, stage and video.", "Tài trợ một đêm Open Palms Session. Tên bạn trên áp phích, sân khấu và video của đêm đó."),
-         ("Per night", "Mỗi đêm"), None),
     ]),
     (("On the grounds", "Tại khu lễ hội"), TURQ, [
         ("stage", ("Stage naming", "Đặt tên sân khấu"),
@@ -83,6 +83,12 @@ GROUPS = [
          ("20 places", "20 vị trí"), None),
     ]),
 ]
+# Rough size of each placement, $ (smallest) to $$$$ (biggest). Shown in place of a price.
+LEVEL = {"tour-title": 4, "presenting": 4,
+         "session-night": 1, "sessions": 2, "afterparty": 2, "week": 3,
+         "stage": 3, "pavilion": 2, "arch": 3, "wristbands": 3, "water": 2, "shade": 2, "charging": 1, "booth": 2, "screen": 1,
+         "sunset": 2, "interviews": 2,
+         "social": 1, "web": 1, "wall": 1}
 STATUS = {None: None, "almost": ("Almost gone", "Sắp hết", PINK), "sold": ("Sold out", "Đã hết", INK)}
 
 CSS = """<style>
@@ -96,6 +102,7 @@ CSS = """<style>
 .op-item[aria-pressed="true"] .op-tick{background:#161412;color:#F1EADB}
 .op-name{font-family:'Oswald','Arial Narrow',sans-serif;font-weight:700;font-size:24px;line-height:1.1;text-transform:uppercase;padding-right:40px}
 .op-meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:auto;padding-top:6px;font-family:'Oswald','Arial Narrow',sans-serif;font-weight:600;font-size:14px;letter-spacing:2px;text-transform:uppercase}
+.op-lvl{font-size:18px;letter-spacing:1px}
 .op-chip{border:2px solid #161412;padding:2px 8px;background:#F1EADB}
 .op-flag{padding:3px 9px;color:#F1EADB}
 #op-bar{position:fixed;left:50%;bottom:18px;transform:translate(-50%,140%);transition:transform .25s ease;z-index:20;display:flex;gap:16px;align-items:center;background:#161412;color:#F1EADB;padding:12px 14px 12px 22px;box-shadow:0 8px 0 rgba(22,20,18,.18);max-width:calc(100% - 32px);box-sizing:border-box}
@@ -118,10 +125,13 @@ def item(key, name, line, qty, status, color):
     st = STATUS[status]
     flag = f'<span class="op-flag" style="background: {st[2]}">{t(st[0], st[1])}</span>' if st else ""
     dis = " disabled" if status == "sold" else ""
+    lv = LEVEL[key]
+    lvl = (f'<span class="op-lvl" role="img" aria-label="{t(f"Size {lv} of 4", f"Quy mô {lv} trên 4")}">'
+           f'<b>{"$" * lv}</b><span style="opacity: .25">{"$" * (4 - lv)}</span></span>')
     return (f'<button type="button" class="op-item" data-key="{key}" data-en="{html.escape(name[0])}" aria-pressed="false" style="--c: {color}"{dis}>'
             f'<span class="op-tick" aria-hidden="true"></span>'
             f'<span class="op-name">{t(*name)}</span><span>{t(*line)}</span>'
-            f'<span class="op-meta"><span class="op-chip">{t(*qty)}</span>{flag}<span>{t("Price on request", "Giá theo yêu cầu")}</span></span></button>')
+            f'<span class="op-meta">{lvl}<span class="op-chip">{t(*qty)}</span>{flag}<span>{t("Price on request", "Giá theo yêu cầu")}</span></span></button>')
 
 
 def build():
@@ -152,6 +162,7 @@ def build():
                  f'<div><p style="{H3}; margin-bottom: 2px">{t(h, hv)}</p><p style="margin: 0">{html.escape(b)}</p></div></li>')
     o.append("</ol></section>")
 
+    o.append(f'<p class="op-sec" style="padding-bottom: 0; margin-bottom: -24px; font-family: {OSW}; font-weight: 600; font-size: 15px; letter-spacing: 2px; text-transform: uppercase">{t("$ to $$$$ shows the size of each placement. Exact pricing on request.", "$ đến $$$$ cho biết quy mô của từng vị trí. Giá cụ thể theo yêu cầu.")}</p>')
     for gi, (gname, color, items) in enumerate(GROUPS):
         big = " op-big" if gi == 0 else ""
         o.append(f'<section class="op-sec"><h2 style="{H2}">{t(*gname)}</h2><div class="op-items{big}">')
