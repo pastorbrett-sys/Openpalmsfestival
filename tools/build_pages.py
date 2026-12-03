@@ -119,7 +119,10 @@ HEAD = """<!doctype html>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@400..700&family=Public+Sans:wght@400;600&display=swap">
 <link rel="stylesheet" href="/assets/ui.css?v=3">
-<script src="/assets/ui.js?v=2" defer></script>
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<script src="/assets/ui.js?v=4" defer></script>
 <style>
 body{{margin:0;background:#F1EADB;color:#161412;font-family:'Public Sans',Arial,sans-serif;font-size:19px;line-height:1.5}}
 a{{color:#161412}}a:hover{{color:#B3134F}}
