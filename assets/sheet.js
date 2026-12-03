@@ -47,6 +47,7 @@
         else if (v && v.name) data.append(k, "(file sent by email) " + v.name);
       });
       data.append("_sheet", tab);
+      data.append("_lang", document.documentElement.lang || "en");
       navigator.sendBeacon(SHEET_URL, data);
     } catch (e) {}
   }, true);

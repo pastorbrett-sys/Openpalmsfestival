@@ -141,6 +141,7 @@ function doPost(e) {
   } finally {
     lock.releaseLock();
   }
+  try { toListmonk(tab, p); } catch (err) { console.error(err); }
   return ContentService.createTextOutput("ok");
 }
 
@@ -620,4 +621,66 @@ function notifyTeamSponsor(p) {
     htmlBody: '<p style="font-family:Arial,sans-serif">A sponsor sent a package. It\'s also in the Sponsors tab.</p><table style="font-family:Arial,sans-serif;font-size:14px;border-collapse:collapse">' + rows + "</table>" };
   if (v("email")) opts.replyTo = v("email");
   MailApp.sendEmail(opts);
+}
+
+// ---- Listmonk: welcome email (E8) and language tag for every sign-up ----
+// The website also adds each sign-up to its Listmonk list directly; this keeps working without it.
+// Needs two Script properties (Project Settings > Script properties): LISTMONK_USER and LISTMONK_TOKEN,
+// from an API user made in Listmonk (Users > New, type API).
+const LISTMONK = {
+  url: "https://wonderful-hawk.pikapod.net",
+  lists: { "Mailing List": [1], "Artists": [3], "Vendors": [4], "Sponsors": [6], "Volunteers": [5] },
+  welcome: { "Mailing List": 6 }, // E8 Welcome template, sent once per person
+  from: "Open Palms <news@openpalmsfestival.com>"
+};
+
+function lmFetch(path, method, body) {
+  const pr = PropertiesService.getScriptProperties();
+  const user = pr.getProperty("LISTMONK_USER"), token = pr.getProperty("LISTMONK_TOKEN");
+  if (!user || !token) throw new Error("Listmonk login is not set in Script properties");
+  const opts = { method: method, contentType: "application/json", muteHttpExceptions: true,
+    headers: { Authorization: "token " + user + ":" + token } };
+  if (body) opts.payload = JSON.stringify(body);
+  const res = UrlFetchApp.fetch(LISTMONK.url + path, opts);
+  let data = null;
+  try { data = JSON.parse(res.getContentText()).data; } catch (e) {}
+  return { code: res.getResponseCode(), data: data };
+}
+
+function lmFind(email) {
+  const q = lmFetch("/api/subscribers?per_page=1&query=" +
+    encodeURIComponent("subscribers.email = '" + email.replace(/'/g, "''") + "'"), "get");
+  return q.data && q.data.results && q.data.results[0];
+}
+
+function toListmonk(tab, p) {
+  const lists = LISTMONK.lists[tab];
+  if (!lists) return;
+  const v = function (k) { return String((p[k] || [""])[0] || "").trim(); };
+  const email = v("email").toLowerCase();
+  if (!email || email.indexOf("@") < 1) return;
+  const name = v("name") || v("contact_name") || v("artist_name") || v("company") || v("business") || email.split("@")[0];
+  const extra = { lang: v("lang") || v("_lang") || "en" };
+  extra["source_" + tab.toLowerCase().replace(/\s+/g, "_")] = true;
+  lmFetch("/api/subscribers", "post", { email: email, name: name, status: "enabled", lists: lists,
+    attribs: extra, preconfirm_subscriptions: true });
+  const sub = lmFind(email);
+  if (!sub) throw new Error("Listmonk: subscriber not found after sign-up");
+  const attribs = Object.assign({}, sub.attribs || {}, extra);
+  const tpl = LISTMONK.welcome[tab];
+  if (tpl && !attribs.welcomed) {
+    const tx = lmFetch("/api/tx", "post", { subscriber_email: email, template_id: tpl, from_email: LISTMONK.from, content_type: "html" });
+    if (tx.code === 200) attribs.welcomed = true;
+  }
+  const ids = (sub.lists || []).filter(function (l) { return l.subscription_status !== "unsubscribed"; })
+    .map(function (l) { return l.id; });
+  lists.forEach(function (id) { if (ids.indexOf(id) < 0) ids.push(id); });
+  lmFetch("/api/subscribers/" + sub.id, "put", { email: sub.email, name: sub.name || name, status: sub.status,
+    lists: ids, attribs: attribs, preconfirm_subscriptions: true });
+}
+
+// Run from the editor to check the Listmonk connection. It only reads.
+function testListmonk() {
+  const r = lmFetch("/api/lists?per_page=all", "get");
+  Logger.log(r.code === 200 ? "Connected. Lists: " + r.data.results.map(function (l) { return l.name; }).join(", ") : "Not connected: " + r.code);
 }
