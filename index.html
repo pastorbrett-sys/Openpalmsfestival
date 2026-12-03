@@ -13,6 +13,13 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@400..700&family=Public+Sans:wght@400;600&display=swap">
 <style>
+.op-give-btn{display:inline-block;transition:transform .12s ease,box-shadow .12s ease,background .12s ease,color .12s ease}
+.op-give-btn .op-arrow{display:inline-block;transition:transform .15s ease}
+.op-give-btn:hover{background:#FFD23F!important;color:#161412!important;transform:translate(-2px,-3px) rotate(-1deg);box-shadow:8px 9px 0 #161412!important}
+.op-give-btn:hover .op-arrow{transform:translateX(6px)}
+.op-give-btn:active{transform:translate(5px,6px);box-shadow:0 0 0 #161412!important}
+.op-give-btn:focus-visible{outline:3px solid #FF4F93;outline-offset:4px}
+
 .op-gi{transition:transform .18s ease,box-shadow .18s ease}
 .op-gi:hover{transform:rotate(0deg) translate(-4px,-4px)!important;box-shadow:8px 9px 0 #161412}
 .op-gi-btn{transition:transform .1s ease,box-shadow .1s ease,background .1s ease,color .1s ease}
@@ -244,7 +251,7 @@ a{color:#161412}a:hover{color:#B3134F}
 <div style="flex: 1 1 280px; display: flex; flex-direction: column; align-items: flex-start; gap: 14px">
 <p style="margin: 0; font-size: 20px">Every gift helps build a weekend of peace.</p>
 <p style="margin: 0; font-size: 15px; color: #4A443E">Given through The Traveling Church, a US 501(c)(3) nonprofit.</p>
-<a href="https://thetravelingchurch.com/donate" target="_blank" rel="noopener" style="margin-top: 8px; background: #161412; color: #F1EADB; font-family: 'Oswald', 'Arial Narrow', sans-serif; font-weight: 600; font-size: 22px; letter-spacing: 2px; text-transform: uppercase; text-decoration: none; padding: 15px 26px; box-shadow: 5px 6px 0 #FFD23F">Give for peace <span aria-hidden="true">&rarr;</span></a>
+<a href="https://thetravelingchurch.com/donate" target="_blank" rel="noopener" class="op-give-btn" style="margin-top: 8px; background: #161412; color: #F1EADB; font-family: 'Oswald', 'Arial Narrow', sans-serif; font-weight: 600; font-size: 22px; letter-spacing: 2px; text-transform: uppercase; text-decoration: none; padding: 15px 26px; box-shadow: 5px 6px 0 #FFD23F">Give for peace <span class="op-arrow" aria-hidden="true">&rarr;</span></a>
 </div>
 </div>
 </section>
