@@ -16,15 +16,15 @@
 /* arrows nudge forward on hover */
 .op-arrow,.bar span[aria-hidden="true"],.op-btn span[aria-hidden="true"],.op-btn-ink span[aria-hidden="true"]{display:inline-block;transition:transform .26s cubic-bezier(.34,1.7,.5,1)}
 .op-give-btn:hover .op-arrow,.bar:hover span[aria-hidden="true"],.op-btn:hover span[aria-hidden="true"],.op-btn-ink:hover span[aria-hidden="true"]{transform:translateX(6px)}
-/* click: a quick pop, plus confetti from ui.js */
+/* click: a quick pop */
 @keyframes op-pop{0%{transform:translate(3px,4px) scale(.97)}45%{transform:translate(-3px,-4px) rotate(-2deg) scale(1.06)}100%{transform:translate(0,0) rotate(-1deg) scale(1)}}
 .op-popping{animation:op-pop .42s cubic-bezier(.34,1.7,.5,1) both!important}
-.op-bit{position:fixed;z-index:9999;width:9px;height:9px;pointer-events:none;border:2px solid #161412;animation:op-bit .55s cubic-bezier(.2,.8,.3,1) forwards}
-@keyframes op-bit{0%{transform:translate(-50%,-50%) scale(.4) rotate(0);opacity:1}100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1) rotate(var(--r));opacity:0}}
-/* sending: the form's button breathes until the page moves on */
-@keyframes op-breathe{50%{transform:translate(-1px,-2px) rotate(-1deg) scale(1.02)}}
-.op-sending{animation:op-breathe .9s ease-in-out infinite!important;cursor:wait!important}
+/* loading: a small spinner after the button text while a form sends */
+@keyframes op-spin{to{transform:rotate(360deg)}}
+.op-loading{cursor:wait!important}
+.op-loading::after{content:"";display:inline-block;width:.8em;height:.8em;margin-left:.6em;vertical-align:-.1em;box-sizing:border-box;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:op-spin .7s linear infinite}
 @media (prefers-reduced-motion:reduce){
-  .op-popping,.op-sending,.op-bit{animation:none!important}
+  .op-popping{animation:none!important}
+  .op-loading::after{animation-duration:2s}
 
   .op-btn,.op-btn-ink,button[type=submit],.op-start,a.op-pack,a.op-toportal,a.btn,.op-lang,#op-bar a,.op-gi,.op-gi-btn,.op-give-btn{transition:none!important}}
