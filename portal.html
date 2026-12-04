@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Festival Portal | Open Palms Festival</title>
+<meta name="description" content="Sign in to your Open Palms portal.">
+<meta property="og:title" content="Festival Portal | Open Palms Festival">
+<meta property="og:image" content="https://openpalmsfestival.com/assets/hero.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@400..700&family=Public+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="/assets/ui.css?v=3">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<script src="/assets/ui.js?v=6" defer></script>
+<style>
+body{margin:0;background:#F1EADB;color:#161412;font-family:'Public Sans',Arial,sans-serif;font-size:19px;line-height:1.5}
+a{color:#161412}a:hover{color:#B3134F}
+input:focus,select:focus,textarea:focus{outline:3px solid var(--op-focus,#4FA9E3);outline-offset:2px}
+@media (max-width:700px){.op-long{display:none}.op-hdr-logo{height:30px !important}.op-hdr-right{gap:12px !important}#op-back{font-size:14px !important;letter-spacing:1px !important}.op-form{padding:22px !important}.op-band{padding-top:48px !important}}
+</style>
+<style>.op-sec{max-width:1000px;margin:0 auto;padding:72px 5% 0}.op-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}.op-list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px}.op-list li{padding-left:28px;position:relative}.op-list li:before{content:'';position:absolute;left:0;top:.55em;width:12px;height:12px;background:#161412;transform:rotate(45deg)}@media (max-width:700px){.op-sec{padding-top:56px}}</style>
+<meta name="robots" content="noindex">
+</head>
+<body>
+<svg aria-hidden="true" width="0" height="0" style="position: absolute">
+<filter id="op-rough" x="-8%" y="-15%" width="116%" height="130%" color-interpolation-filters="sRGB">
+<feTurbulence type="fractalNoise" baseFrequency="0.004 0.012" numOctaves="1" seed="7" result="t"></feTurbulence>
+<feGaussianBlur in="t" stdDeviation="10" result="n"></feGaussianBlur>
+<feDisplacementMap in="SourceGraphic" in2="n" scale="7" xChannelSelector="R" yChannelSelector="G" result="d"></feDisplacementMap>
+<feGaussianBlur in="d" stdDeviation="1.4" result="s"></feGaussianBlur>
+<feComponentTransfer in="s"><feFuncA type="linear" slope="5" intercept="-2"></feFuncA></feComponentTransfer>
+</filter>
+</svg>
+<header style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 5%">
+<a id="op-home" href="/" style="display: block"><img class="op-hdr-logo" src="assets/logo-black.png" alt="Open Palms, back to home" style="display: block; height: 40px; width: auto"></a>
+<div class="op-hdr-right" style="display: flex; align-items: center; gap: 18px"><button type="button" class="op-lang" aria-pressed="false" aria-label="Chuyển sang tiếng Việt" style="height: 52px; min-width: 52px; box-sizing: border-box; padding: 0 12px; border: 3px solid #161412; background: #F1EADB; color: #161412; font-family: 'Oswald', 'Arial Narrow', sans-serif; font-weight: 600; font-size: 17px; letter-spacing: 2px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; transform: rotate(-1.5deg)"><span class="op-lang-vi" style="display: flex; align-items: center; gap: 8px"><svg aria-hidden="true" width="30" height="20" viewBox="0 0 30 20" style="display:block"><rect width="30" height="20" fill="#DA251D"/><polygon fill="#FFFF00" points="15,4 16.18,7.64 20,7.64 16.91,9.88 18.09,13.52 15,11.28 11.91,13.52 13.09,9.88 10,7.64 13.82,7.64"/></svg>VI</span><span class="op-lang-en" style="display: none; align-items: center">EN</span></button>
+<a id="op-back" href="/" style="font-family: 'Oswald', 'Arial Narrow', sans-serif; font-weight: 600; font-size: 16px; letter-spacing: 2px; text-transform: uppercase; text-decoration: none; padding: 12px 0; white-space: nowrap">&larr; Back<span class="op-long"> to the site</span></a>
+</div>
+</header>
+
+<main>
+<section class="op-band" style="background: #FF4F93; padding: 72px 5% 120px; clip-path: polygon(0 0, 100% 0, 100% 94%, 84% 100%, 61% 96%, 38% 100%, 17% 96%, 0 99%)">
+<div style="max-width: 1000px; margin: 0 auto"><p style="display: inline-block; margin: 0 0 20px; background: #161412; color: #F1EADB; font-family: 'Oswald', 'Arial Narrow', sans-serif; font-weight: 600; font-size: 15px; letter-spacing: 3px; padding: 5px 12px; text-transform: uppercase">Festival Portal</p><h1 style="margin: 0; font-family: 'Oswald', 'Arial Narrow', sans-serif; font-weight: 700; font-size: clamp(44px, 8vw, 104px); line-height: 1.12; text-transform: uppercase; filter: url(#op-rough)">Sign in to your portal.</h1><p style="margin: 24px 0 0; max-width: 660px; font-size: 21px">Artists, vendors, sponsors, volunteers, crew and partners: your portal lives here. No password to remember.</p></div>
+</section>
+<section style="max-width: 640px; margin: -64px auto 0; padding: 0 5% 104px; position: relative">
+
+<div id="op-signin" style="background: #F1EADB; border: 3px solid #161412; padding: 32px; transform: rotate(-.5deg)">
+<div id="op-gwrap" hidden><button type="button" id="op-google" style="display: inline-flex; align-items: center; justify-content: center; gap: 12px; height: 56px; padding: 0 28px; border: 3px solid #161412; font-family: 'Oswald', 'Arial Narrow', sans-serif; font-weight: 700; font-size: 20px; letter-spacing: 3px; text-transform: uppercase; text-decoration: none; cursor: pointer; width: 100%; background: #FFFFFF; color: #161412"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg><span>Continue with Google</span></button></div>
+<p id="op-or" hidden style="margin: 22px 0; text-align: center; font-family: 'Oswald', 'Arial Narrow', sans-serif; font-weight: 600; font-size: 15px; letter-spacing: 2px; text-transform: uppercase">or</p>
+<form id="op-email-form" novalidate style="display: flex; flex-direction: column; gap: 10px">
+<label for="op-email" style="font-family: 'Oswald', 'Arial Narrow', sans-serif; font-weight: 600; font-size: 15px; letter-spacing: 2px; text-transform: uppercase">Email</label>
+<input id="op-email" name="email" type="email" autocomplete="email" required placeholder="you@example.com" style="box-sizing: border-box; width: 100%; height: 56px; padding: 0 14px; border: 3px solid #161412; background: #FFFFFF; color: #161412; font: inherit">
+<button type="submit" id="op-send" style="display: inline-flex; align-items: center; justify-content: center; gap: 12px; height: 56px; padding: 0 28px; border: 3px solid #161412; font-family: 'Oswald', 'Arial Narrow', sans-serif; font-weight: 700; font-size: 20px; letter-spacing: 3px; text-transform: uppercase; text-decoration: none; cursor: pointer; margin-top: 8px; background: #161412; color: #F1EADB">Email me a sign-in link</button>
+</form>
+<style>#op-msg:empty{display:none}</style>
+<p id="op-msg" role="status" aria-live="polite" style="margin: 18px 0 0; min-height: 1.5em"></p>
+</div>
+
+<div id="op-sent" hidden style="background: #F1EADB; border: 3px solid #161412; padding: 32px; transform: rotate(-.5deg)">
+<p style="margin: 0 0 8px; font-family: 'Oswald', 'Arial Narrow', sans-serif; font-weight: 700; font-size: 30px; line-height: 1.15; text-transform: uppercase">Check your email.</p>
+<p style="margin: 0">We sent a sign-in link to <b id="op-sent-to"></b>. Open it on this device. It works once and runs out in an hour.</p>
+<p style="margin: 18px 0 0"><button type="button" id="op-again" style="background: none; border: 0; padding: 0; font: inherit; text-decoration: underline; cursor: pointer; color: #161412">Use a different email</button></p>
+</div>
+
+<div id="op-in" hidden style="background: #F1EADB; border: 3px solid #161412; padding: 32px; transform: rotate(-.5deg)">
+<p style="margin: 0 0 4px; font-family: 'Oswald', 'Arial Narrow', sans-serif; font-weight: 600; font-size: 15px; letter-spacing: 2px; text-transform: uppercase">Signed in as</p>
+<p id="op-who" style="margin: 0 0 18px; font-family: 'Oswald', 'Arial Narrow', sans-serif; font-weight: 700; font-size: 26px; overflow-wrap: anywhere"></p>
+<p id="op-role" style="margin: 0 0 6px; display: inline-block; background: #FFD23F; border: 3px solid #161412; padding: 4px 12px; font-family: 'Oswald', 'Arial Narrow', sans-serif; font-weight: 600; font-size: 15px; letter-spacing: 2px; text-transform: uppercase"></p>
+<p id="op-next" style="margin: 14px 0 24px">Your portal is being built. We’ll email you the moment it opens.</p>
+<button type="button" id="op-out" style="display: inline-flex; align-items: center; justify-content: center; gap: 12px; height: 56px; padding: 0 28px; border: 3px solid #161412; font-family: 'Oswald', 'Arial Narrow', sans-serif; font-weight: 700; font-size: 20px; letter-spacing: 3px; text-transform: uppercase; text-decoration: none; cursor: pointer; background: #F1EADB; color: #161412">Sign out</button>
+</div>
+
+<p style="margin: 28px 0 0; font-size: 17px">Stuck? Email <a href="mailto:festival@thetravelingchurch.com">festival@thetravelingchurch.com</a></p>
+</section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>window.OP_VI_EXTRA = {
+"Festival Portal | Open Palms Festival": "Cổng thông tin lễ hội | Lễ hội Open Palms",
+"Festival Portal": "Cổng thông tin lễ hội",
+"Sign in to your portal.": "Đăng nhập vào cổng của bạn.",
+"Artists, vendors, sponsors, volunteers, crew and partners: your portal lives here. No password to remember.": "Nghệ sĩ, gian hàng, nhà tài trợ, tình nguyện viên, đội ngũ và đối tác: cổng của bạn ở đây. Không cần nhớ mật khẩu.",
+"Continue with Google": "Tiếp tục với Google",
+"or": "hoặc",
+"Email": "Email",
+"Email me a sign-in link": "Gửi cho tôi liên kết đăng nhập",
+"Check your email.": "Hãy kiểm tra email.",
+"We sent a sign-in link to": "Chúng tôi đã gửi liên kết đăng nhập đến",
+". Open it on this device. It works once and runs out in an hour.": ". Hãy mở trên thiết bị này. Liên kết chỉ dùng một lần và hết hạn sau một giờ.",
+"Use a different email": "Dùng email khác",
+"Signed in as": "Đã đăng nhập với",
+"Your portal is being built. We’ll email you the moment it opens.": "Cổng của bạn đang được xây dựng. Chúng tôi sẽ email cho bạn ngay khi cổng mở.",
+"Sign out": "Đăng xuất",
+"Stuck? Email": "Cần hỗ trợ? Email",
+"Sign in to your Open Palms portal.": "Đăng nhập vào cổng Open Palms của bạn.",
+"← Back to the site": "← Quay lại trang chính",
+"Please enter a valid email.": "Vui lòng nhập email hợp lệ.",
+"Sending…": "Đang gửi…",
+"Something went wrong. Please try again in a minute.": "Đã có lỗi. Vui lòng thử lại sau một phút.",
+"Too many tries. Please wait a few minutes and try again.": "Thử quá nhiều lần. Vui lòng đợi vài phút rồi thử lại.",
+"Your invite is in. Welcome to the team.": "Lời mời đã được chấp nhận. Chào mừng bạn đến với đội ngũ.",
+"That invite link is used, expired or meant for another email.": "Liên kết mời đã được dùng, đã hết hạn hoặc dành cho email khác.",
+"Guest": "Khách",
+"Volunteer": "Tình nguyện viên",
+"Vendor": "Gian hàng",
+"Artist": "Nghệ sĩ",
+"Sponsor": "Nhà tài trợ",
+"Press": "Báo chí",
+"Creator": "Nhà sáng tạo",
+"Faith partner": "Đối tác tôn giáo",
+"Donor": "Nhà hảo tâm",
+"Investor": "Nhà đầu tư",
+"Crew": "Đội ngũ"
+};</script>
+<script src="assets/i18n.js?v=2"></script>
+<script>
+(function(){
+  var GOOGLE_ON = false; // switch on once Google sign-in is set up in Supabase
+  var sb = supabase.createClient("https://pzxyabcvfaulpeaoiacm.supabase.co", "sb_publishable_8YtiH7Gg8lqp1lg3j0NLAw_Kiipqwt1");
+  var $ = function(id){ return document.getElementById(id); };
+  function lang(){ return document.documentElement.lang === "vi" ? "vi" : "en"; }
+  function t(s){ return (lang() === "vi" && window.opLangVI && window.opLangVI[s]) || s; }
+  var KIND = {fan:"Guest", volunteer:"Volunteer", vendor:"Vendor", artist:"Artist", sponsor:"Sponsor", press:"Press", creator:"Creator", faith_partner:"Faith partner", donor:"Donor", investor:"Investor", staff:"Crew"};
+  var q = new URLSearchParams(location.search);
+  var invite = q.get("invite"); if (invite) { try { sessionStorage.setItem("op-invite", invite); } catch(e){} }
+  try { invite = invite || sessionStorage.getItem("op-invite"); } catch(e){}
+  function back(){ var u = location.origin + location.pathname; return u; }
+  function show(id){ ["op-signin","op-sent","op-in"].forEach(function(x){ $(x).hidden = x !== id; }); }
+  function msg(s){ $("op-msg").textContent = s ? t(s) : ""; }
+
+  if (GOOGLE_ON) { $("op-gwrap").hidden = false; $("op-or").hidden = false; }
+  $("op-google").addEventListener("click", function(){
+    sb.auth.signInWithOAuth({ provider: "google", options: { redirectTo: back() } });
+  });
+  $("op-email-form").addEventListener("submit", function(e){
+    e.preventDefault();
+    var email = $("op-email").value.trim();
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { msg("Please enter a valid email."); return; }
+    $("op-send").disabled = true; msg("Sending…");
+    sb.auth.signInWithOtp({ email: email, options: { emailRedirectTo: back(), data: { language: lang() } } })
+      .then(function(r){
+        $("op-send").disabled = false;
+        if (r.error) { msg(r.error.status === 429 ? "Too many tries. Please wait a few minutes and try again." : "Something went wrong. Please try again in a minute."); return; }
+        msg(""); $("op-sent-to").textContent = email; show("op-sent");
+      });
+  });
+  $("op-again").addEventListener("click", function(){ show("op-signin"); $("op-email").focus(); });
+  $("op-out").addEventListener("click", function(){ sb.auth.signOut().then(function(){ show("op-signin"); }); });
+
+  function signedIn(session){
+    $("op-who").textContent = session.user.email;
+    show("op-in");
+    var done = invite ? sb.rpc("accept_invite", { p_token: invite }).then(function(r){
+      try { sessionStorage.removeItem("op-invite"); } catch(e){}
+      invite = null;
+      $("op-next").textContent = t(r.error ? "That invite link is used, expired or meant for another email." : "Your invite is in. Welcome to the team.");
+    }) : Promise.resolve();
+    done.then(function(){
+      return sb.from("profiles").select("kind,title").eq("id", session.user.id).single();
+    }).then(function(r){
+      if (r && r.data) $("op-role").textContent = r.data.title || t(KIND[r.data.kind] || "Guest");
+    });
+  }
+  sb.auth.getSession().then(function(r){ if (r.data.session) signedIn(r.data.session); });
+  sb.auth.onAuthStateChange(function(ev, session){ if (ev === "SIGNED_IN" && session) signedIn(session); });
+})();
+</script>
+<footer style="background: #161412; color: #F1EADB; padding: 48px 5% 56px; display: flex; flex-wrap: wrap; gap: 24px 48px; align-items: center; justify-content: space-between">
+<a href="/" style="display: block"><img src="assets/logo-paper.png" alt="Open Palms" style="display: block; height: 56px; width: auto"></a>
+<p style="margin: 0; font-size: 17px">Contact: <a href="mailto:festival@thetravelingchurch.com" style="color: #FFD23F">festival@thetravelingchurch.com</a></p>
+<div style="display: flex; gap: 8px; align-items: center">
+<a href="https://www.instagram.com/openpalmsfestival/" aria-label="Open Palms on Instagram" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center"><img src="assets/instagram.svg" alt="" style="display: block; width: 28px; height: 28px"></a>
+<a href="https://www.tiktok.com/@openpalmsfestival" aria-label="Open Palms on TikTok" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center"><img src="assets/tiktok.svg" alt="" style="display: block; width: 28px; height: 28px"></a>
+</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,17 @@
+name: Keep portal database awake
+on:
+  schedule:
+    - cron: "17 1 * * *"   # once a day, 08:17 Da Nang time
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Supabase
+        run: |
+          code=$(curl -s -o /tmp/out -w "%{http_code}" -X POST \
+            "https://pzxyabcvfaulpeaoiacm.supabase.co/rest/v1/rpc/ping" \
+            -H "apikey: sb_publishable_8YtiH7Gg8lqp1lg3j0NLAw_Kiipqwt1" \
+            -H "Content-Type: application/json" -d '{}')
+          cat /tmp/out; echo
+          test "$code" = "200"
