@@ -207,7 +207,25 @@
     "A postage stamp of an open, upturned hand.": "Con tem in hình một bàn tay mở ngửa.",
     "Every gift helps build a weekend of peace.": "Mỗi món quà góp phần xây nên ba ngày hòa bình.",
     "Given through The Traveling Church, a US 501(c)(3) nonprofit.": "Quyên góp qua The Traveling Church, tổ chức phi lợi nhuận 501(c)(3) tại Mỹ.",
-    "Give for peace": "Góp cho hòa bình"
+    "Give for peace": "Góp cho hòa bình",
+    "Privacy | Open Palms Festival": "Quyền riêng tư | Lễ hội Open Palms",
+    "Privacy": "Quyền riêng tư",
+    "Your data, plainly.": "Dữ liệu của bạn, nói rõ ràng.",
+    "Open Palms Festival is run by The Traveling Church. Here’s what we collect, why, and who helps us handle it.": "Lễ hội Open Palms do The Traveling Church tổ chức. Đây là những gì chúng tôi thu thập, lý do, và những ai giúp chúng tôi xử lý dữ liệu.",
+    "What we collect": "Chúng tôi thu thập gì",
+    "When you fill in a form on this site, we get what you type: usually your name, email, city and whatever else the form asks for.": "Khi bạn điền biểu mẫu trên trang này, chúng tôi nhận được những gì bạn nhập: thường là tên, email, thành phố và các thông tin khác mà biểu mẫu yêu cầu.",
+    "When you sign in to the festival portal, we keep your email, name, language and role. If you sign in with Google, Google shares your name, email and profile picture with us. We never see your Google password.": "Khi bạn đăng nhập vào cổng thông tin lễ hội, chúng tôi lưu email, tên, ngôn ngữ và vai trò của bạn. Nếu bạn đăng nhập bằng Google, Google sẽ chia sẻ tên, email và ảnh đại diện của bạn với chúng tôi. Chúng tôi không bao giờ thấy mật khẩu Google của bạn.",
+    "Why": "Vì sao",
+    "To reply to you, to run the festival and your part in it, and to send the updates you signed up for. We don’t sell your data, and there are no ad trackers on this site.": "Để trả lời bạn, để vận hành lễ hội và phần việc của bạn trong đó, và để gửi những cập nhật bạn đã đăng ký. Chúng tôi không bán dữ liệu của bạn, và trang này không có công cụ theo dõi quảng cáo.",
+    "Who helps us": "Ai giúp chúng tôi",
+    "Supabase stores portal accounts, on servers in Singapore. Brevo sends our emails. FormSubmit delivers form entries to our inbox, and we keep a copy in a private Google Sheet. Listmonk runs our mailing lists. Google handles Google sign-in.": "Supabase lưu trữ tài khoản cổng thông tin trên máy chủ tại Singapore. Brevo gửi email của chúng tôi. FormSubmit chuyển các biểu mẫu đến hộp thư của chúng tôi, và chúng tôi lưu một bản sao trong Google Sheet riêng tư. Listmonk quản lý danh sách nhận tin. Google xử lý việc đăng nhập bằng Google.",
+    "On your device": "Trên thiết bị của bạn",
+    "The portal keeps you signed in on your device, and the site remembers your language. That’s it.": "Cổng thông tin giữ bạn đăng nhập trên thiết bị, và trang web ghi nhớ ngôn ngữ của bạn. Chỉ vậy thôi.",
+    "Your choices": "Lựa chọn của bạn",
+    "Every update email has an unsubscribe link. To see, fix or delete what we hold about you, email us and we’ll take care of it.": "Mỗi email cập nhật đều có liên kết hủy đăng ký. Để xem, sửa hoặc xóa thông tin chúng tôi lưu về bạn, hãy gửi email cho chúng tôi và chúng tôi sẽ xử lý.",
+    "Questions": "Câu hỏi",
+    "Last updated 4 December 2026": "Cập nhật lần cuối ngày 4 tháng 12 năm 2026",
+    "What Open Palms Festival collects, why, and who helps us handle it.": "Những gì Lễ hội Open Palms thu thập, lý do, và những ai giúp chúng tôi xử lý dữ liệu.",
   };
 
   if (window.OP_VI_EXTRA) for (var k in window.OP_VI_EXTRA) VI[k] = window.OP_VI_EXTRA[k];
