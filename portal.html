@@ -272,7 +272,9 @@ input:focus,select:focus,textarea:focus{outline:3px solid var(--op-focus,#4FA9E3
   function showIn(note){
     if (!current) return;
     if (goFR) { location.replace("/fundraiser.html"); return; }
-    $("op-who").textContent = current.user.email;
+    // Long emails shrink to fit on one line instead of breaking mid-word.
+    var who = $("op-who"); who.textContent = current.user.email; who.style.whiteSpace = "nowrap"; who.style.fontSize = "26px";
+    requestAnimationFrame(function(){ var fs = 26; while (who.scrollWidth > who.clientWidth && fs > 15) { fs--; who.style.fontSize = fs + "px"; } if (who.scrollWidth > who.clientWidth) { who.style.whiteSpace = "normal"; } });
     if (note) $("op-next").textContent = note;
     show("op-in");
   }
