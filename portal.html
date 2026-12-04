@@ -250,7 +250,10 @@ input:focus,select:focus,textarea:focus{outline:3px solid var(--op-focus,#4FA9E3
       var p = r && r.data;
       if (p) $("op-role").textContent = p.title || t(KIND[p.kind] || "Guest");
       var skipped = false; try { skipped = sessionStorage.getItem("op-skip-pw") === "1"; } catch(e){}
-      if (p && !p.has_password && !skipped) askPassword("first"); else showIn();
+      // Google users already have an easy way back in, so they're never asked for a password.
+      var u = session.user || {};
+      var viaGoogle = (u.identities || []).some(function(i){ return i.provider === "google"; }) || (u.app_metadata || {}).provider === "google";
+      if (p && !p.has_password && !skipped && !viaGoogle) askPassword("first"); else showIn();
     });
   }
   sb.auth.getSession().then(function(r){ if (r.data.session && !current) signedIn(r.data.session); });
