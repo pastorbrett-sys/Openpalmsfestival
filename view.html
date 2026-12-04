@@ -144,7 +144,7 @@ html,body{overflow-x:clip}#fr-out{white-space:nowrap}
     document.title = (vi() && data.title_vi ? data.title_vi : data.title) + " | Open Palms Festival";
     var a = document.getElementById("v-open"); a.href = data.url; a.hidden = false; a.querySelector("span").textContent = t("Open in a new tab");
   }
-  document.addEventListener("click", function(e){ if (e.target.closest(".op-lang")) setTimeout(show, 0); });
+  document.addEventListener("click", function(e){ if (e.target.closest(".op-lang")) setTimeout(function(){ show(); var fr = document.querySelector("#v-frame iframe"); try { if (fr && new URL(fr.src).origin === location.origin) fr.contentWindow.location.reload(); } catch(x){} }, 0); });
   document.getElementById("v-title").textContent = t("Loading…");
   sb.rpc("open_share", { p_token: tok }).then(function(r){
     data = r.data || { ok: false, reason: "off" };
