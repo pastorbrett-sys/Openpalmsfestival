@@ -19,6 +19,7 @@
     "Open Palms Music Festival Da Nang. A collage of palm trees, a festival crowd and an open upturned hand.": "Lễ hội âm nhạc Open Palms Đà Nẵng. Ảnh ghép hàng dừa, đám đông lễ hội và một bàn tay mở ngửa.",
     "The Global Music Festival For World Peace": "Lễ hội âm nhạc toàn cầu vì hòa bình thế giới",
     "The global music festival for world peace.": "Lễ hội âm nhạc toàn cầu vì hòa bình thế giới.",
+    "Music Festival / Da Nang 2027": "Lễ hội âm nhạc / Đà Nẵng 2027",
     "Three days": "Ba ngày",
     "One beach": "Một bãi biển",
     "Da Nang, Vietnam": "Đà Nẵng, Việt Nam",
