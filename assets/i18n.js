@@ -64,7 +64,7 @@
     "The Multi Culture Pavilion": "Nhà Đa Văn Hóa",
     "The Unity Pavilion": "Nhà Đoàn Kết",
     "Every culture. Its own space. One roof.": "Mỗi nền văn hóa. Một không gian riêng. Chung một mái nhà.",
-    "Buddhist, Christian, Hindu, Jewish and Muslim spaces, each set up the way that faith prays.": "Không gian riêng cho Phật giáo, Kitô giáo, Ấn Độ giáo, Do Thái giáo và Hồi giáo, mỗi nơi được sắp đặt theo cách cầu nguyện của đức tin đó.",
+    "Pray your way. Every culture has a place here.": "Cầu nguyện theo cách của bạn. Mọi nền văn hóa đều có chỗ ở đây.",
     "Pray or meditate the way your tradition does. No shared service, no blended rituals, but still together.": "Cầu nguyện hoặc thiền theo truyền thống của bạn. Không có buổi lễ chung, không pha trộn nghi lễ, nhưng vẫn ở bên nhau.",
     "Set in a quiet space away from both stages, open all weekend.": "Nằm ở một khu yên tĩnh, cách xa cả hai sân khấu, mở cửa suốt cuối tuần.",
     "Layout of the Unity Pavilion: prayer mats facing Mecca, chairs facing Jerusalem, an open center, and curtained bays for the Buddha statue, the Hindu statue and the cross.": "Sơ đồ Nhà Đoàn Kết: thảm cầu nguyện hướng về Mecca, ghế hướng về Jerusalem, khoảng giữa để trống, và các gian có rèm cho tượng Phật, tượng Hindu và thánh giá.",
