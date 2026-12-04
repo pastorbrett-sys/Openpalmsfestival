@@ -114,6 +114,7 @@ input:focus,select:focus,textarea:focus{outline:3px solid var(--op-focus,#4FA9E3
 "Faith partner": "Đối tác tôn giáo",
 "Donor": "Nhà hảo tâm",
 "Investor": "Nhà đầu tư",
+"Fundraiser": "Người gây quỹ",
 "Crew": "Đội ngũ"
 };</script>
 <script src="assets/i18n.js?v=2"></script>
@@ -124,7 +125,7 @@ input:focus,select:focus,textarea:focus{outline:3px solid var(--op-focus,#4FA9E3
   var $ = function(id){ return document.getElementById(id); };
   function lang(){ return document.documentElement.lang === "vi" ? "vi" : "en"; }
   function t(s){ return (lang() === "vi" && window.opLangVI && window.opLangVI[s]) || s; }
-  var KIND = {fan:"Guest", volunteer:"Volunteer", vendor:"Vendor", artist:"Artist", sponsor:"Sponsor", press:"Press", creator:"Creator", faith_partner:"Faith partner", donor:"Donor", investor:"Investor", staff:"Crew"};
+  var KIND = {fan:"Guest", volunteer:"Volunteer", vendor:"Vendor", artist:"Artist", sponsor:"Sponsor", press:"Press", creator:"Creator", faith_partner:"Faith partner", donor:"Donor", investor:"Investor", fundraiser:"Fundraiser", staff:"Crew"};
   var q = new URLSearchParams(location.search);
   var invite = q.get("invite"); if (invite) { try { sessionStorage.setItem("op-invite", invite); } catch(e){} }
   try { invite = invite || sessionStorage.getItem("op-invite"); } catch(e){}
