@@ -36,9 +36,6 @@ a{color:#161412}a:hover{color:#B3134F}
 .op-burger summary::-webkit-details-marker{display:none}
 .op-menu a{color:#F1EADB}.op-menu a:hover{color:#FFD23F}
 @media (max-width:900px){.op-nav{display:none}.op-burger{display:block}}
-@keyframes opFlash{0%,24.99%{background:#00A99D}25%,49.99%{background:#FF4F93}50%,74.99%{background:#FFD23F}75%,100%{background:#3FA2E0}}
-.op-flash{background:#00A99D;animation:opFlash 4s linear infinite}
-@media (prefers-reduced-motion:reduce){.op-flash{animation:none}}
 .op-hero-strip{margin:-70px auto 0}
 @media (max-width:700px){.op-hero-strip{margin-top:-29px}}
 .op-signup{margin-top:72px;padding:72px 5% 80px}
@@ -97,10 +94,7 @@ a{color:#161412}a:hover{color:#B3134F}
 </header>
 
 <section id="top" style="position: relative">
-<div id="op-hero-img" class="op-flash" role="img" aria-label="Open Palms Music Festival, Da Nang 2027" style="position: relative; width: 100%; aspect-ratio: 3200 / 1796; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.8vw; padding-bottom: 2.8vw; box-sizing: border-box">
-<img src="assets/logo-white.webp?v=1" alt="" width="2182" height="522" style="display: block; width: 75.8%; height: auto">
-<span style="font-family: 'Oswald', 'Arial Narrow', sans-serif; font-size: clamp(11px, 2.08vw, 30px); letter-spacing: .1em; text-transform: uppercase; color: #FFFFFF">Music Festival / Da Nang 2027</span>
-</div>
+<img id="op-hero-img" src="assets/hero.webp?v=2" alt="Open Palms Music Festival Da Nang. A collage of palm trees, a festival crowd and an open upturned hand." style="display: block; width: 100%; height: auto">
 <div class="op-hero-strip" style="position: relative; max-width: 1180px; padding: 0 5%">
 <div style="background: #F1EADB; padding: 36px 40px 40px; animation: op-rise .7s ease-out both; transform: rotate(-1.2deg); box-shadow: 0 10px 0 rgba(22,20,18,.12); clip-path: polygon(0 3%, 9% 0, 27% 2%, 46% 0, 68% 3%, 88% 0, 100% 2%, 99% 48%, 100% 97%, 81% 100%, 57% 97%, 33% 100%, 12% 98%, 0 100%, 1% 52%)">
 <h1 style="margin: 0; font-family: 'Oswald', 'Arial Narrow', sans-serif; font-weight: 700; font-size: clamp(40px, 7.2vw, 104px); line-height: 1.12; text-transform: uppercase; text-wrap: balance; filter: url(#op-rough)">The Global Music Festival For World Peace</h1>
@@ -406,6 +400,6 @@ document.querySelectorAll('.op-menu a').forEach(function(a){a.addEventListener('
   document.addEventListener("keydown",function(e){ if(e.key==="Escape"&&box.style.display==="flex") close(); });
 })();
 </script>
-<script src="assets/i18n.js?v=6"></script>
+<script src="assets/i18n.js?v=5"></script>
 </body>
 </html>
