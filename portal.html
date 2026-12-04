@@ -43,28 +43,47 @@ input:focus,select:focus,textarea:focus{outline:3px solid var(--op-focus,#4FA9E3
 
 <main>
 <section class="op-band" style="background: #FF4F93; padding: 72px 5% 120px; clip-path: polygon(0 0, 100% 0, 100% 94%, 84% 100%, 61% 96%, 38% 100%, 17% 96%, 0 99%)">
-<div style="max-width: 1000px; margin: 0 auto"><p style="display: inline-block; margin: 0 0 20px; background: #161412; color: #F1EADB; font-family: 'Oswald', 'Arial Narrow', sans-serif; font-weight: 600; font-size: 15px; letter-spacing: 3px; padding: 5px 12px; text-transform: uppercase">Festival Portal</p><h1 style="margin: 0; font-family: 'Oswald', 'Arial Narrow', sans-serif; font-weight: 700; font-size: clamp(44px, 8vw, 104px); line-height: 1.12; text-transform: uppercase; filter: url(#op-rough)">Sign in to your portal.</h1><p style="margin: 24px 0 0; max-width: 660px; font-size: 21px">Artists, vendors, sponsors, volunteers, crew and partners: your portal lives here. No password to remember.</p></div>
+<div style="max-width: 1000px; margin: 0 auto"><p style="display: inline-block; margin: 0 0 20px; background: #161412; color: #F1EADB; font-family: 'Oswald', 'Arial Narrow', sans-serif; font-weight: 600; font-size: 15px; letter-spacing: 3px; padding: 5px 12px; text-transform: uppercase">Festival Portal</p><h1 style="margin: 0; font-family: 'Oswald', 'Arial Narrow', sans-serif; font-weight: 700; font-size: clamp(44px, 8vw, 104px); line-height: 1.12; text-transform: uppercase; filter: url(#op-rough)">Sign in to your portal.</h1><p style="margin: 24px 0 0; max-width: 660px; font-size: 21px">Artists, vendors, sponsors, volunteers, crew and partners: your portal lives here.</p></div>
 </section>
 <section style="max-width: 640px; margin: -64px auto 0; padding: 0 5% 104px; position: relative">
 
 <div id="op-signin" style="background: #F1EADB; border: 3px solid #161412; padding: 32px; transform: rotate(-.5deg)">
 <div id="op-gwrap" hidden><button type="button" id="op-google" style="display: inline-flex; align-items: center; justify-content: center; gap: 12px; height: 56px; padding: 0 28px; border: 3px solid #161412; font-family: 'Oswald', 'Arial Narrow', sans-serif; font-weight: 700; font-size: 20px; letter-spacing: 3px; text-transform: uppercase; text-decoration: none; cursor: pointer; width: 100%; background: #FFFFFF; color: #161412"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg><span>Continue with Google</span></button></div>
 <p id="op-or" hidden style="margin: 22px 0; text-align: center; font-family: 'Oswald', 'Arial Narrow', sans-serif; font-weight: 600; font-size: 15px; letter-spacing: 2px; text-transform: uppercase">or</p>
-<form id="op-email-form" novalidate style="display: flex; flex-direction: column; gap: 10px">
+<form id="op-pw-form" novalidate style="display: flex; flex-direction: column; gap: 10px">
 <label for="op-email" style="font-family: 'Oswald', 'Arial Narrow', sans-serif; font-weight: 600; font-size: 15px; letter-spacing: 2px; text-transform: uppercase">Email</label>
-<input id="op-email" name="email" type="email" autocomplete="email" required placeholder="you@example.com" style="box-sizing: border-box; width: 100%; height: 56px; padding: 0 14px; border: 3px solid #161412; background: #FFFFFF; color: #161412; font: inherit">
-<button type="submit" id="op-send" style="display: inline-flex; align-items: center; justify-content: center; gap: 12px; height: 56px; padding: 0 28px; border: 3px solid #161412; font-family: 'Oswald', 'Arial Narrow', sans-serif; font-weight: 700; font-size: 20px; letter-spacing: 3px; text-transform: uppercase; text-decoration: none; cursor: pointer; margin-top: 8px; background: #161412; color: #F1EADB">Email me a sign-in link</button>
+<input id="op-email" name="email" type="email" autocomplete="username" required placeholder="you@example.com" style="box-sizing: border-box; width: 100%; height: 56px; padding: 0 14px; border: 3px solid #161412; background: #FFFFFF; color: #161412; font: inherit">
+<label for="op-pw" style="font-family: 'Oswald', 'Arial Narrow', sans-serif; font-weight: 600; font-size: 15px; letter-spacing: 2px; text-transform: uppercase; margin-top: 8px">Password</label>
+<input id="op-pw" name="password" type="password" autocomplete="current-password" style="box-sizing: border-box; width: 100%; height: 56px; padding: 0 14px; border: 3px solid #161412; background: #FFFFFF; color: #161412; font: inherit">
+<button type="submit" id="op-signin-btn" style="display: inline-flex; align-items: center; justify-content: center; gap: 12px; height: 56px; padding: 0 28px; border: 3px solid #161412; font-family: 'Oswald', 'Arial Narrow', sans-serif; font-weight: 700; font-size: 20px; letter-spacing: 3px; text-transform: uppercase; text-decoration: none; cursor: pointer; margin-top: 8px; background: #161412; color: #F1EADB">Sign in</button>
+<button type="button" id="op-forgot" style="background: none; border: 0; padding: 0; font: inherit; font-size: 17px; text-decoration: underline; cursor: pointer; color: #161412; align-self: flex-start; margin-top: 4px">Forgot password?</button>
 </form>
-<style>#op-msg:empty{display:none}</style>
+<div style="margin-top: 26px; padding-top: 22px; border-top: 2px dashed #161412">
+<p style="margin: 0 0 12px; font-size: 17px">First time here, or no password yet?</p>
+<button type="button" id="op-send" style="display: inline-flex; align-items: center; justify-content: center; gap: 12px; height: 56px; padding: 0 28px; border: 3px solid #161412; font-family: 'Oswald', 'Arial Narrow', sans-serif; font-weight: 700; font-size: 20px; letter-spacing: 3px; text-transform: uppercase; text-decoration: none; cursor: pointer; width: 100%; background: #F1EADB; color: #161412">Email me a sign-in link</button>
+</div>
+<style>#op-msg:empty,#op-setpw-msg:empty{display:none}</style>
 <p id="op-msg" role="status" aria-live="polite" style="margin: 18px 0 0; min-height: 1.5em"></p>
 </div>
 
 <div id="op-sent" hidden style="background: #F1EADB; border: 3px solid #161412; padding: 32px; transform: rotate(-.5deg)">
 <p style="margin: 0 0 8px; font-family: 'Oswald', 'Arial Narrow', sans-serif; font-weight: 700; font-size: 30px; line-height: 1.15; text-transform: uppercase">Check your email.</p>
-<p style="margin: 0">We sent a sign-in link to:</p>
+<p id="op-sent-what" style="margin: 0">We sent a sign-in link to:</p>
 <p style="margin: 4px 0 10px; font-weight: 600; overflow-wrap: anywhere" id="op-sent-to"></p>
-<p style="margin: 0">Open it on this device. It works once and runs out in an hour.</p>
+<p style="margin: 0">Open it on this device. It works once, for 24 hours.</p>
 <p style="margin: 18px 0 0"><button type="button" id="op-again" style="background: none; border: 0; padding: 0; font: inherit; text-decoration: underline; cursor: pointer; color: #161412">Use a different email</button></p>
+</div>
+
+<div id="op-setpw" hidden style="background: #F1EADB; border: 3px solid #161412; padding: 32px; transform: rotate(-.5deg)">
+<p id="op-setpw-title" style="margin: 0 0 8px; font-family: 'Oswald', 'Arial Narrow', sans-serif; font-weight: 700; font-size: 30px; line-height: 1.15; text-transform: uppercase">Set a password for next time.</p>
+<p id="op-setpw-sub" style="margin: 0 0 16px">So you can sign in with your email and password. At least 8 characters.</p>
+<form id="op-setpw-form" novalidate style="display: flex; flex-direction: column; gap: 10px">
+<label for="op-newpw" style="font-family: 'Oswald', 'Arial Narrow', sans-serif; font-weight: 600; font-size: 15px; letter-spacing: 2px; text-transform: uppercase">New password</label>
+<input id="op-newpw" type="password" autocomplete="new-password" minlength="8" style="box-sizing: border-box; width: 100%; height: 56px; padding: 0 14px; border: 3px solid #161412; background: #FFFFFF; color: #161412; font: inherit">
+<button type="submit" id="op-setpw-btn" style="display: inline-flex; align-items: center; justify-content: center; gap: 12px; height: 56px; padding: 0 28px; border: 3px solid #161412; font-family: 'Oswald', 'Arial Narrow', sans-serif; font-weight: 700; font-size: 20px; letter-spacing: 3px; text-transform: uppercase; text-decoration: none; cursor: pointer; margin-top: 8px; background: #161412; color: #F1EADB">Save password</button>
+</form>
+<p id="op-setpw-msg" role="status" aria-live="polite" style="margin: 14px 0 0"></p>
+<button type="button" id="op-skip" style="background: none; border: 0; padding: 0; font: inherit; font-size: 17px; text-decoration: underline; cursor: pointer; color: #161412; margin-top: 10px">Skip for now</button>
 </div>
 
 <div id="op-in" hidden style="background: #F1EADB; border: 3px solid #161412; padding: 32px; transform: rotate(-.5deg)">
@@ -72,7 +91,7 @@ input:focus,select:focus,textarea:focus{outline:3px solid var(--op-focus,#4FA9E3
 <p id="op-who" style="margin: 0 0 18px; font-family: 'Oswald', 'Arial Narrow', sans-serif; font-weight: 700; font-size: 26px; overflow-wrap: anywhere"></p>
 <p id="op-role" style="margin: 0 0 6px; display: inline-block; background: #FFD23F; border: 3px solid #161412; padding: 4px 12px; font-family: 'Oswald', 'Arial Narrow', sans-serif; font-weight: 600; font-size: 15px; letter-spacing: 2px; text-transform: uppercase"></p>
 <p id="op-next" style="margin: 14px 0 24px">Your portal is being built. We’ll email you the moment it opens.</p>
-<button type="button" id="op-out" style="display: inline-flex; align-items: center; justify-content: center; gap: 12px; height: 56px; padding: 0 28px; border: 3px solid #161412; font-family: 'Oswald', 'Arial Narrow', sans-serif; font-weight: 700; font-size: 20px; letter-spacing: 3px; text-transform: uppercase; text-decoration: none; cursor: pointer; background: #F1EADB; color: #161412">Sign out</button>
+<div style="display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: center"><button type="button" id="op-out" style="display: inline-flex; align-items: center; justify-content: center; gap: 12px; height: 56px; padding: 0 28px; border: 3px solid #161412; font-family: 'Oswald', 'Arial Narrow', sans-serif; font-weight: 700; font-size: 20px; letter-spacing: 3px; text-transform: uppercase; text-decoration: none; cursor: pointer; background: #F1EADB; color: #161412">Sign out</button><button type="button" id="op-changepw" style="background: none; border: 0; padding: 0; font: inherit; font-size: 17px; text-decoration: underline; cursor: pointer; color: #161412">Set or change your password</button></div>
 </div>
 
 <p style="margin: 28px 0 0; font-size: 17px">Stuck? Email <a href="mailto:festival@thetravelingchurch.com">festival@thetravelingchurch.com</a></p>
@@ -83,14 +102,32 @@ input:focus,select:focus,textarea:focus{outline:3px solid var(--op-focus,#4FA9E3
 "Festival Portal | Open Palms Festival": "Cổng thông tin lễ hội | Lễ hội Open Palms",
 "Festival Portal": "Cổng thông tin lễ hội",
 "Sign in to your portal.": "Đăng nhập vào cổng của bạn.",
-"Artists, vendors, sponsors, volunteers, crew and partners: your portal lives here. No password to remember.": "Nghệ sĩ, gian hàng, nhà tài trợ, tình nguyện viên, đội ngũ và đối tác: cổng của bạn ở đây. Không cần nhớ mật khẩu.",
+"Artists, vendors, sponsors, volunteers, crew and partners: your portal lives here.": "Nghệ sĩ, gian hàng, nhà tài trợ, tình nguyện viên, đội ngũ và đối tác: cổng của bạn ở đây.",
+"Password": "Mật khẩu",
+"Sign in": "Đăng nhập",
+"Forgot password?": "Quên mật khẩu?",
+"First time here, or no password yet?": "Lần đầu đến đây, hoặc chưa có mật khẩu?",
+"We sent a password reset link to:": "Chúng tôi đã gửi liên kết đặt lại mật khẩu đến:",
+"Open it on this device. It works once, for 24 hours.": "Hãy mở trên thiết bị này. Liên kết chỉ dùng một lần và hết hạn sau một giờ.",
+"Set a password for next time.": "Đặt mật khẩu cho lần sau.",
+"So you can sign in with your email and password. At least 8 characters.": "Để bạn đăng nhập bằng email và mật khẩu. Ít nhất 8 ký tự.",
+"Choose a new password.": "Chọn mật khẩu mới.",
+"At least 8 characters.": "Ít nhất 8 ký tự.",
+"New password": "Mật khẩu mới",
+"Save password": "Lưu mật khẩu",
+"Skip for now": "Để sau",
+"Set or change your password": "Đặt hoặc đổi mật khẩu",
+"Password saved.": "Đã lưu mật khẩu.",
+"Use at least 8 characters.": "Hãy dùng ít nhất 8 ký tự.",
+"That email and password don’t match. Forgot it? Use the link below.": "Email và mật khẩu không khớp. Quên mật khẩu? Dùng liên kết bên dưới.",
+"Enter your email first.": "Hãy nhập email trước.",
+"Signing in…": "Đang đăng nhập…",
 "Continue with Google": "Tiếp tục với Google",
 "or": "hoặc",
 "Email": "Email",
 "Email me a sign-in link": "Gửi cho tôi liên kết đăng nhập",
 "Check your email.": "Hãy kiểm tra email.",
 "We sent a sign-in link to:": "Chúng tôi đã gửi liên kết đăng nhập đến:",
-"Open it on this device. It works once and runs out in an hour.": "Hãy mở trên thiết bị này. Liên kết chỉ dùng một lần và hết hạn sau một giờ.",
 "Use a different email": "Dùng email khác",
 "Signed in as": "Đã đăng nhập với",
 "Your portal is being built. We’ll email you the moment it opens.": "Cổng của bạn đang được xây dựng. Chúng tôi sẽ email cho bạn ngay khi cổng mở.",
@@ -130,44 +167,97 @@ input:focus,select:focus,textarea:focus{outline:3px solid var(--op-focus,#4FA9E3
   var invite = q.get("invite"); if (invite) { try { sessionStorage.setItem("op-invite", invite); } catch(e){} }
   try { invite = invite || sessionStorage.getItem("op-invite"); } catch(e){}
   function back(){ var u = location.origin + location.pathname; return u; }
-  function show(id){ ["op-signin","op-sent","op-in"].forEach(function(x){ $(x).hidden = x !== id; }); }
+  function show(id){ ["op-signin","op-sent","op-setpw","op-in"].forEach(function(x){ $(x).hidden = x !== id; }); }
   function msg(s){ $("op-msg").textContent = s ? t(s) : ""; }
+  function emailOK(){ var e=$("op-email").value.trim(); return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e) ? e : null; }
+  var recovering = false, current = null;
 
   if (GOOGLE_ON) { $("op-gwrap").hidden = false; $("op-or").hidden = false; }
   $("op-google").addEventListener("click", function(){
     sb.auth.signInWithOAuth({ provider: "google", options: { redirectTo: back() } });
   });
-  $("op-email-form").addEventListener("submit", function(e){
+  $("op-pw-form").addEventListener("submit", function(e){
     e.preventDefault();
-    var email = $("op-email").value.trim();
-    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { msg("Please enter a valid email."); return; }
+    var email = emailOK(); if (!email) { msg("Please enter a valid email."); return; }
+    var pw = $("op-pw").value; if (!pw) { $("op-pw").focus(); return; }
+    $("op-signin-btn").disabled = true; msg("Signing in…");
+    sb.auth.signInWithPassword({ email: email, password: pw }).then(function(r){
+      $("op-signin-btn").disabled = false;
+      if (r.error) { msg(r.error.status === 429 ? "Too many tries. Please wait a few minutes and try again." : "That email and password don’t match. Forgot it? Use the link below."); return; }
+      msg("");
+    });
+  });
+  function sent(what, email){ $("op-sent-what").textContent = t(what); $("op-sent-to").textContent = email; msg(""); show("op-sent"); }
+  $("op-send").addEventListener("click", function(){
+    var email = emailOK(); if (!email) { msg("Enter your email first."); $("op-email").focus(); return; }
     $("op-send").disabled = true; msg("Sending…");
-    sb.auth.signInWithOtp({ email: email, options: { emailRedirectTo: back(), data: { language: lang() } } })
-      .then(function(r){
-        $("op-send").disabled = false;
-        if (r.error) { msg(r.error.status === 429 ? "Too many tries. Please wait a few minutes and try again." : "Something went wrong. Please try again in a minute."); return; }
-        msg(""); $("op-sent-to").textContent = email; show("op-sent");
-      });
+    sb.auth.signInWithOtp({ email: email, options: { emailRedirectTo: back(), data: { language: lang() } } }).then(function(r){
+      $("op-send").disabled = false;
+      if (r.error) { msg(r.error.status === 429 ? "Too many tries. Please wait a few minutes and try again." : "Something went wrong. Please try again in a minute."); return; }
+      sent("We sent a sign-in link to:", email);
+    });
+  });
+  $("op-forgot").addEventListener("click", function(){
+    var email = emailOK(); if (!email) { msg("Enter your email first."); $("op-email").focus(); return; }
+    msg("Sending…");
+    sb.auth.resetPasswordForEmail(email, { redirectTo: back() }).then(function(r){
+      if (r.error) { msg(r.error.status === 429 ? "Too many tries. Please wait a few minutes and try again." : "Something went wrong. Please try again in a minute."); return; }
+      sent("We sent a password reset link to:", email);
+    });
   });
   $("op-again").addEventListener("click", function(){ show("op-signin"); $("op-email").focus(); });
-  $("op-out").addEventListener("click", function(){ sb.auth.signOut().then(function(){ show("op-signin"); }); });
+  $("op-out").addEventListener("click", function(){ sb.auth.signOut().then(function(){ current = null; show("op-signin"); }); });
 
-  function signedIn(session){
-    $("op-who").textContent = session.user.email;
+  function askPassword(mode){
+    $("op-setpw-title").textContent = t(mode === "first" ? "Set a password for next time." : "Choose a new password.");
+    $("op-setpw-sub").textContent = t(mode === "first" ? "So you can sign in with your email and password. At least 8 characters." : "At least 8 characters.");
+    $("op-skip").hidden = mode !== "first";
+    $("op-setpw-msg").textContent = ""; $("op-newpw").value = "";
+    show("op-setpw"); $("op-newpw").focus();
+  }
+  $("op-setpw-form").addEventListener("submit", function(e){
+    e.preventDefault();
+    var pw = $("op-newpw").value;
+    if (pw.length < 8) { $("op-setpw-msg").textContent = t("Use at least 8 characters."); return; }
+    $("op-setpw-btn").disabled = true;
+    sb.auth.updateUser({ password: pw }).then(function(r){
+      $("op-setpw-btn").disabled = false;
+      if (r.error) { $("op-setpw-msg").textContent = r.error.message; return; }
+      recovering = false;
+      return sb.rpc("mark_password_set").then(function(){ showIn(t("Password saved.")); });
+    });
+  });
+  $("op-skip").addEventListener("click", function(){ try { sessionStorage.setItem("op-skip-pw", "1"); } catch(e){} showIn(); });
+  $("op-changepw").addEventListener("click", function(){ askPassword("change"); });
+
+  function showIn(note){
+    if (!current) return;
+    $("op-who").textContent = current.user.email;
+    if (note) $("op-next").textContent = note;
     show("op-in");
+  }
+  function signedIn(session){
+    current = session;
+    if (recovering) { askPassword("recover"); return; }
     var done = invite ? sb.rpc("accept_invite", { p_token: invite }).then(function(r){
       try { sessionStorage.removeItem("op-invite"); } catch(e){}
       invite = null;
       $("op-next").textContent = t(r.error ? "That invite link is used, expired or meant for another email." : "Your invite is in. Welcome to the team.");
     }) : Promise.resolve();
     done.then(function(){
-      return sb.from("profiles").select("kind,title").eq("id", session.user.id).single();
+      return sb.from("profiles").select("kind,title,has_password").eq("id", session.user.id).single();
     }).then(function(r){
-      if (r && r.data) $("op-role").textContent = r.data.title || t(KIND[r.data.kind] || "Guest");
+      var p = r && r.data;
+      if (p) $("op-role").textContent = p.title || t(KIND[p.kind] || "Guest");
+      var skipped = false; try { skipped = sessionStorage.getItem("op-skip-pw") === "1"; } catch(e){}
+      if (p && !p.has_password && !skipped) askPassword("first"); else showIn();
     });
   }
-  sb.auth.getSession().then(function(r){ if (r.data.session) signedIn(r.data.session); });
-  sb.auth.onAuthStateChange(function(ev, session){ if (ev === "SIGNED_IN" && session) signedIn(session); });
+  sb.auth.getSession().then(function(r){ if (r.data.session && !current) signedIn(r.data.session); });
+  sb.auth.onAuthStateChange(function(ev, session){
+    if (ev === "PASSWORD_RECOVERY") { recovering = true; current = session; askPassword("recover"); return; }
+    if (ev === "SIGNED_IN" && session && (!current || current.user.id !== session.user.id)) signedIn(session);
+  });
 })();
 </script>
 <footer style="background: #161412; color: #F1EADB; padding: 48px 5% 56px; display: flex; flex-wrap: wrap; gap: 24px 48px; align-items: center; justify-content: space-between">
