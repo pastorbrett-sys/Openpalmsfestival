@@ -97,7 +97,7 @@ html,body{overflow-x:clip}#fr-out{white-space:nowrap}
 @keyframes opCap2{0%,62%{opacity:0}68%,100%{opacity:1}}
 @media (prefers-reduced-motion:reduce){.op-ghost,.op-cap1{display:none}.op-addin,.op-empty,.op-cap2{animation:none}}
 @media (max-width:900px){.fr-stats{grid-template-columns:1fr 1fr}.fr-row{flex-direction:column}.fr-row>*{width:100%}.fr-tiles{flex-direction:column}.fr-band-in{flex-direction:column;align-items:flex-start;gap:16px}.fr-wave{width:96px!important;height:96px!important}}
-@media (max-width:600px){.fr-stat b{font-size:40px}.fr-card{padding:20px}.fr-2{grid-template-columns:1fr}.fr-who .fr-name{display:none}.fr-file{flex-wrap:wrap}.fr-tab{font-size:15px;padding:8px 10px}}
+@media (max-width:600px){.fr-stat b{font-size:40px}.fr-card{padding:20px}.fr-2{grid-template-columns:1fr}.fr-who .fr-name{display:none}.fr-file{flex-wrap:wrap}.fr-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;gap:2px;padding:8px 12px}.fr-tabs::-webkit-scrollbar{display:none}.fr-tab{flex:none;white-space:nowrap;font-size:clamp(13px,3.7vw,15px);letter-spacing:.6px;padding:8px clamp(5px,1.6vw,8px)}}
 </style>
 <meta name="robots" content="noindex">
 </head>
@@ -135,7 +135,7 @@ html,body{overflow-x:clip}#fr-out{white-space:nowrap}
   var STAGES = [["intro","Intro","You’ve made contact","#FFFFFF"],["interested","Interested","They want to know more","#FFF6D6"],["meeting","Meeting","Booked with Brett","#FFE1EE"],
     ["due_diligence","Due diligence","Looking through the data room","#E3F1FA"],["committed","Committed","Said yes, signing","#DDF3EF"],["funds_in","Funds in","Money received","#FFD23F"]];
   var S = { me:null, google:false, prospects:[], files:[], links:[], views:[], notes:[], snaps:[], owners:{}, view:"home", playIntro:false };
-  var TABS = [["home","Home"],["pipeline","Pipeline"],["dataroom","Data room"],["terms","Your terms"]];
+  var TABS = [["home","Home","Trang chính"],["pipeline","Pipeline","Tiềm năng"],["dataroom","Data room","Dữ liệu"],["terms","Your terms","Điều khoản"]];
 
   function money(n, cur){
     cur = cur || "USD"; n = Number(n) || 0;
@@ -384,7 +384,7 @@ html,body{overflow-x:clip}#fr-out{white-space:nowrap}
   function render(keepModal){
     if (!S.me) return;
     var tabs = $("fr-tabs"); tabs.hidden = false;
-    tabs.innerHTML = TABS.map(function(x){ return '<a class="fr-tab" href="#' + x[0] + '"' + (S.view === x[0] ? ' aria-current="page"' : '') + '>' + t(x[1]) + '</a>'; }).join("");
+    tabs.innerHTML = TABS.map(function(x){ return '<a class="fr-tab" href="#' + x[0] + '"' + (S.view === x[0] ? ' aria-current="page"' : '') + '>' + (document.documentElement.lang === "vi" ? x[2] : x[1]) + '</a>'; }).join("");
     $("fr-who").innerHTML = '<span class="fr-av">' + esc(first().charAt(0).toUpperCase()) + '</span><span class="fr-name">' + esc(first()) + '<span class="fr-role">' + t(isFounder() ? "All fundraisers" : "Fundraiser") + '</span></span>';
     $("fr-app").innerHTML = S.view === "pipeline" ? viewPipeline() : S.view === "dataroom" ? viewData() : S.view === "terms" ? viewTerms() : viewHome();
     if (S.view === "pipeline" && S.playIntro) { S.playIntro = false; sb.rpc("mark_seen", { p_key: "pipeline_intro" }).then(function(){}); S.me.seen.pipeline_intro = new Date().toISOString(); }
