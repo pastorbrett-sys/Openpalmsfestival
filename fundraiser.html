@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fundraiser portal | Open Palms Festival</title>
+<meta name="description" content="The Open Palms fundraiser portal.">
+<meta property="og:title" content="Fundraiser portal | Open Palms Festival">
+<meta property="og:image" content="https://openpalmsfestival.com/assets/hero.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@400..700&family=Public+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="/assets/ui.css?v=3">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<script src="/assets/ui.js?v=6" defer></script>
+<style>
+body{margin:0;background:#F1EADB;color:#161412;font-family:'Public Sans',Arial,sans-serif;font-size:19px;line-height:1.5}
+a{color:#161412}a:hover{color:#B3134F}
+input:focus,select:focus,textarea:focus{outline:3px solid var(--op-focus,#4FA9E3);outline-offset:2px}
+@media (max-width:700px){.op-long{display:none}.op-hdr-logo{height:30px !important}.op-hdr-right{gap:12px !important}#op-back{font-size:14px !important;letter-spacing:1px !important}.op-form{padding:22px !important}.op-band{padding-top:48px !important}}
+</style>
+<style>.op-sec{max-width:1000px;margin:0 auto;padding:72px 5% 0}.op-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}.op-list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px}.op-list li{padding-left:28px;position:relative}.op-list li:before{content:'';position:absolute;left:0;top:.55em;width:12px;height:12px;background:#161412;transform:rotate(45deg)}@media (max-width:700px){.op-sec{padding-top:56px}}</style>
+<style>
+html,body{overflow-x:clip}#fr-out{white-space:nowrap}
+:root{--ink:#161412;--cream:#F1EADB;--pink:#FF4F93;--yel:#FFD23F;--blue:#4FA9E3;--grey:#4A443E}
+.fr-who{display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:16px}
+.fr-av{width:40px;height:40px;border-radius:50%;background:var(--pink);border:3px solid var(--ink);box-sizing:border-box;display:flex;align-items:center;justify-content:center;font-family:Oswald,'Arial Narrow',sans-serif;font-weight:700;font-size:18px}
+.fr-role{display:block;font-family:Oswald,'Arial Narrow',sans-serif;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--grey);font-weight:400}
+.fr-link{background:none;border:0;padding:8px 0;font:inherit;font-family:Oswald,'Arial Narrow',sans-serif;font-weight:600;font-size:14px;letter-spacing:2px;text-transform:uppercase;text-decoration:underline;cursor:pointer;color:var(--ink)}
+.fr-tabs{display:flex;gap:6px;flex-wrap:wrap;padding:10px 5%;border-top:3px solid var(--ink);border-bottom:3px solid var(--ink);background:var(--cream);position:sticky;top:0;z-index:20}
+.fr-tab{font-family:Oswald,'Arial Narrow',sans-serif;font-weight:600;font-size:17px;letter-spacing:2px;text-transform:uppercase;padding:10px 14px;color:var(--ink);text-decoration:none;border:0;background:none;cursor:pointer}
+.fr-tab[aria-current=page]{background:var(--ink);color:var(--cream);transform:rotate(-1.5deg)}
+.fr-band{padding:56px 5% 104px;clip-path:polygon(0 0,100% 0,100% 92%,84% 100%,61% 95%,38% 100%,17% 95%,0 99%)}
+.fr-band-in{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:32px}
+.fr-tag{display:inline-block;background:var(--ink);color:var(--cream);font-family:Oswald,'Arial Narrow',sans-serif;font-weight:600;font-size:14px;letter-spacing:3px;padding:5px 12px;text-transform:uppercase}
+.fr-h1{margin:18px 0 0;font-family:Oswald,'Arial Narrow',sans-serif;font-weight:700;font-size:clamp(44px,7vw,88px);line-height:1.05;text-transform:uppercase;filter:url(#op-rough)}
+.fr-sub{margin:16px 0 0;font-size:21px;max-width:760px}
+.fr-main{max-width:1240px;margin:-48px auto 0;padding:0 5% 88px;position:relative}
+.fr-card{background:#fff;border:3px solid var(--ink);padding:28px;box-sizing:border-box}
+.fr-h2{font-family:Oswald,'Arial Narrow',sans-serif;font-weight:700;font-size:26px;line-height:1.1;text-transform:uppercase;margin:0 0 14px}
+.fr-row{display:flex;gap:28px;align-items:flex-start;margin-top:28px}
+.fr-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.fr-stat{border:3px solid var(--ink);background:#fff;padding:24px}
+.fr-stat b{display:block;font-family:Oswald,'Arial Narrow',sans-serif;font-weight:700;font-size:52px;line-height:1}
+.fr-stat span{display:block;font-family:Oswald,'Arial Narrow',sans-serif;font-weight:600;font-size:16px;letter-spacing:2px;text-transform:uppercase;margin-top:10px}
+.fr-stat small{display:block;font-size:15px;color:var(--grey);margin-top:4px}
+.fr-btn{display:inline-block;position:relative;margin:0 6px 6px 0;text-decoration:none;cursor:pointer;border:0;padding:0;background:none;font:inherit}
+.fr-btn:before{content:'';position:absolute;left:6px;top:6px;right:-6px;bottom:-6px;background:var(--yel);border:3px solid var(--ink)}
+.fr-btn>span{position:relative;display:inline-flex;align-items:center;height:50px;padding:0 24px;background:var(--ink);color:var(--cream);border:3px solid var(--ink);font-family:Oswald,'Arial Narrow',sans-serif;font-weight:700;font-size:18px;letter-spacing:3px;text-transform:uppercase;white-space:nowrap}
+.fr-btn.w>span{background:#fff;color:var(--ink)}.fr-btn.y>span{background:var(--yel);color:var(--ink)}
+.fr-btn.s{margin:0 4px 4px 0}.fr-btn.s:before{left:4px;top:4px;right:-4px;bottom:-4px}.fr-btn.s>span{height:36px;padding:0 12px;font-size:14px;letter-spacing:2px}
+.fr-btn:hover>span{background:var(--blue);color:var(--ink)}
+.fr-btn[disabled]{cursor:default;opacity:.5}.fr-btn[disabled]:hover>span{background:#fff}
+.fr-step{display:flex;gap:18px;align-items:center;padding:16px 0;border-bottom:2px dashed var(--ink)}
+.fr-box{flex:none;width:44px;height:44px;border:3px solid var(--ink);box-sizing:border-box;background:#fff;display:flex;align-items:center;justify-content:center;font-family:Oswald,'Arial Narrow',sans-serif;font-weight:700;font-size:22px}
+.fr-box.on{background:var(--yel)}
+.fr-muted{color:var(--grey);font-size:15px}
+.fr-cols{display:flex;gap:14px;align-items:stretch;overflow-x:auto;padding-bottom:6px}
+.fr-col{flex:1;min-width:180px;border:3px solid var(--ink);padding:14px 12px 12px;display:flex;flex-direction:column}
+.fr-col.drop{outline:4px solid var(--blue);outline-offset:-2px}
+.fr-col-h{display:flex;justify-content:space-between;align-items:center}
+.fr-col-h b{font-family:Oswald,'Arial Narrow',sans-serif;font-size:18px;letter-spacing:1px;text-transform:uppercase}
+.fr-n{font-family:Oswald,'Arial Narrow',sans-serif;font-weight:700;background:var(--ink);color:var(--cream);padding:0 8px;font-size:15px}
+.fr-col-d{font-size:13px;color:var(--grey);margin:4px 0 12px;min-height:36px}
+.fr-pc{display:block;width:100%;text-align:left;background:#fff;border:3px solid var(--ink);padding:10px 12px;margin-bottom:10px;cursor:grab;font:inherit;color:inherit;box-sizing:border-box}
+.fr-pc b{display:block;font-size:15px}.fr-pc small{display:block;font-size:13px;color:var(--grey)}
+.fr-pc .m{display:flex;justify-content:space-between;gap:8px;margin-top:6px;font-size:13px}.fr-pc .m strong{font-family:Oswald,'Arial Narrow',sans-serif;font-size:16px}
+.fr-empty{border:2px dashed var(--grey);height:92px;display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--grey);box-sizing:border-box}
+.fr-add{border:3px dashed var(--ink);background:#fff;padding:14px 10px;text-align:center;cursor:pointer;width:100%;font:inherit;color:inherit;box-sizing:border-box}
+.fr-add .p{font-family:Oswald,'Arial Narrow',sans-serif;font-weight:700;font-size:30px;line-height:1}
+.fr-table{width:100%;border-collapse:collapse;font-size:16px}
+.fr-table th{font-family:Oswald,'Arial Narrow',sans-serif;font-size:14px;letter-spacing:2px;text-transform:uppercase;color:var(--grey);text-align:left;font-weight:400;padding:0 12px 6px 0;border-bottom:3px solid var(--ink)}
+.fr-table td{padding:12px 12px 12px 0;border-bottom:2px dashed var(--ink);vertical-align:top}
+.fr-tile{border:3px solid var(--ink);padding:20px;flex:1;min-width:0}
+.fr-tile h3{margin:0;font-family:Oswald,'Arial Narrow',sans-serif;font-weight:700;font-size:30px;line-height:1.05;text-transform:uppercase}
+.fr-acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.fr-file{display:flex;align-items:center;gap:18px;padding:14px 0;border-bottom:2px dashed var(--ink)}
+.fr-doc{flex:none;width:44px;height:54px;border:3px solid var(--ink);box-sizing:border-box;background:#fff;position:relative}
+.fr-doc:after{content:'';position:absolute;right:-3px;top:-3px;width:14px;height:14px;background:var(--cream);border-left:3px solid var(--ink);border-bottom:3px solid var(--ink)}
+.fr-modal{position:fixed;inset:0;background:rgba(22,20,18,.55);display:flex;align-items:flex-start;justify-content:center;padding:6vh 16px;z-index:50;overflow:auto}
+.fr-modal>div{background:var(--cream);border:3px solid var(--ink);padding:28px;width:100%;max-width:560px;box-sizing:border-box}
+.fr-f{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.fr-f label{font-family:Oswald,'Arial Narrow',sans-serif;font-weight:600;font-size:15px;letter-spacing:2px;text-transform:uppercase}
+.fr-f input,.fr-f select,.fr-f textarea{box-sizing:border-box;width:100%;min-height:50px;padding:10px 12px;border:3px solid var(--ink);background:#fff;color:var(--ink);font:inherit;font-size:17px}
+.fr-2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.fr-bar{height:34px;border:3px solid var(--ink);background:#fff;position:relative;display:flex}
+.fr-note{border:3px solid var(--ink);padding:14px 18px;margin-bottom:12px}
+.fr-copy{display:flex;gap:10px;align-items:stretch}.fr-copy input{flex:1}
+.op-ghost{animation:opGhost 9s ease-in-out 1 both}.op-addin{animation:opAdd 9s ease-in-out 1 both}.op-empty{animation:opEmpty 9s ease-in-out 1 both}
+.op-cap1{animation:opCap1 9s ease-in-out 1 both}.op-cap2{animation:opCap2 9s ease-in-out 1 both}
+@keyframes opGhost{0%,8%{opacity:0;transform:translateY(-90px) rotate(-4deg)}13%{opacity:1;transform:translateY(7px) rotate(1.2deg)}15.5%{transform:translateY(-3px) rotate(-.4deg)}17%,52%{opacity:1;transform:none}60%,100%{opacity:0;transform:translateY(14px)}}
+@keyframes opAdd{0%,62%{opacity:0;transform:translateY(-90px) rotate(3deg)}67%{opacity:1;transform:translateY(7px) rotate(-1deg)}69.5%{transform:translateY(-3px)}71%,100%{opacity:1;transform:none}}
+@keyframes opEmpty{0%,9%{opacity:1}12%,58%{opacity:0}64%,100%{opacity:1}}
+@keyframes opCap1{0%,8%{opacity:0}14%,54%{opacity:1}60%,100%{opacity:0}}
+@keyframes opCap2{0%,62%{opacity:0}68%,100%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.op-ghost,.op-cap1{display:none}.op-addin,.op-empty,.op-cap2{animation:none}}
+@media (max-width:900px){.fr-stats{grid-template-columns:1fr 1fr}.fr-row{flex-direction:column}.fr-row>*{width:100%}.fr-tiles{flex-direction:column}.fr-band-in{flex-direction:column;align-items:flex-start;gap:16px}.fr-wave{width:96px!important;height:96px!important}}
+@media (max-width:600px){.fr-stat b{font-size:40px}.fr-card{padding:20px}.fr-2{grid-template-columns:1fr}.fr-who .fr-name{display:none}.fr-file{flex-wrap:wrap}.fr-tab{font-size:15px;padding:8px 10px}}
+</style>
+<meta name="robots" content="noindex">
+</head>
+<body>
+<svg aria-hidden="true" width="0" height="0" style="position: absolute">
+<filter id="op-rough" x="-8%" y="-15%" width="116%" height="130%" color-interpolation-filters="sRGB">
+<feTurbulence type="fractalNoise" baseFrequency="0.004 0.012" numOctaves="1" seed="7" result="t"></feTurbulence>
+<feGaussianBlur in="t" stdDeviation="10" result="n"></feGaussianBlur>
+<feDisplacementMap in="SourceGraphic" in2="n" scale="7" xChannelSelector="R" yChannelSelector="G" result="d"></feDisplacementMap>
+<feGaussianBlur in="d" stdDeviation="1.4" result="s"></feGaussianBlur>
+<feComponentTransfer in="s"><feFuncA type="linear" slope="5" intercept="-2"></feFuncA></feComponentTransfer>
+</filter>
+</svg>
+<header style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 5%">
+<a id="op-home" href="/" style="display: block"><img class="op-hdr-logo" src="assets/logo-black.png" alt="Open Palms, back to home" style="display: block; height: 40px; width: auto"></a>
+<div class="op-hdr-right" style="display: flex; align-items: center; gap: 18px"><button type="button" class="op-lang" aria-pressed="false" aria-label="Chuyển sang tiếng Việt" style="height: 52px; min-width: 52px; box-sizing: border-box; padding: 0 12px; border: 3px solid #161412; background: #F1EADB; color: #161412; font-family: 'Oswald', 'Arial Narrow', sans-serif; font-weight: 600; font-size: 17px; letter-spacing: 2px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; transform: rotate(-1.5deg)"><span class="op-lang-vi" style="display: flex; align-items: center; gap: 8px"><svg aria-hidden="true" width="30" height="20" viewBox="0 0 30 20" style="display:block"><rect width="30" height="20" fill="#DA251D"/><polygon fill="#FFFF00" points="15,4 16.18,7.64 20,7.64 16.91,9.88 18.09,13.52 15,11.28 11.91,13.52 13.09,9.88 10,7.64 13.82,7.64"/></svg>VI</span><span class="op-lang-en" style="display: none; align-items: center">EN</span></button>
+<span id="fr-who" class="fr-who"></span><button type="button" id="fr-out" class="fr-link">Sign out</button>
+</div>
+</header>
+
+<nav class="fr-tabs" id="fr-tabs" aria-label="Portal sections" hidden></nav>
+<div id="fr-app" aria-live="polite"><section class="fr-band" style="background:#FF4F93"><div class="fr-band-in"><div><span class="fr-tag">Fundraiser portal</span><h1 class="fr-h1">Loading…</h1></div></div></section></div>
+<div id="fr-modal"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>window.OP_VI_EXTRA = {"Fundraiser portal": "Cổng gây quỹ", "Loading…": "Đang tải…", "Sign out": "Đăng xuất", "Home": "Trang chính", "Pipeline": "Danh sách tiềm năng", "Data room": "Phòng dữ liệu", "Your terms": "Điều khoản của bạn", "Your first visit": "Lần đầu của bạn", "Welcome in, {n}.": "Chào mừng, {n}.", "Welcome back, {n}.": "Chào mừng trở lại, {n}.", "Your fundraiser portal is ready. Here’s how to get going.": "Cổng gây quỹ của bạn đã sẵn sàng. Đây là cách bắt đầu.", "Where the raise stands this week, what to do next, and notes from Brett.": "Tình hình gây quỹ tuần này, việc cần làm tiếp theo và ghi chú từ Brett.", "Committed": "Đã cam kết", "In conversation": "Đang trao đổi", "Meetings booked": "Cuộc họp đã đặt", "Files opened": "Tài liệu đã mở", "Your commitments show here": "Các cam kết của bạn sẽ hiện ở đây", "Add your first prospect": "Thêm người tiềm năng đầu tiên", "Book them with Brett": "Đặt lịch với Brett", "Share your first link": "Chia sẻ liên kết đầu tiên", "from {n} so far": "từ {n} cho đến nay", "{n} new this week": "{n} mới trong tuần này", "with Brett": "với Brett", "in the last 7 days": "trong 7 ngày qua", "1 investor": "1 nhà đầu tư", "{n} investors": "{n} nhà đầu tư", "Get started": "Bắt đầu", "Sign in with Google": "Đăng nhập bằng Google", "Sign in": "Đăng nhập", "You’re in. Next time it’s one tap.": "Bạn đã vào. Lần sau chỉ cần một chạm.", "You’re in.": "Bạn đã vào.", "Done": "Xong", "Look through the deck and the three plans": "Xem bản thuyết trình và ba phương án", "In the data room. Know them before you share them.": "Trong phòng dữ liệu. Hãy nắm rõ trước khi chia sẻ.", "Open data room": "Mở phòng dữ liệu", "Anyone you plan to talk to, even if it’s early.": "Bất kỳ ai bạn định trao đổi, dù còn sớm.", "Add prospect": "Thêm người", "Share your first tracked link": "Chia sẻ liên kết theo dõi đầu tiên", "Send the deck. You’ll see when they open it.": "Gửi bản thuyết trình. Bạn sẽ thấy khi họ mở.", "Share deck": "Chia sẻ bản thuyết trình", "This list goes away once the steps are done. Then Home shows your weekly numbers.": "Danh sách này sẽ biến mất khi bạn hoàn tất. Khi đó Trang chính sẽ hiện số liệu hàng tuần.", "A note from Brett": "Ghi chú từ Brett", "Your next step with Brett": "Bước tiếp theo với Brett", "Book a time with Brett to talk through the raise and how you’ll work together. Pick any open slot on his calendar.": "Đặt lịch với Brett để trao đổi về việc gây quỹ và cách hai bên làm việc cùng nhau. Chọn bất kỳ khung giờ trống nào trên lịch của anh ấy.", "Book a time": "Đặt lịch", "Your pipeline is empty": "Danh sách tiềm năng đang trống", "Once you add people, you’ll see your raise build here week by week, and Brett gets your Friday snapshot.": "Khi bạn thêm người, bạn sẽ thấy quỹ tăng dần từng tuần ở đây, và Brett nhận báo cáo thứ Sáu của bạn.", "+ Add a prospect": "+ Thêm người tiềm năng", "The raise so far": "Quỹ đến hiện tại", "In play": "Đang xử lý", "In due diligence": "Đang thẩm định", "Your next steps": "Việc tiếp theo của bạn", "Nothing scheduled. Add a next step to any prospect.": "Chưa có lịch. Thêm bước tiếp theo cho người tiềm năng.", "Open pipeline": "Mở danh sách", "From Brett": "Từ Brett", "Nothing new from Brett.": "Chưa có tin mới từ Brett.", "Weekly snapshot": "Báo cáo hàng tuần", "Every Friday, a one-page summary of your pipeline and progress goes to Brett. You don't need to write it. Check it, add a note if you want, and send.": "Mỗi thứ Sáu, bản tóm tắt một trang về danh sách và tiến độ của bạn sẽ được gửi cho Brett. Bạn không cần viết. Chỉ cần kiểm tra, thêm ghi chú nếu muốn và gửi.", "Preview Friday's snapshot": "Xem trước báo cáo thứ Sáu", "Last sent {d}.": "Gửi lần cuối {d}.", "Your pipeline.": "Danh sách tiềm năng của bạn.", "Everyone you’re talking to, where they are, and who opened what you sent.": "Mọi người bạn đang trao đổi, họ đang ở giai đoạn nào và ai đã mở những gì bạn gửi.", "Everyone you talk to goes here, from first hello to money in. Start by adding one person.": "Mọi người bạn trao đổi đều ở đây, từ lời chào đầu tiên đến khi tiền về. Hãy bắt đầu bằng một người.", "Intro": "Giới thiệu", "Interested": "Quan tâm", "Meeting": "Họp", "Due diligence": "Thẩm định", "Funds in": "Tiền đã về", "Nurture": "Nuôi dưỡng", "You’ve made contact": "Đã liên hệ", "They want to know more": "Họ muốn biết thêm", "Booked with Brett": "Đã đặt lịch với Brett", "Looking through the data room": "Đang xem phòng dữ liệu", "Said yes, signing": "Đã đồng ý, đang ký", "Money received": "Đã nhận tiền", "No one here yet": "Chưa có ai", "Name, city, and what you’re asking for": "Tên, thành phố và số tiền bạn đề nghị", "Here’s how it fills up": "Đây là cách danh sách đầy lên", "Your turn: add your first prospect": "Đến lượt bạn: thêm người tiềm năng đầu tiên", "Drag a prospect to the next stage as things move. Brett sees every change in your Friday snapshot.": "Kéo người tiềm năng sang giai đoạn tiếp theo khi có tiến triển. Brett thấy mọi thay đổi trong báo cáo thứ Sáu của bạn.", "Who opened what": "Ai đã mở gì", "Who": "Ai", "Opened": "Đã mở", "When": "Khi nào", "Time spent": "Thời gian xem", "Not opened yet": "Chưa mở", "Nothing shared yet.": "Chưa chia sẻ gì.", "Share the deck from the data room and you’ll see who opens it, and for how long, right here.": "Chia sẻ bản thuyết trình từ phòng dữ liệu và bạn sẽ thấy ai mở và xem bao lâu ngay tại đây.", "People who said not yet. They get an update from Brett each time the festival hits a milestone, so they can come back in.": "Những người nói chưa phải lúc. Họ nhận cập nhật từ Brett mỗi khi lễ hội đạt cột mốc, để họ có thể quay lại.", "people waiting on the next milestone": "người đang chờ cột mốc tiếp theo", "Donors give through The Traveling Church, never into festival money. Mark them as donors and Brett handles the gift.": "Nhà hảo tâm đóng góp qua The Traveling Church, không bao giờ vào tiền của lễ hội. Đánh dấu họ là nhà hảo tâm và Brett sẽ xử lý.", "Data room.": "Phòng dữ liệu.", "Everything an investor might ask for, in one place. Share any file as a tracked link.": "Mọi thứ nhà đầu tư có thể hỏi, ở một nơi. Chia sẻ bất kỳ tài liệu nào bằng liên kết theo dõi.", "Share first": "Chia sẻ trước", "For due diligence": "Để thẩm định", "View": "Xem", "Share link": "Chia sẻ liên kết", "Not in yet": "Chưa có", "Plan A · Hold it all": "Phương án A · Giữ toàn bộ", "Safest. We raise the most up front.": "An toàn nhất. Cần gọi vốn nhiều nhất từ đầu.", "Plan B · Spend as it sells": "Phương án B · Chi khi bán được", "We raise the least. Needs cancellation insurance.": "Gọi vốn ít nhất. Cần bảo hiểm hủy sự kiện.", "Plan C · Released in stages": "Phương án C · Giải ngân theo giai đoạn", "The middle path, through escrow.": "Con đường ở giữa, qua tài khoản ký quỹ.", "File": "Tài liệu", "Updated": "Cập nhật", "Shared with": "Đã chia sẻ với", "{n} people": "{n} người", "1 person": "1 người", "How sharing works": "Cách chia sẻ hoạt động", "Every share makes a tracked link for one person. You see when they open it and how long they spend.": "Mỗi lần chia sẻ tạo một liên kết theo dõi cho một người. Bạn thấy khi họ mở và họ xem bao lâu.", "Investors only see what you share with them. Nothing else in the portal.": "Nhà đầu tư chỉ thấy những gì bạn chia sẻ. Không gì khác trong cổng.", "Turn a link off any time.": "Tắt liên kết bất cứ lúc nào.", "Each file lives in one place. When Brett updates it, every View and Share link opens the new version. Nothing to resend.": "Mỗi tài liệu chỉ nằm ở một nơi. Khi Brett cập nhật, mọi liên kết Xem và Chia sẻ đều mở phiên bản mới. Không cần gửi lại.", "Your links": "Liên kết của bạn", "No links yet.": "Chưa có liên kết.", "On": "Bật", "Off": "Tắt", "Turn off": "Tắt", "Turn on": "Bật", "Asked for something new?": "Được hỏi điều gì mới?", "If an investor asks for a file that isn't here, request it and Brett adds it.": "Nếu nhà đầu tư hỏi tài liệu chưa có ở đây, hãy yêu cầu và Brett sẽ thêm vào.", "Request a file": "Yêu cầu tài liệu", "Your terms.": "Điều khoản của bạn.", "Your role and pay, once you and Brett have agreed them.": "Vai trò và thù lao của bạn, khi bạn và Brett đã thống nhất.", "Not set yet": "Chưa xác định", "Set once the structure is agreed.": "Sẽ xác định khi thống nhất cơ cấu.", "You and Brett agree this together. Nothing shows here until it's signed by both of you.": "Bạn và Brett cùng thống nhất. Không có gì hiện ở đây cho đến khi cả hai cùng ký.", "What will live here": "Những gì sẽ có ở đây", "Your role and what you own": "Vai trò và phần việc của bạn", "How you're paid, in plain words": "Cách bạn được trả, nói đơn giản", "What you've earned so far": "Số tiền bạn đã kiếm được", "Payment history": "Lịch sử thanh toán", "Your signed agreement": "Thỏa thuận đã ký của bạn", "Questions about your terms go straight to Brett, not the wider team.": "Câu hỏi về điều khoản gửi thẳng đến Brett, không qua đội ngũ.", "Add a prospect": "Thêm người tiềm năng", "Edit prospect": "Sửa người tiềm năng", "Name": "Tên", "Type": "Loại", "Investor": "Nhà đầu tư", "Donor": "Nhà hảo tâm", "City": "Thành phố", "Ask": "Số tiền đề nghị", "Currency": "Tiền tệ", "Stage": "Giai đoạn", "Next step": "Bước tiếp theo", "By when": "Hạn", "Notes": "Ghi chú", "Save": "Lưu", "Cancel": "Hủy", "Remove": "Xóa", "Remove this prospect?": "Xóa người tiềm năng này?", "Saved.": "Đã lưu.", "Please add a name.": "Vui lòng nhập tên.", "Something went wrong. Please try again.": "Đã có lỗi. Vui lòng thử lại.", "Share {f}": "Chia sẻ {f}", "Who is it for?": "Dành cho ai?", "Pick someone from your pipeline": "Chọn từ danh sách của bạn", "Or type a name": "Hoặc nhập tên", "— Someone new —": "— Người mới —", "Make link": "Tạo liên kết", "Copy": "Sao chép", "Copied": "Đã sao chép", "Send this link. It opens the latest version, and you’ll see when they open it.": "Gửi liên kết này. Liên kết luôn mở phiên bản mới nhất và bạn sẽ thấy khi họ mở.", "Close": "Đóng", "Please pick or type who it's for.": "Vui lòng chọn hoặc nhập người nhận.", "This week": "Tuần này", "New this week": "Mới trong tuần", "By stage": "Theo giai đoạn", "Add a note for Brett (optional)": "Thêm ghi chú cho Brett (không bắt buộc)", "Send to Brett": "Gửi cho Brett", "Sent to Brett.": "Đã gửi cho Brett.", "This portal is for fundraisers.": "Cổng này dành cho người gây quỹ.", "Go to your portal": "Đến cổng của bạn", "All fundraisers": "Tất cả người gây quỹ", "by {n}": "bởi {n}", "Book a time with Brett": "Đặt lịch với Brett", "just now": "vừa xong", "{n} min ago": "{n} phút trước", "{n} h ago": "{n} giờ trước", "Yesterday": "Hôm qua", "{n} days ago": "{n} ngày trước", "Move to": "Chuyển đến", "Fundraiser": "Người gây quỹ", "No commitments yet": "Chưa có cam kết"};</script>
+<script src="assets/i18n.js?v=5"></script>
+<script>
+(function(){
+  var sb = supabase.createClient("https://pzxyabcvfaulpeaoiacm.supabase.co", "sb_publishable_8YtiH7Gg8lqp1lg3j0NLAw_Kiipqwt1");
+  var BOOK = "https://calendar.app.google/uAZHVSRWx34LDX196";
+  var $ = function(id){ return document.getElementById(id); };
+  function vi(){ return document.documentElement.lang === "vi"; }
+  function t(s, o){ var r = (vi() && window.opLangVI && window.opLangVI[s]) || s; if (o) for (var k in o) r = r.split("{"+k+"}").join(o[k]); return r; }
+  function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]; }); }
+  var STAGES = [["intro","Intro","You’ve made contact","#FFFFFF"],["interested","Interested","They want to know more","#FFF6D6"],["meeting","Meeting","Booked with Brett","#FFE1EE"],
+    ["due_diligence","Due diligence","Looking through the data room","#E3F1FA"],["committed","Committed","Said yes, signing","#DDF3EF"],["funds_in","Funds in","Money received","#FFD23F"]];
+  var S = { me:null, google:false, prospects:[], files:[], links:[], views:[], notes:[], snaps:[], owners:{}, view:"home", playIntro:false };
+  var TABS = [["home","Home"],["pipeline","Pipeline"],["dataroom","Data room"],["terms","Your terms"]];
+
+  function money(n, cur){
+    cur = cur || "USD"; n = Number(n) || 0;
+    var sym = cur === "USD" ? "$" : cur === "VND" ? "₫" : cur + " ";
+    var a = Math.abs(n), s;
+    if (a >= 1e9) s = (n/1e9).toFixed(a >= 1e10 ? 0 : 1).replace(/\.0$/,"") + "B";
+    else if (a >= 1e6) s = (n/1e6).toFixed(a >= 1e7 ? 0 : 1).replace(/\.0$/,"") + "M";
+    else if (a >= 1e3) s = Math.round(n/1e3) + "K"; else s = String(Math.round(n));
+    return sym + s;
+  }
+  function sumBy(list){ var o = {}; list.forEach(function(p){ if (p.ask) o[p.currency] = (o[p.currency]||0) + Number(p.ask); }); var ks = Object.keys(o); if (!ks.length) return money(0); ks.sort(function(a,b){ return a === "USD" ? -1 : b === "USD" ? 1 : 0; }); return ks.map(function(k){ return money(o[k], k); }).join(" + "); }
+  function ago(ts){
+    var d = (Date.now() - new Date(ts).getTime())/1000;
+    if (d < 90) return t("just now"); if (d < 3600) return t("{n} min ago",{n:Math.round(d/60)}); if (d < 86400) return t("{n} h ago",{n:Math.round(d/3600)});
+    var days = Math.round(d/86400); return days === 1 ? t("Yesterday") : t("{n} days ago",{n:days});
+  }
+  function day(dt){ if (!dt) return ""; var d = new Date(dt + (dt.length === 10 ? "T00:00:00" : "")); return d.toLocaleDateString(vi() ? "vi-VN" : "en-GB", { day:"numeric", month:"short" }); }
+  function mins(s){ return s < 60 ? "<1 min" : Math.round(s/60) + " min"; }
+  function btn(label, cls, attrs){ return '<button type="button" class="fr-btn ' + (cls||"") + '" ' + (attrs||"") + '><span>' + label + '</span></button>'; }
+  function abtn(label, cls, href){ return '<a class="fr-btn ' + (cls||"") + '" href="' + href + '" target="_blank" rel="noopener"><span>' + label + '</span></a>'; }
+  function band(color, tag, title, sub, wave, light){
+    return '<section class="fr-band" style="background:' + color + (light ? ';color:#F1EADB' : '') + '"><div class="fr-band-in">' + (wave ? '<img class="fr-wave" src="assets/email/portal/wave.gif" alt="" width="150" height="150" style="flex:none;width:150px;height:150px">' : '') +
+      '<div><span class="fr-tag"' + (light ? ' style="background:#F1EADB;color:#161412"' : '') + '>' + tag + '</span><h1 class="fr-h1">' + title + '</h1><p class="fr-sub">' + sub + '</p></div></div></section>';
+  }
+  function first(){ var n = (S.me.full_name || "").trim(); return n ? n.split(/\s+/)[0] : (S.me.email || "").split("@")[0]; }
+  function isFounder(){ return S.me && S.me.level === 5; }
+  function mine(){ return isFounder() ? S.prospects : S.prospects.filter(function(p){ return p.owner === S.me.id; }); }
+  function steps(){
+    var seen = S.me.seen || {};
+    return { look: !!(seen["pitch_deck"] && seen["three_plans"]), add: mine().length > 0, share: S.links.some(function(l){ return l.created_by === S.me.id; }) };
+  }
+  function firstVisit(){ if (isFounder()) return false; var s = steps(); return !(s.look && s.add && s.share); }
+  function weekAgo(){ return Date.now() - 7*864e5; }
+
+  // ---------- Home
+  function viewHome(){
+    var ps = mine(), fv = firstVisit();
+    var committed = ps.filter(function(p){ return p.stage === "committed" || p.stage === "funds_in"; });
+    var talking = ps.filter(function(p){ return ["intro","interested","meeting","due_diligence"].indexOf(p.stage) >= 0; });
+    var meetings = ps.filter(function(p){ return p.stage === "meeting"; });
+    var linkIds = S.links.map(function(l){ return l.id; });
+    var opened = S.views.filter(function(v){ return linkIds.indexOf(v.link_id) >= 0 && new Date(v.opened_at).getTime() > weekAgo(); });
+    var newWeek = ps.filter(function(p){ return new Date(p.created_at).getTime() > weekAgo(); }).length;
+    var investors = committed.filter(function(p){ return p.kind === "investor"; }).length;
+    var stat = function(n, label, sub, bg, rot){ return '<div class="fr-stat" style="background:' + (bg||"#fff") + ';transform:rotate(' + (rot||0) + 'deg)"><b>' + n + '</b><span>' + t(label) + '</span><small>' + sub + '</small></div>'; };
+    var h = (fv ? band("#FF4F93", t("Your first visit"), esc(t("Welcome in, {n}.", {n:first()})), t("Your fundraiser portal is ready. Here’s how to get going."), true)
+               : band("#FF4F93", t("Fundraiser portal"), esc(t("Welcome back, {n}.", {n:first()})), t("Where the raise stands this week, what to do next, and notes from Brett.")));
+    h += '<main class="fr-main"><div class="fr-stats">' +
+      stat(sumBy(committed), "Committed", !committed.length ? t(fv ? "Your commitments show here" : "No commitments yet") : t("from {n} so far", {n: investors === 1 ? t("1 investor") : t("{n} investors",{n:investors})}), "#FFD23F", -.6) +
+      stat(talking.length, "In conversation", fv && !ps.length ? t("Add your first prospect") : t("{n} new this week", {n:newWeek})) +
+      stat(meetings.length, "Meetings booked", fv && !meetings.length ? t("Book them with Brett") : t("with Brett")) +
+      stat(opened.length, "Files opened", fv && !S.links.length ? t("Share your first link") : t("in the last 7 days"), "#fff", .5) + '</div>';
+    var note = S.notes.filter(function(n){ return n.title === "A note from Brett"; })[0];
+    if (fv) {
+      var s = steps(), g = S.google;
+      var step = function(n, done, title, sub, label, act){ return '<div class="fr-step"><span class="fr-box' + (done ? " on" : "") + '">' + (done ? "✓" : n) + '</span><span style="flex:1"><b style="display:block;font-size:18px">' + t(title) + '</b><span class="fr-muted">' + t(sub) + '</span></span>' + (done ? '<span class="fr-muted" style="font-family:Oswald,sans-serif;letter-spacing:2px;text-transform:uppercase">' + t("Done") + '</span>' : btn(t(label), "w s", 'data-go="' + act + '"')) + '</div>'; };
+      h += '<div class="fr-row"><div class="fr-card" style="flex:1.35"><div class="fr-h2">' + t("Get started") + '</div>' +
+        step(1, true, g ? "Sign in with Google" : "Sign in", g ? "You’re in. Next time it’s one tap." : "You’re in.") +
+        step(2, s.look, "Look through the deck and the three plans", "In the data room. Know them before you share them.", "Open data room", "dataroom") +
+        step(3, s.add, "Add your first prospect", "Anyone you plan to talk to, even if it’s early.", "Add prospect", "add") +
+        step(4, s.share, "Share your first tracked link", "Send the deck. You’ll see when they open it.", "Share deck", "share:pitch-deck") +
+        '<p class="fr-muted" style="margin:14px 0 0">' + t("This list goes away once the steps are done. Then Home shows your weekly numbers.") + '</p></div>' +
+        '<div style="flex:1">' + (note ? '<div class="fr-card" style="transform:rotate(-.4deg)"><div class="fr-h2" style="font-size:24px">' + t("A note from Brett") + '</div><div style="font-size:18px;line-height:1.55">' + esc(vi() && note.body_vi ? note.body_vi : note.body) + '</div></div>' : '') +
+        '<div class="fr-card" style="background:#E3F1FA;margin-top:' + (note ? 20 : 0) + 'px"><div class="fr-h2" style="font-size:22px">' + t("Your next step with Brett") + '</div><div style="font-size:16px">' + t("Book a time with Brett to talk through the raise and how you’ll work together. Pick any open slot on his calendar.") + '</div><div class="fr-acts">' + abtn(t("Book a time"), "y s", BOOK) + '</div></div></div></div>';
+      if (!ps.length) h += '<div class="fr-card" style="border-style:dashed;margin-top:28px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap"><div><div class="fr-h2" style="font-size:24px">' + t("Your pipeline is empty") + '</div><div style="max-width:720px">' + t("Once you add people, you’ll see your raise build here week by week, and Brett gets your Friday snapshot.") + '</div></div>' + btn(t("+ Add a prospect"), "", 'data-go="add"') + '</div>';
+    } else {
+      var dd = ps.filter(function(p){ return p.stage === "due_diligence"; });
+      var tot = committed.concat(dd).reduce(function(a,p){ return a + (p.currency === "USD" ? Number(p.ask||0) : 0); }, 0);
+      var cw = tot ? Math.round(100 * committed.reduce(function(a,p){ return a + (p.currency === "USD" ? Number(p.ask||0) : 0); },0) / tot) : 0;
+      h += '<div class="fr-card" style="margin-top:28px"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px"><div class="fr-h2" style="font-size:24px">' + t("The raise so far") + '</div><b>' + sumBy(committed.concat(dd)) + ' ' + t("In play").toLowerCase() + '</b></div>' +
+        '<div class="fr-bar"><div style="width:' + cw + '%;background:#FF4F93;' + (cw && cw < 100 ? 'border-right:3px solid #161412' : '') + '"></div><div style="flex:1;background:' + (tot ? 'repeating-linear-gradient(-45deg,#FFD23F 0 8px,#fff 8px 16px)' : '#fff') + '"></div></div>' +
+        '<div style="display:flex;gap:28px;margin-top:12px;font-size:15px;flex-wrap:wrap"><span><span style="display:inline-block;width:14px;height:14px;background:#FF4F93;border:2px solid #161412;vertical-align:-2px"></span> ' + t("Committed") + ' ' + sumBy(committed) + '</span><span><span style="display:inline-block;width:14px;height:14px;background:#FFD23F;border:2px solid #161412;vertical-align:-2px"></span> ' + t("In due diligence") + ' ' + sumBy(dd) + '</span></div></div>';
+      var next = ps.filter(function(p){ return p.next_step; }).sort(function(a,b){ return (a.next_date||"9999") < (b.next_date||"9999") ? -1 : 1; }).slice(0,6);
+      var notes = S.notes.filter(function(n){ return !(n.created_via === "system" && n.created_by === S.me.id); }).slice(0,4);
+      var colors = ["#E3F1FA","#FFF6D6","#FFE1EE","#DDF3EF"];
+      h += '<div class="fr-row"><div class="fr-card" style="flex:1.25"><div class="fr-h2">' + t("Your next steps") + '</div>' +
+        (next.length ? next.map(function(p){ return '<button type="button" data-edit="' + p.id + '" style="display:flex;gap:14px;width:100%;text-align:left;background:none;border:0;border-bottom:2px dashed #161412;padding:12px 0;font:inherit;color:inherit;cursor:pointer"><span style="flex:1">' + esc(p.next_step) + ' <span class="fr-muted">· ' + esc(p.name) + '</span></span><span style="font-family:Oswald,sans-serif;font-size:14px;letter-spacing:1px;text-transform:uppercase;color:#4A443E;white-space:nowrap">' + day(p.next_date) + '</span></button>'; }).join("") : '<p class="fr-muted">' + t("Nothing scheduled. Add a next step to any prospect.") + '</p>') +
+        '<div style="margin-top:22px">' + btn(t("Open pipeline"), "", 'data-go="pipeline"') + '</div></div>' +
+        '<div class="fr-card" style="flex:1"><div class="fr-h2">' + t("From Brett") + '</div>' +
+        (notes.length ? notes.map(function(n,i){ return '<div class="fr-note" style="background:' + colors[i%4] + '"><div style="display:flex;justify-content:space-between;gap:12px"><b style="font-family:Oswald,sans-serif;font-size:18px;text-transform:uppercase">' + esc(vi() && n.title_vi ? n.title_vi : n.title) + '</b><span class="fr-muted" style="font-size:13px">' + ago(n.created_at) + '</span></div><div style="font-size:15px;margin-top:4px">' + esc(vi() && n.body_vi ? n.body_vi : n.body) + '</div></div>'; }).join("") : '<p class="fr-muted">' + t("Nothing new from Brett.") + '</p>') +
+        '<div class="fr-acts">' + abtn(t("Book a time"), "y s", BOOK) + '</div></div></div>';
+      var last = S.snaps[0];
+      h += '<div class="fr-card" style="border-style:dashed;margin-top:28px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap"><div><div class="fr-h2" style="font-size:24px">' + t("Weekly snapshot") + '</div><div style="max-width:720px">' + t("Every Friday, a one-page summary of your pipeline and progress goes to Brett. You don't need to write it. Check it, add a note if you want, and send.") + (last ? ' <span class="fr-muted">' + t("Last sent {d}.", {d: ago(last.sent_at)}) + '</span>' : '') + '</div></div>' + (isFounder() ? '' : btn(t("Preview Friday's snapshot"), "y", 'data-go="snapshot"')) + '</div>';
+    }
+    return h + '</main>';
+  }
+
+  // ---------- Pipeline
+  function card(p){
+    var owner = isFounder() && S.owners[p.owner] ? '<small>' + esc(t("by {n}", {n:S.owners[p.owner]})) + '</small>' : '';
+    return '<button type="button" class="fr-pc" draggable="true" data-edit="' + p.id + '" data-id="' + p.id + '"><b>' + esc(p.name) + '</b><small>' + esc(p.city || "") + (p.kind === "donor" ? ' · ' + t("Donor") : '') + '</small>' + owner +
+      '<span class="m"><strong>' + (p.ask ? money(p.ask, p.currency) : "") + '</strong><span>' + esc(p.next_step || "") + '</span></span></button>';
+  }
+  function viewPipeline(){
+    var ps = mine(), empty = !ps.length, play = empty && S.playIntro;
+    var EX = [["Angel investor","Ho Chi Minh City","$25K"],["Family office","Singapore","$100K"],["Hotel group","Da Nang","$80K"],["Fund partner","Ho Chi Minh City","$90K"],["Private investor","Da Nang","$70K"],["Angel investor","Singapore","$50K"]];
+    var h = band("#FFD23F", t("Pipeline"), t("Your pipeline."), empty ? t("Everyone you talk to goes here, from first hello to money in. Start by adding one person.") : t("Everyone you’re talking to, where they are, and who opened what you sent."));
+    h += '<main class="fr-main"><div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:22px;position:relative;z-index:2;flex-wrap:wrap"><div style="position:relative;height:40px;flex:1;min-width:240px">' +
+      (play ? '<span class="op-cap1" style="position:absolute;left:0;bottom:0"><span class="fr-tag" style="transform:rotate(-1deg)">' + t("Here’s how it fills up") + '</span></span><span class="op-cap2" style="position:absolute;left:0;bottom:0"><span class="fr-tag" style="background:#FF4F93;color:#161412;transform:rotate(-1deg)">' + t("Your turn: add your first prospect") + '</span></span>' : '') +
+      '</div>' + btn(t("+ Add a prospect"), "", 'data-go="add"') + '</div><div class="fr-cols">';
+    STAGES.forEach(function(s, i){
+      var list = ps.filter(function(p){ return p.stage === s[0]; });
+      var inner;
+      if (list.length) inner = list.map(card).join("");
+      else if (empty) {
+        inner = '<div style="position:relative">' + (i === 0 ? '<button type="button" class="fr-add' + (play ? ' op-addin' : '') + '" data-go="add"><div class="p">+</div><div style="font-weight:700;margin-top:4px">' + t("Add your first prospect") + '</div><div class="fr-muted" style="font-size:14px;margin-top:4px">' + t("Name, city, and what you’re asking for") + '</div></button>' : '') +
+          (i === 0 ? '' : '<div class="fr-empty' + (play ? ' op-empty' : '') + '" style="animation-delay:' + (i*.15).toFixed(2) + 's">' + t("No one here yet") + '</div>') +
+          (play ? '<div class="op-ghost" style="position:absolute;left:0;right:0;top:0;animation-delay:' + (i*.15).toFixed(2) + 's"><div class="fr-pc" style="cursor:default"><b>' + EX[i][0] + '</b><small>' + EX[i][1] + '</small><span class="m"><strong>' + EX[i][2] + '</strong></span></div></div>' : '') + '</div>';
+      } else inner = '<div class="fr-empty">' + t("No one here yet") + '</div>';
+      h += '<div class="fr-col" data-stage="' + s[0] + '" style="background:' + s[3] + '"><div class="fr-col-h"><b>' + t(s[1]) + '</b><span class="fr-n">' + list.length + '</span></div><div class="fr-col-d">' + t(s[2]) + '</div>' + inner + '</div>';
+    });
+    h += '</div><p class="fr-muted" style="margin:12px 0 0">' + t("Drag a prospect to the next stage as things move. Brett sees every change in your Friday snapshot.") + '</p>';
+    var nurture = ps.filter(function(p){ return p.stage === "nurture"; });
+    h += '<div class="fr-row"><div class="fr-card" style="flex:1.6"><div class="fr-h2">' + t("Who opened what") + '</div>' + opensTable() + '</div><div style="flex:1"><div class="fr-card" style="background:#E3F1FA" data-stage="nurture"><div class="fr-h2" style="font-size:24px">' + t("Nurture") + '</div><div style="font-size:16px">' + t("People who said not yet. They get an update from Brett each time the festival hits a milestone, so they can come back in.") + '</div><div style="margin-top:14px;font-family:Oswald,sans-serif;font-size:44px;font-weight:700">' + nurture.length + '</div><div class="fr-muted">' + t("people waiting on the next milestone") + '</div>' + (nurture.length ? '<div style="margin-top:14px">' + nurture.map(card).join("") + '</div>' : '') + '</div>' +
+      '<div class="fr-card" style="background:#DDF3EF;margin-top:20px;padding:20px"><div style="font-size:15px">' + t("Donors give through The Traveling Church, never into festival money. Mark them as donors and Brett handles the gift.") + '</div></div></div></div></main>';
+    return h;
+  }
+  function opensTable(){
+    var links = S.links.slice().sort(function(a,b){ return a.created_at < b.created_at ? 1 : -1; });
+    if (!links.length) return '<div style="border:2px dashed #161412;padding:28px;text-align:center"><div style="font-weight:700;font-size:18px">' + t("Nothing shared yet.") + '</div><div style="margin-top:6px">' + t("Share the deck from the data room and you’ll see who opens it, and for how long, right here.") + '</div><div style="margin-top:18px">' + btn(t("Open data room"), "w s", 'data-go="dataroom"') + '</div></div>';
+    return '<div style="overflow-x:auto"><table class="fr-table"><thead><tr><th>' + t("Who") + '</th><th>' + t("Opened") + '</th><th>' + t("When") + '</th><th>' + t("Time spent") + '</th></tr></thead><tbody>' + links.slice(0, 12).map(function(l){
+      var f = S.files.filter(function(x){ return x.id === l.file_id; })[0] || {};
+      var vs = S.views.filter(function(v){ return v.link_id === l.id; });
+      var lastV = vs.sort(function(a,b){ return a.opened_at < b.opened_at ? 1 : -1; })[0];
+      var secs = vs.reduce(function(a,v){ return a + v.seconds; }, 0);
+      return '<tr><td><b>' + esc(l.recipient) + '</b></td><td>' + esc(vi() && f.title_vi ? f.title_vi : f.title) + '</td><td class="fr-muted">' + (lastV ? ago(lastV.opened_at) : t("Not opened yet")) + '</td><td style="font-family:Oswald,sans-serif">' + (lastV ? mins(secs) : "—") + '</td></tr>';
+    }).join("") + '</tbody></table></div>';
+  }
+
+  // ---------- Data room
+  function viewData(){
+    var first3 = S.files.filter(function(f){ return f.grp === "share_first"; }), dd = S.files.filter(function(f){ return f.grp === "due_diligence"; });
+    var cols = ["#FF4F93","#FFD23F","#4FA9E3"], rot = [-.8,.6,-.4];
+    var acts = function(f, big){ return f.url ? btn(t("View"), "w s", 'data-view="' + f.slug + '"') + btn(t("Share link"), "s", 'data-go="share:' + f.slug + '"') : '<span class="fr-muted" style="font-family:Oswald,sans-serif;letter-spacing:2px;text-transform:uppercase;font-size:14px">' + t("Not in yet") + '</span>'; };
+    var h = band("#4FA9E3", t("Data room"), t("Data room."), t("Everything an investor might ask for, in one place. Share any file as a tracked link."));
+    h += '<main class="fr-main"><div class="fr-row" style="margin-top:0"><div style="flex:2;min-width:0"><div class="fr-card"><div class="fr-h2">' + t("Share first") + '</div><div class="fr-tiles" style="display:flex;gap:18px">' +
+      first3.map(function(f,i){ return '<div class="fr-tile" style="background:' + cols[i%3] + ';transform:rotate(' + rot[i%3] + 'deg)"><h3>' + esc(vi() && f.title_vi ? f.title_vi : f.title) + '</h3><div style="font-size:15px;margin-top:8px">' + esc(vi() && f.blurb_vi ? f.blurb_vi : f.blurb) + '</div><div class="fr-acts">' + acts(f) + '</div></div>'; }).join("") + '</div>' +
+      '<div class="fr-tiles" style="display:flex;gap:14px;margin-top:20px">' + [["Plan A · Hold it all","Safest. We raise the most up front."],["Plan B · Spend as it sells","We raise the least. Needs cancellation insurance."],["Plan C · Released in stages","The middle path, through escrow."]].map(function(p){ return '<div style="flex:1;background:#FFF6D6;border-top:6px solid #FFD23F;padding:14px 16px"><b style="font-family:Oswald,sans-serif;font-size:19px;text-transform:uppercase">' + t(p[0]) + '</b><div style="font-size:15px;margin-top:4px">' + t(p[1]) + '</div></div>'; }).join("") + '</div></div>' +
+      '<div class="fr-card" style="margin-top:28px"><div class="fr-h2">' + t("For due diligence") + '</div>' + dd.map(function(f){
+        var n = S.links.filter(function(l){ return l.file_id === f.id; }).length;
+        return '<div class="fr-file"><span class="fr-doc"></span><span style="flex:1;min-width:160px"><b style="display:block">' + esc(vi() && f.title_vi ? f.title_vi : f.title) + '</b><span class="fr-muted" style="font-size:14px">' + esc(vi() && f.blurb_vi ? f.blurb_vi : f.blurb) + '</span></span><span class="fr-muted" style="font-size:14px;width:110px">' + (f.url ? day(f.updated_at) : "") + '</span><span style="font-size:14px;width:100px">' + (n ? (n === 1 ? t("1 person") : t("{n} people",{n:n})) : "—") + '</span><span style="display:flex;gap:8px">' + acts(f) + '</span></div>';
+      }).join("") + '</div></div><div style="flex:1;min-width:0"><div class="fr-card" style="background:#E3F1FA"><div class="fr-h2" style="font-size:24px">' + t("How sharing works") + '</div>' +
+      ["Every share makes a tracked link for one person. You see when they open it and how long they spend.","Investors only see what you share with them. Nothing else in the portal.","Turn a link off any time.","Each file lives in one place. When Brett updates it, every View and Share link opens the new version. Nothing to resend."].map(function(x,i){ return '<p style="font-size:16px;margin:' + (i ? 12 : 0) + 'px 0 0">' + t(x) + '</p>'; }).join("") + '</div>' +
+      '<div class="fr-card" style="margin-top:20px"><div class="fr-h2" style="font-size:22px">' + t("Your links") + '</div>' + linksList() + '</div>' +
+      '<div class="fr-card" style="margin-top:20px"><div class="fr-h2" style="font-size:22px">' + t("Asked for something new?") + '</div><div style="font-size:16px">' + t("If an investor asks for a file that isn't here, request it and Brett adds it.") + '</div><div class="fr-acts"><a class="fr-btn y s" href="mailto:festival@thetravelingchurch.com?subject=' + encodeURIComponent("Data room file request") + '"><span>' + t("Request a file") + '</span></a></div></div></div></div></main>';
+    return h;
+  }
+  function linksList(){
+    var ls = S.links.slice().sort(function(a,b){ return a.created_at < b.created_at ? 1 : -1; }).slice(0, 10);
+    if (!ls.length) return '<p class="fr-muted" style="margin:0">' + t("No links yet.") + '</p>';
+    return ls.map(function(l){ var f = S.files.filter(function(x){ return x.id === l.file_id; })[0] || {};
+      return '<div style="display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:2px dashed #161412;font-size:15px"><span style="flex:1;min-width:0"><b>' + esc(l.recipient) + '</b><br><span class="fr-muted" style="font-size:13px">' + esc(vi() && f.title_vi ? f.title_vi : f.title) + ' · ' + (l.active ? t("On") : t("Off")) + '</span></span>' +
+        (l.active ? btn(t("Copy"), "w s", 'data-copy="' + l.token + '"') : '') + btn(l.active ? t("Turn off") : t("Turn on"), "w s", 'data-toggle="' + l.id + '"') + '</div>'; }).join("");
+  }
+
+  // ---------- Terms
+  function viewTerms(){
+    var h = band("#161412", t("Your terms"), t("Your terms."), t("Your role and pay, once you and Brett have agreed them."), false, true);
+    h += '<main class="fr-main"><div class="fr-row" style="margin-top:0"><div class="fr-card" style="flex:1.6;border-style:dashed;border-width:4px;text-align:center;padding:48px 24px"><span class="fr-tag" style="background:#FFD23F;color:#161412;transform:rotate(-2deg)">' + t("Not set yet") + '</span><div style="font-family:Oswald,sans-serif;font-weight:700;font-size:clamp(34px,4.5vw,58px);line-height:1.05;text-transform:uppercase;margin-top:22px">' + t("Set once the structure is agreed.") + '</div><p style="font-size:19px;margin:18px auto 0;max-width:560px">' + t("You and Brett agree this together. Nothing shows here until it's signed by both of you.") + '</p></div>' +
+      '<div style="flex:1"><div class="fr-card"><div class="fr-h2" style="font-size:24px">' + t("What will live here") + '</div>' + ["Your role and what you own","How you're paid, in plain words","What you've earned so far","Payment history","Your signed agreement"].map(function(x,i){ return '<div style="display:flex;gap:12px;padding:11px 0;border-bottom:2px dashed #161412"><span style="font-family:Oswald,sans-serif;font-weight:700;width:28px">' + (i+1) + '</span><span>' + t(x) + '</span></div>'; }).join("") + '</div>' +
+      '<div class="fr-card" style="background:#FFE1EE;margin-top:20px;padding:22px"><div style="font-size:16px">' + t("Questions about your terms go straight to Brett, not the wider team.") + '</div><div class="fr-acts">' + abtn(t("Book a time"), "s", BOOK) + '</div></div></div></div></main>';
+    return h;
+  }
+
+  // ---------- Modals
+  function modal(html){ $("fr-modal").innerHTML = '<div class="fr-modal" role="dialog" aria-modal="true"><div>' + html + '</div></div>'; var f = $("fr-modal").querySelector("input,select,textarea,button"); if (f) f.focus(); }
+  function closeModal(){ $("fr-modal").innerHTML = ""; }
+  function prospectForm(p){
+    p = p || { kind:"investor", currency:"USD", stage:"intro" };
+    var opt = function(v, l, cur){ return '<option value="' + v + '"' + (v === cur ? " selected" : "") + '>' + t(l) + '</option>'; };
+    modal('<form id="fr-pf"><div class="fr-h2">' + t(p.id ? "Edit prospect" : "Add a prospect") + '</div>' +
+      '<div class="fr-f"><label for="pf-name">' + t("Name") + '</label><input id="pf-name" maxlength="200" value="' + esc(p.name) + '" autocomplete="off"></div>' +
+      '<div class="fr-2"><div class="fr-f"><label for="pf-kind">' + t("Type") + '</label><select id="pf-kind">' + opt("investor","Investor",p.kind) + opt("donor","Donor",p.kind) + '</select></div><div class="fr-f"><label for="pf-city">' + t("City") + '</label><input id="pf-city" maxlength="120" value="' + esc(p.city) + '"></div></div>' +
+      '<div class="fr-2"><div class="fr-f"><label for="pf-ask">' + t("Ask") + '</label><input id="pf-ask" type="number" min="0" step="1000" inputmode="numeric" value="' + (p.ask == null ? "" : Number(p.ask)) + '"></div><div class="fr-f"><label for="pf-cur">' + t("Currency") + '</label><select id="pf-cur">' + ["USD","VND","AED","EUR","SGD"].map(function(c){ return '<option' + (c === p.currency ? " selected" : "") + '>' + c + '</option>'; }).join("") + '</select></div></div>' +
+      '<div class="fr-f"><label for="pf-stage">' + t("Stage") + '</label><select id="pf-stage">' + STAGES.map(function(s){ return opt(s[0], s[1], p.stage); }).join("") + opt("nurture","Nurture",p.stage) + '</select></div>' +
+      '<div class="fr-2"><div class="fr-f"><label for="pf-next">' + t("Next step") + '</label><input id="pf-next" maxlength="300" value="' + esc(p.next_step) + '"></div><div class="fr-f"><label for="pf-date">' + t("By when") + '</label><input id="pf-date" type="date" value="' + (p.next_date || "") + '"></div></div>' +
+      '<div class="fr-f"><label for="pf-notes">' + t("Notes") + '</label><textarea id="pf-notes" rows="3" maxlength="4000">' + esc(p.notes) + '</textarea></div>' +
+      '<p id="pf-msg" role="status" style="margin:0 0 12px;min-height:1.2em"></p><div class="fr-acts" style="justify-content:space-between"><span>' + '<button type="submit" class="fr-btn"><span>' + t("Save") + '</span></button>' + btn(t("Cancel"), "w", 'data-close="1"') + '</span>' + (p.id ? btn(t("Remove"), "w s", 'data-del="' + p.id + '"') : '') + '</div></form>');
+    $("fr-pf").addEventListener("submit", function(e){
+      e.preventDefault();
+      var name = $("pf-name").value.trim(); if (!name) { $("pf-msg").textContent = t("Please add a name."); $("pf-name").focus(); return; }
+      var ask = $("pf-ask").value === "" ? null : Math.max(0, Number($("pf-ask").value));
+      var row = { name:name, kind:$("pf-kind").value, city:$("pf-city").value.trim() || null, ask:ask, currency:$("pf-cur").value, stage:$("pf-stage").value,
+        next_step:$("pf-next").value.trim() || null, next_date:$("pf-date").value || null, notes:$("pf-notes").value.trim() || null };
+      var q = p.id ? sb.from("prospects").update(row).eq("id", p.id).select().single() : sb.from("prospects").insert(row).select().single();
+      q.then(function(r){
+        if (r.error) { $("pf-msg").textContent = t("Something went wrong. Please try again."); return; }
+        S.prospects = S.prospects.filter(function(x){ return x.id !== r.data.id; }).concat([r.data]);
+        closeModal(); render();
+      });
+    });
+  }
+  function shareForm(slug){
+    var f = S.files.filter(function(x){ return x.slug === slug; })[0]; if (!f) return;
+    if (!f.url) { go("dataroom"); return; }
+    var ps = mine();
+    modal('<form id="fr-sf"><div class="fr-h2">' + esc(t("Share {f}", {f: vi() && f.title_vi ? f.title_vi : f.title})) + '</div>' +
+      (ps.length ? '<div class="fr-f"><label for="sf-p">' + t("Pick someone from your pipeline") + '</label><select id="sf-p"><option value="">' + t("— Someone new —") + '</option>' + ps.map(function(p){ return '<option value="' + p.id + '">' + esc(p.name) + (p.city ? " · " + esc(p.city) : "") + '</option>'; }).join("") + '</select></div>' : '') +
+      '<div class="fr-f"><label for="sf-name">' + t(ps.length ? "Or type a name" : "Who is it for?") + '</label><input id="sf-name" maxlength="200" autocomplete="off"></div>' +
+      '<p id="sf-msg" role="status" style="margin:0 0 12px;min-height:1.2em"></p><div class="fr-acts"><button type="submit" class="fr-btn"><span>' + t("Make link") + '</span></button>' + btn(t("Cancel"), "w", 'data-close="1"') + '</div></form>');
+    $("fr-sf").addEventListener("submit", function(e){
+      e.preventDefault();
+      var pid = $("sf-p") ? $("sf-p").value : "", nm = $("sf-name").value.trim();
+      var pr = pid ? S.prospects.filter(function(p){ return p.id === pid; })[0] : null;
+      var rec = nm || (pr ? pr.name + (pr.city ? " · " + pr.city : "") : "");
+      if (!rec) { $("sf-msg").textContent = t("Please pick or type who it's for."); return; }
+      sb.from("share_links").insert({ file_id: f.id, prospect_id: pid || null, recipient: rec }).select().single().then(function(r){
+        if (r.error) { $("sf-msg").textContent = t("Something went wrong. Please try again."); return; }
+        S.links.push(r.data);
+        var url = location.origin + "/view.html?t=" + r.data.token;
+        modal('<div class="fr-h2">' + esc(t("Share {f}", {f: vi() && f.title_vi ? f.title_vi : f.title})) + '</div><p style="margin:0 0 14px">' + t("Send this link. It opens the latest version, and you’ll see when they open it.") + '</p><div class="fr-copy"><input id="sf-url" readonly value="' + url + '" style="box-sizing:border-box;min-height:50px;padding:10px 12px;border:3px solid #161412;font:inherit;font-size:15px">' + btn(t("Copy"), "y", 'data-copy="' + r.data.token + '"') + '</div><div class="fr-acts" style="margin-top:22px">' + btn(t("Close"), "w", 'data-close="1"') + '</div>');
+        render(true);
+      });
+    });
+  }
+  function snapshotData(){
+    var ps = mine(), wk = weekAgo();
+    var by = {}; STAGES.concat([["nurture","Nurture"]]).forEach(function(s){ by[s[0]] = ps.filter(function(p){ return p.stage === s[0]; }).length; });
+    var ids = S.links.map(function(l){ return l.id; });
+    return { committed: sumBy(ps.filter(function(p){ return p.stage === "committed" || p.stage === "funds_in"; })), in_conversation: ps.filter(function(p){ return ["intro","interested","meeting","due_diligence"].indexOf(p.stage) >= 0; }).length,
+      new_this_week: ps.filter(function(p){ return new Date(p.created_at).getTime() > wk; }).map(function(p){ return p.name; }),
+      files_opened_7d: S.views.filter(function(v){ return ids.indexOf(v.link_id) >= 0 && new Date(v.opened_at).getTime() > wk; }).length, by_stage: by };
+  }
+  function snapshotForm(){
+    var d = snapshotData();
+    modal('<div class="fr-h2">' + t("Weekly snapshot") + '</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px">' +
+      [["Committed", d.committed],["In conversation", d.in_conversation],["New this week", d.new_this_week.length],["Files opened", d.files_opened_7d]].map(function(x){ return '<div style="border:3px solid #161412;background:#fff;padding:12px"><b style="font-family:Oswald,sans-serif;font-size:30px">' + esc(x[1]) + '</b><div style="font-family:Oswald,sans-serif;font-size:13px;letter-spacing:2px;text-transform:uppercase">' + t(x[0]) + '</div></div>'; }).join("") + '</div>' +
+      '<div style="font-family:Oswald,sans-serif;font-size:14px;letter-spacing:2px;text-transform:uppercase;margin-bottom:6px">' + t("By stage") + '</div><div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px">' + STAGES.concat([["nurture","Nurture"]]).map(function(s){ return '<span style="border:2px solid #161412;padding:2px 8px;font-size:14px;background:#fff">' + t(s[1]) + ' · ' + d.by_stage[s[0]] + '</span>'; }).join("") + '</div>' +
+      '<div class="fr-f"><label for="sn-note">' + t("Add a note for Brett (optional)") + '</label><textarea id="sn-note" rows="3" maxlength="2000"></textarea></div><p id="sn-msg" role="status" style="margin:0 0 12px;min-height:1.2em"></p><div class="fr-acts">' + btn(t("Send to Brett"), "", 'id="sn-send"') + btn(t("Cancel"), "w", 'data-close="1"') + '</div>');
+    $("sn-send").addEventListener("click", function(){
+      this.disabled = true;
+      sb.from("snapshots").insert({ data: d, note: $("sn-note").value.trim() || null }).select().single().then(function(r){
+        if (r.error) { $("sn-msg").textContent = t("Something went wrong. Please try again."); $("sn-send").disabled = false; return; }
+        S.snaps.unshift(r.data); $("sn-msg").textContent = t("Sent to Brett."); setTimeout(function(){ closeModal(); render(); }, 900);
+      });
+    });
+  }
+
+  // ---------- Routing and events
+  function go(v){
+    if (v === "add") return prospectForm();
+    if (v === "snapshot") return snapshotForm();
+    if (v.indexOf("share:") === 0) return shareForm(v.slice(6));
+    location.hash = v;
+  }
+  function render(keepModal){
+    if (!S.me) return;
+    var tabs = $("fr-tabs"); tabs.hidden = false;
+    tabs.innerHTML = TABS.map(function(x){ return '<a class="fr-tab" href="#' + x[0] + '"' + (S.view === x[0] ? ' aria-current="page"' : '') + '>' + t(x[1]) + '</a>'; }).join("");
+    $("fr-who").innerHTML = '<span class="fr-av">' + esc(first().charAt(0).toUpperCase()) + '</span><span class="fr-name">' + esc(first()) + '<span class="fr-role">' + t(isFounder() ? "All fundraisers" : "Fundraiser") + '</span></span>';
+    $("fr-app").innerHTML = S.view === "pipeline" ? viewPipeline() : S.view === "dataroom" ? viewData() : S.view === "terms" ? viewTerms() : viewHome();
+    if (S.view === "pipeline" && S.playIntro) { S.playIntro = false; sb.rpc("mark_seen", { p_key: "pipeline_intro" }).then(function(){}); S.me.seen.pipeline_intro = new Date().toISOString(); }
+    if (!keepModal) {}
+  }
+  function route(){
+    var v = (location.hash || "#home").slice(1); S.view = ["home","pipeline","dataroom","terms"].indexOf(v) >= 0 ? v : "home";
+    if (S.view === "pipeline" && !mine().length && !(S.me.seen || {}).pipeline_intro && !isFounder()) S.playIntro = true;
+    render(); window.scrollTo(0, 0);
+  }
+  window.addEventListener("hashchange", route);
+  document.addEventListener("click", function(e){
+    var el = e.target.closest("[data-go],[data-edit],[data-view],[data-copy],[data-toggle],[data-close],[data-del],.op-lang,#fr-out");
+    if (!el) { if (e.target.classList && e.target.classList.contains("fr-modal")) closeModal(); return; }
+    if (el.id === "fr-out") { sb.auth.signOut().then(function(){ location.href = "/portal.html"; }); return; }
+    if (el.classList.contains("op-lang")) { setTimeout(function(){ render(); }, 0); return; }
+    if (el.dataset.close) return closeModal();
+    if (el.dataset.go) return go(el.dataset.go);
+    if (el.dataset.edit) { var p = S.prospects.filter(function(x){ return x.id === el.dataset.edit; })[0]; if (p) prospectForm(p); return; }
+    if (el.dataset.view) {
+      var f = S.files.filter(function(x){ return x.slug === el.dataset.view; })[0]; if (!f || !f.url) return;
+      window.open(f.url, "_blank", "noopener");
+      if (!(S.me.seen || {})[f.slug.replace(/-/g, "_")]) { S.me.seen[f.slug.replace(/-/g, "_")] = new Date().toISOString(); sb.rpc("mark_seen", { p_key: f.slug.replace(/-/g, "_") }).then(function(){}); }
+      return;
+    }
+    if (el.dataset.copy) { var url = location.origin + "/view.html?t=" + el.dataset.copy; (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(function(){ el.querySelector("span").textContent = t("Copied"); }, function(){ var i = $("sf-url"); if (i) { i.select(); document.execCommand("copy"); el.querySelector("span").textContent = t("Copied"); } }); return; }
+    if (el.dataset.toggle) { var l = S.links.filter(function(x){ return x.id === el.dataset.toggle; })[0]; if (!l) return; sb.from("share_links").update({ active: !l.active }).eq("id", l.id).then(function(r){ if (!r.error) { l.active = !l.active; render(); } }); return; }
+    if (el.dataset.del) { if (!confirm(t("Remove this prospect?"))) return; sb.from("prospects").delete().eq("id", el.dataset.del).then(function(r){ if (!r.error) { S.prospects = S.prospects.filter(function(x){ return x.id !== el.dataset.del; }); closeModal(); render(); } }); }
+  });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape" && $("fr-modal").innerHTML) closeModal(); });
+  // drag and drop between stages
+  var dragId = null;
+  document.addEventListener("dragstart", function(e){ var c = e.target.closest && e.target.closest(".fr-pc[data-id]"); if (!c) return; dragId = c.dataset.id; e.dataTransfer.effectAllowed = "move"; try { e.dataTransfer.setData("text/plain", dragId); } catch(x){} });
+  document.addEventListener("dragover", function(e){ var col = e.target.closest && e.target.closest("[data-stage]"); if (!col || !dragId) return; e.preventDefault(); document.querySelectorAll(".fr-col.drop").forEach(function(c){ if (c !== col) c.classList.remove("drop"); }); col.classList.add("drop"); });
+  document.addEventListener("dragend", function(){ dragId = null; document.querySelectorAll(".drop").forEach(function(c){ c.classList.remove("drop"); }); });
+  document.addEventListener("drop", function(e){
+    var col = e.target.closest && e.target.closest("[data-stage]"); if (!col || !dragId) return; e.preventDefault();
+    var p = S.prospects.filter(function(x){ return x.id === dragId; })[0], st = col.dataset.stage; dragId = null;
+    if (!p || p.stage === st) return render();
+    var old = p.stage; p.stage = st; render();
+    sb.from("prospects").update({ stage: st }).eq("id", p.id).then(function(r){ if (r.error) { p.stage = old; render(); } });
+  });
+
+  function load(session){
+    var uid = session.user.id;
+    S.google = (session.user.identities || []).some(function(i){ return i.provider === "google"; }) || (session.user.app_metadata || {}).provider === "google";
+    sb.from("profiles").select("id,email,full_name,kind,level,seen").eq("id", uid).single().then(function(r){
+      var me = r.data;
+      if (!me || !(me.kind === "fundraiser" || me.level === 5)) {
+        $("fr-app").innerHTML = band("#FF4F93", t("Fundraiser portal"), t("This portal is for fundraisers."), '<a class="fr-btn" href="/portal.html" style="margin-top:8px"><span>' + t("Go to your portal") + '</span></a>');
+        return;
+      }
+      me.seen = me.seen || {}; S.me = me;
+      return Promise.all([
+        sb.from("prospects").select("*").order("created_at"),
+        sb.from("data_room_files").select("*").order("sort"),
+        sb.from("share_links").select("id,token,file_id,prospect_id,recipient,created_by,active,created_at"),
+        sb.from("share_views").select("link_id,opened_at,seconds"),
+        sb.from("notifications").select("id,title,body,title_vi,body_vi,created_at,created_by,created_via,expires_at").order("created_at", { ascending: false }).limit(20),
+        sb.from("snapshots").select("id,sent_at,owner").eq("owner", uid).order("sent_at", { ascending: false }).limit(1)
+      ]).then(function(rs){
+        S.prospects = rs[0].data || []; S.files = rs[1].data || []; S.links = rs[2].data || []; S.views = rs[3].data || []; S.notes = rs[4].data || []; S.snaps = rs[5].data || [];
+        if (me.level === 5) {
+          var ids = S.prospects.map(function(p){ return p.owner; }).filter(function(x, i, a){ return a.indexOf(x) === i; });
+          if (ids.length) return sb.from("profiles").select("id,full_name,email").in("id", ids).then(function(o){ (o.data || []).forEach(function(p){ S.owners[p.id] = (p.full_name || p.email || "").split(/[\s@]/)[0]; }); });
+        }
+      }).then(route);
+    });
+  }
+  sb.auth.getSession().then(function(r){
+    if (!r.data.session) { location.replace("/portal.html?next=fundraiser"); return; }
+    load(r.data.session);
+  });
+})();
+</script>
+<footer style="background: #161412; color: #F1EADB; padding: 48px 5% 56px; display: flex; flex-wrap: wrap; gap: 24px 48px; align-items: center; justify-content: space-between">
+<a href="/" style="display: block"><img src="assets/logo-paper.png" alt="Open Palms" style="display: block; height: 56px; width: auto"></a>
+<p style="margin: 0; font-size: 17px"><a id="fr-foot-book" href="https://calendar.app.google/uAZHVSRWx34LDX196" target="_blank" rel="noopener" style="color: #FFD23F">Book a time with Brett</a></p>
+<p style="margin: 0; font-size: 17px">Contact: <a href="mailto:festival@thetravelingchurch.com" style="color: #FFD23F">festival@thetravelingchurch.com</a></p>
+<p style="margin: 0; font-size: 17px"><a href="/privacy.html" style="color: #F1EADB">Privacy</a></p>
+<div style="display: flex; gap: 8px; align-items: center">
+<a href="https://www.instagram.com/openpalmsfestival/" aria-label="Open Palms on Instagram" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center"><img src="assets/instagram.svg" alt="" style="display: block; width: 28px; height: 28px"></a>
+<a href="https://www.tiktok.com/@openpalmsfestival" aria-label="Open Palms on TikTok" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center"><img src="assets/tiktok.svg" alt="" style="display: block; width: 28px; height: 28px"></a>
+</div>
+</footer>
+</body>
+</html>

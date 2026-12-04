@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open Palms Festival</title>
+<meta name="description" content="The Open Palms fundraiser portal.">
+<meta property="og:title" content="Fundraiser portal | Open Palms Festival">
+<meta property="og:image" content="https://openpalmsfestival.com/assets/hero.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@400..700&family=Public+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="/assets/ui.css?v=3">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<script src="/assets/ui.js?v=6" defer></script>
+<style>
+body{margin:0;background:#F1EADB;color:#161412;font-family:'Public Sans',Arial,sans-serif;font-size:19px;line-height:1.5}
+a{color:#161412}a:hover{color:#B3134F}
+input:focus,select:focus,textarea:focus{outline:3px solid var(--op-focus,#4FA9E3);outline-offset:2px}
+@media (max-width:700px){.op-long{display:none}.op-hdr-logo{height:30px !important}.op-hdr-right{gap:12px !important}#op-back{font-size:14px !important;letter-spacing:1px !important}.op-form{padding:22px !important}.op-band{padding-top:48px !important}}
+</style>
+<style>.op-sec{max-width:1000px;margin:0 auto;padding:72px 5% 0}.op-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}.op-list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px}.op-list li{padding-left:28px;position:relative}.op-list li:before{content:'';position:absolute;left:0;top:.55em;width:12px;height:12px;background:#161412;transform:rotate(45deg)}@media (max-width:700px){.op-sec{padding-top:56px}}</style>
+<style>
+html,body{overflow-x:clip}#fr-out{white-space:nowrap}
+:root{--ink:#161412;--cream:#F1EADB;--pink:#FF4F93;--yel:#FFD23F;--blue:#4FA9E3;--grey:#4A443E}
+.fr-who{display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:16px}
+.fr-av{width:40px;height:40px;border-radius:50%;background:var(--pink);border:3px solid var(--ink);box-sizing:border-box;display:flex;align-items:center;justify-content:center;font-family:Oswald,'Arial Narrow',sans-serif;font-weight:700;font-size:18px}
+.fr-role{display:block;font-family:Oswald,'Arial Narrow',sans-serif;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--grey);font-weight:400}
+.fr-link{background:none;border:0;padding:8px 0;font:inherit;font-family:Oswald,'Arial Narrow',sans-serif;font-weight:600;font-size:14px;letter-spacing:2px;text-transform:uppercase;text-decoration:underline;cursor:pointer;color:var(--ink)}
+.fr-tabs{display:flex;gap:6px;flex-wrap:wrap;padding:10px 5%;border-top:3px solid var(--ink);border-bottom:3px solid var(--ink);background:var(--cream);position:sticky;top:0;z-index:20}
+.fr-tab{font-family:Oswald,'Arial Narrow',sans-serif;font-weight:600;font-size:17px;letter-spacing:2px;text-transform:uppercase;padding:10px 14px;color:var(--ink);text-decoration:none;border:0;background:none;cursor:pointer}
+.fr-tab[aria-current=page]{background:var(--ink);color:var(--cream);transform:rotate(-1.5deg)}
+.fr-band{padding:56px 5% 104px;clip-path:polygon(0 0,100% 0,100% 92%,84% 100%,61% 95%,38% 100%,17% 95%,0 99%)}
+.fr-band-in{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:32px}
+.fr-tag{display:inline-block;background:var(--ink);color:var(--cream);font-family:Oswald,'Arial Narrow',sans-serif;font-weight:600;font-size:14px;letter-spacing:3px;padding:5px 12px;text-transform:uppercase}
+.fr-h1{margin:18px 0 0;font-family:Oswald,'Arial Narrow',sans-serif;font-weight:700;font-size:clamp(44px,7vw,88px);line-height:1.05;text-transform:uppercase;filter:url(#op-rough)}
+.fr-sub{margin:16px 0 0;font-size:21px;max-width:760px}
+.fr-main{max-width:1240px;margin:-48px auto 0;padding:0 5% 88px;position:relative}
+.fr-card{background:#fff;border:3px solid var(--ink);padding:28px;box-sizing:border-box}
+.fr-h2{font-family:Oswald,'Arial Narrow',sans-serif;font-weight:700;font-size:26px;line-height:1.1;text-transform:uppercase;margin:0 0 14px}
+.fr-row{display:flex;gap:28px;align-items:flex-start;margin-top:28px}
+.fr-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.fr-stat{border:3px solid var(--ink);background:#fff;padding:24px}
+.fr-stat b{display:block;font-family:Oswald,'Arial Narrow',sans-serif;font-weight:700;font-size:52px;line-height:1}
+.fr-stat span{display:block;font-family:Oswald,'Arial Narrow',sans-serif;font-weight:600;font-size:16px;letter-spacing:2px;text-transform:uppercase;margin-top:10px}
+.fr-stat small{display:block;font-size:15px;color:var(--grey);margin-top:4px}
+.fr-btn{display:inline-block;position:relative;margin:0 6px 6px 0;text-decoration:none;cursor:pointer;border:0;padding:0;background:none;font:inherit}
+.fr-btn:before{content:'';position:absolute;left:6px;top:6px;right:-6px;bottom:-6px;background:var(--yel);border:3px solid var(--ink)}
+.fr-btn>span{position:relative;display:inline-flex;align-items:center;height:50px;padding:0 24px;background:var(--ink);color:var(--cream);border:3px solid var(--ink);font-family:Oswald,'Arial Narrow',sans-serif;font-weight:700;font-size:18px;letter-spacing:3px;text-transform:uppercase;white-space:nowrap}
+.fr-btn.w>span{background:#fff;color:var(--ink)}.fr-btn.y>span{background:var(--yel);color:var(--ink)}
+.fr-btn.s{margin:0 4px 4px 0}.fr-btn.s:before{left:4px;top:4px;right:-4px;bottom:-4px}.fr-btn.s>span{height:36px;padding:0 12px;font-size:14px;letter-spacing:2px}
+.fr-btn:hover>span{background:var(--blue);color:var(--ink)}
+.fr-btn[disabled]{cursor:default;opacity:.5}.fr-btn[disabled]:hover>span{background:#fff}
+.fr-step{display:flex;gap:18px;align-items:center;padding:16px 0;border-bottom:2px dashed var(--ink)}
+.fr-box{flex:none;width:44px;height:44px;border:3px solid var(--ink);box-sizing:border-box;background:#fff;display:flex;align-items:center;justify-content:center;font-family:Oswald,'Arial Narrow',sans-serif;font-weight:700;font-size:22px}
+.fr-box.on{background:var(--yel)}
+.fr-muted{color:var(--grey);font-size:15px}
+.fr-cols{display:flex;gap:14px;align-items:stretch;overflow-x:auto;padding-bottom:6px}
+.fr-col{flex:1;min-width:180px;border:3px solid var(--ink);padding:14px 12px 12px;display:flex;flex-direction:column}
+.fr-col.drop{outline:4px solid var(--blue);outline-offset:-2px}
+.fr-col-h{display:flex;justify-content:space-between;align-items:center}
+.fr-col-h b{font-family:Oswald,'Arial Narrow',sans-serif;font-size:18px;letter-spacing:1px;text-transform:uppercase}
+.fr-n{font-family:Oswald,'Arial Narrow',sans-serif;font-weight:700;background:var(--ink);color:var(--cream);padding:0 8px;font-size:15px}
+.fr-col-d{font-size:13px;color:var(--grey);margin:4px 0 12px;min-height:36px}
+.fr-pc{display:block;width:100%;text-align:left;background:#fff;border:3px solid var(--ink);padding:10px 12px;margin-bottom:10px;cursor:grab;font:inherit;color:inherit;box-sizing:border-box}
+.fr-pc b{display:block;font-size:15px}.fr-pc small{display:block;font-size:13px;color:var(--grey)}
+.fr-pc .m{display:flex;justify-content:space-between;gap:8px;margin-top:6px;font-size:13px}.fr-pc .m strong{font-family:Oswald,'Arial Narrow',sans-serif;font-size:16px}
+.fr-empty{border:2px dashed var(--grey);height:92px;display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--grey);box-sizing:border-box}
+.fr-add{border:3px dashed var(--ink);background:#fff;padding:14px 10px;text-align:center;cursor:pointer;width:100%;font:inherit;color:inherit;box-sizing:border-box}
+.fr-add .p{font-family:Oswald,'Arial Narrow',sans-serif;font-weight:700;font-size:30px;line-height:1}
+.fr-table{width:100%;border-collapse:collapse;font-size:16px}
+.fr-table th{font-family:Oswald,'Arial Narrow',sans-serif;font-size:14px;letter-spacing:2px;text-transform:uppercase;color:var(--grey);text-align:left;font-weight:400;padding:0 12px 6px 0;border-bottom:3px solid var(--ink)}
+.fr-table td{padding:12px 12px 12px 0;border-bottom:2px dashed var(--ink);vertical-align:top}
+.fr-tile{border:3px solid var(--ink);padding:20px;flex:1;min-width:0}
+.fr-tile h3{margin:0;font-family:Oswald,'Arial Narrow',sans-serif;font-weight:700;font-size:30px;line-height:1.05;text-transform:uppercase}
+.fr-acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.fr-file{display:flex;align-items:center;gap:18px;padding:14px 0;border-bottom:2px dashed var(--ink)}
+.fr-doc{flex:none;width:44px;height:54px;border:3px solid var(--ink);box-sizing:border-box;background:#fff;position:relative}
+.fr-doc:after{content:'';position:absolute;right:-3px;top:-3px;width:14px;height:14px;background:var(--cream);border-left:3px solid var(--ink);border-bottom:3px solid var(--ink)}
+.fr-modal{position:fixed;inset:0;background:rgba(22,20,18,.55);display:flex;align-items:flex-start;justify-content:center;padding:6vh 16px;z-index:50;overflow:auto}
+.fr-modal>div{background:var(--cream);border:3px solid var(--ink);padding:28px;width:100%;max-width:560px;box-sizing:border-box}
+.fr-f{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.fr-f label{font-family:Oswald,'Arial Narrow',sans-serif;font-weight:600;font-size:15px;letter-spacing:2px;text-transform:uppercase}
+.fr-f input,.fr-f select,.fr-f textarea{box-sizing:border-box;width:100%;min-height:50px;padding:10px 12px;border:3px solid var(--ink);background:#fff;color:var(--ink);font:inherit;font-size:17px}
+.fr-2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.fr-bar{height:34px;border:3px solid var(--ink);background:#fff;position:relative;display:flex}
+.fr-note{border:3px solid var(--ink);padding:14px 18px;margin-bottom:12px}
+.fr-copy{display:flex;gap:10px;align-items:stretch}.fr-copy input{flex:1}
+.op-ghost{animation:opGhost 9s ease-in-out 1 both}.op-addin{animation:opAdd 9s ease-in-out 1 both}.op-empty{animation:opEmpty 9s ease-in-out 1 both}
+.op-cap1{animation:opCap1 9s ease-in-out 1 both}.op-cap2{animation:opCap2 9s ease-in-out 1 both}
+@keyframes opGhost{0%,8%{opacity:0;transform:translateY(-90px) rotate(-4deg)}13%{opacity:1;transform:translateY(7px) rotate(1.2deg)}15.5%{transform:translateY(-3px) rotate(-.4deg)}17%,52%{opacity:1;transform:none}60%,100%{opacity:0;transform:translateY(14px)}}
+@keyframes opAdd{0%,62%{opacity:0;transform:translateY(-90px) rotate(3deg)}67%{opacity:1;transform:translateY(7px) rotate(-1deg)}69.5%{transform:translateY(-3px)}71%,100%{opacity:1;transform:none}}
+@keyframes opEmpty{0%,9%{opacity:1}12%,58%{opacity:0}64%,100%{opacity:1}}
+@keyframes opCap1{0%,8%{opacity:0}14%,54%{opacity:1}60%,100%{opacity:0}}
+@keyframes opCap2{0%,62%{opacity:0}68%,100%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.op-ghost,.op-cap1{display:none}.op-addin,.op-empty,.op-cap2{animation:none}}
+@media (max-width:900px){.fr-stats{grid-template-columns:1fr 1fr}.fr-row{flex-direction:column}.fr-row>*{width:100%}.fr-tiles{flex-direction:column}.fr-band-in{flex-direction:column;align-items:flex-start;gap:16px}.fr-wave{width:96px!important;height:96px!important}}
+@media (max-width:600px){.fr-stat b{font-size:40px}.fr-card{padding:20px}.fr-2{grid-template-columns:1fr}.fr-who .fr-name{display:none}.fr-file{flex-wrap:wrap}.fr-tab{font-size:15px;padding:8px 10px}}
+</style>
+<meta name="robots" content="noindex">
+</head>
+<body>
+<svg aria-hidden="true" width="0" height="0" style="position: absolute">
+<filter id="op-rough" x="-8%" y="-15%" width="116%" height="130%" color-interpolation-filters="sRGB">
+<feTurbulence type="fractalNoise" baseFrequency="0.004 0.012" numOctaves="1" seed="7" result="t"></feTurbulence>
+<feGaussianBlur in="t" stdDeviation="10" result="n"></feGaussianBlur>
+<feDisplacementMap in="SourceGraphic" in2="n" scale="7" xChannelSelector="R" yChannelSelector="G" result="d"></feDisplacementMap>
+<feGaussianBlur in="d" stdDeviation="1.4" result="s"></feGaussianBlur>
+<feComponentTransfer in="s"><feFuncA type="linear" slope="5" intercept="-2"></feFuncA></feComponentTransfer>
+</filter>
+</svg>
+<header style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 5%">
+<a id="op-home" href="/" style="display: block"><img class="op-hdr-logo" src="assets/logo-black.png" alt="Open Palms, back to home" style="display: block; height: 40px; width: auto"></a>
+<div class="op-hdr-right" style="display: flex; align-items: center; gap: 18px"><button type="button" class="op-lang" aria-pressed="false" aria-label="Chuyển sang tiếng Việt" style="height: 52px; min-width: 52px; box-sizing: border-box; padding: 0 12px; border: 3px solid #161412; background: #F1EADB; color: #161412; font-family: 'Oswald', 'Arial Narrow', sans-serif; font-weight: 600; font-size: 17px; letter-spacing: 2px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; transform: rotate(-1.5deg)"><span class="op-lang-vi" style="display: flex; align-items: center; gap: 8px"><svg aria-hidden="true" width="30" height="20" viewBox="0 0 30 20" style="display:block"><rect width="30" height="20" fill="#DA251D"/><polygon fill="#FFFF00" points="15,4 16.18,7.64 20,7.64 16.91,9.88 18.09,13.52 15,11.28 11.91,13.52 13.09,9.88 10,7.64 13.82,7.64"/></svg>VI</span><span class="op-lang-en" style="display: none; align-items: center">EN</span></button>
+
+</div>
+</header>
+
+<main style="max-width:1240px;margin:0 auto;padding:0 5% 64px">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin:8px 0 18px"><h1 id="v-title" class="fr-h1" style="margin:0;font-size:clamp(30px,5vw,56px)"></h1><a id="v-open" class="fr-btn w s" target="_blank" rel="noopener" hidden><span>Open in a new tab</span></a></div>
+<div id="v-frame" style="border:3px solid #161412;background:#fff;min-height:70vh"></div>
+<p id="v-msg" style="font-size:19px"></p>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>window.OP_VI_EXTRA = {"Open in a new tab":"Mở trong tab mới","This link has been turned off.":"Liên kết này đã bị tắt.","This file isn’t ready yet.":"Tài liệu này chưa sẵn sàng.","Loading…":"Đang tải…"};</script>
+<script src="assets/i18n.js?v=5"></script>
+<script>
+(function(){
+  var sb = supabase.createClient("https://pzxyabcvfaulpeaoiacm.supabase.co", "sb_publishable_8YtiH7Gg8lqp1lg3j0NLAw_Kiipqwt1", { auth: { persistSession: false } });
+  function vi(){ return document.documentElement.lang === "vi"; }
+  function t(s){ return (vi() && window.opLangVI && window.opLangVI[s]) || s; }
+  var tok = new URLSearchParams(location.search).get("t") || "", view = null, data = null;
+  function embed(u){
+    var m = u.match(/^https:\/\/(docs|drive)\.google\.com\/(.*?)\/(edit|view)([?#].*)?$/);
+    if (m) return u.replace(/\/(edit|view)([?#].*)?$/, "/preview");
+    return u;
+  }
+  function show(){
+    if (!data) return;
+    if (!data.ok) { document.getElementById("v-frame").hidden = true; document.getElementById("v-msg").textContent = t(data.reason === "missing" ? "This file isn’t ready yet." : "This link has been turned off."); return; }
+    document.getElementById("v-title").textContent = vi() && data.title_vi ? data.title_vi : data.title;
+    document.title = (vi() && data.title_vi ? data.title_vi : data.title) + " | Open Palms Festival";
+    var a = document.getElementById("v-open"); a.href = data.url; a.hidden = false; a.querySelector("span").textContent = t("Open in a new tab");
+  }
+  document.addEventListener("click", function(e){ if (e.target.closest(".op-lang")) setTimeout(show, 0); });
+  document.getElementById("v-title").textContent = t("Loading…");
+  sb.rpc("open_share", { p_token: tok }).then(function(r){
+    data = r.data || { ok: false, reason: "off" };
+    show();
+    if (!data.ok) return;
+    view = data.view;
+    var f = document.createElement("iframe"); f.src = embed(data.url); f.title = data.title; f.allow = "fullscreen"; f.setAttribute("allowfullscreen", "");
+    f.style.cssText = "display:block;width:100%;height:78vh;border:0";
+    document.getElementById("v-frame").appendChild(f);
+    var ping = function(){ if (document.visibilityState === "visible") sb.rpc("ping_share", { p_token: tok, p_view: view }).then(function(){}); };
+    setInterval(ping, 15000);
+    document.addEventListener("visibilitychange", function(){ if (document.visibilityState === "hidden") ping(); });
+  });
+})();
+</script>
+<footer style="background: #161412; color: #F1EADB; padding: 48px 5% 56px; display: flex; flex-wrap: wrap; gap: 24px 48px; align-items: center; justify-content: space-between">
+<a href="/" style="display: block"><img src="assets/logo-paper.png" alt="Open Palms" style="display: block; height: 56px; width: auto"></a>
+<p style="margin: 0; font-size: 17px">Contact: <a href="mailto:festival@thetravelingchurch.com" style="color: #FFD23F">festival@thetravelingchurch.com</a></p>
+<p style="margin: 0; font-size: 17px"><a href="/privacy.html" style="color: #F1EADB">Privacy</a></p>
+<div style="display: flex; gap: 8px; align-items: center">
+<a href="https://www.instagram.com/openpalmsfestival/" aria-label="Open Palms on Instagram" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center"><img src="assets/instagram.svg" alt="" style="display: block; width: 28px; height: 28px"></a>
+<a href="https://www.tiktok.com/@openpalmsfestival" aria-label="Open Palms on TikTok" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center"><img src="assets/tiktok.svg" alt="" style="display: block; width: 28px; height: 28px"></a>
+</div>
+</footer>
+</body>
+</html>

@@ -91,6 +91,7 @@ input:focus,select:focus,textarea:focus{outline:3px solid var(--op-focus,#4FA9E3
 <p id="op-who" style="margin: 0 0 18px; font-family: 'Oswald', 'Arial Narrow', sans-serif; font-weight: 700; font-size: 26px; overflow-wrap: anywhere"></p>
 <p id="op-role" style="margin: 0 0 6px; display: inline-block; background: #FFD23F; border: 3px solid #161412; padding: 4px 12px; font-family: 'Oswald', 'Arial Narrow', sans-serif; font-weight: 600; font-size: 15px; letter-spacing: 2px; text-transform: uppercase"></p>
 <p id="op-next" style="margin: 14px 0 24px">Your portal is being built. We’ll email you the moment it opens.</p>
+<p id="op-fr" hidden style="margin: 0 0 22px"><a href="/fundraiser.html" style="display: inline-flex; align-items: center; justify-content: center; gap: 12px; height: 56px; padding: 0 28px; border: 3px solid #161412; font-family: 'Oswald', 'Arial Narrow', sans-serif; font-weight: 700; font-size: 20px; letter-spacing: 3px; text-transform: uppercase; text-decoration: none; cursor: pointer; background: #FFD23F; color: #161412">Fundraiser portal</a></p>
 <div style="display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: center"><button type="button" id="op-out" style="display: inline-flex; align-items: center; justify-content: center; gap: 12px; height: 56px; padding: 0 28px; border: 3px solid #161412; font-family: 'Oswald', 'Arial Narrow', sans-serif; font-weight: 700; font-size: 20px; letter-spacing: 3px; text-transform: uppercase; text-decoration: none; cursor: pointer; background: #F1EADB; color: #161412">Sign out</button><button type="button" id="op-changepw" style="background: none; border: 0; padding: 0; font: inherit; font-size: 17px; text-decoration: underline; cursor: pointer; color: #161412">Set or change your password</button></div>
 </div>
 
@@ -152,6 +153,7 @@ input:focus,select:focus,textarea:focus{outline:3px solid var(--op-focus,#4FA9E3
 "Donor": "Nhà hảo tâm",
 "Investor": "Nhà đầu tư",
 "Fundraiser": "Người gây quỹ",
+"Fundraiser portal": "Cổng gây quỹ",
 "Crew": "Đội ngũ"
 };</script>
 <script src="assets/i18n.js?v=5"></script>
@@ -170,7 +172,7 @@ input:focus,select:focus,textarea:focus{outline:3px solid var(--op-focus,#4FA9E3
   function show(id){ ["op-signin","op-sent","op-setpw","op-in"].forEach(function(x){ $(x).hidden = x !== id; }); }
   function msg(s){ $("op-msg").textContent = s ? t(s) : ""; }
   function emailOK(){ var e=$("op-email").value.trim(); return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e) ? e : null; }
-  var recovering = false, current = null;
+  var recovering = false, current = null, goFR = false;
 
   if (GOOGLE_ON) { $("op-gwrap").hidden = false; $("op-or").hidden = false; }
   $("op-google").addEventListener("click", function(){
@@ -232,6 +234,7 @@ input:focus,select:focus,textarea:focus{outline:3px solid var(--op-focus,#4FA9E3
 
   function showIn(note){
     if (!current) return;
+    if (goFR) { location.replace("/fundraiser.html"); return; }
     $("op-who").textContent = current.user.email;
     if (note) $("op-next").textContent = note;
     show("op-in");
@@ -245,7 +248,7 @@ input:focus,select:focus,textarea:focus{outline:3px solid var(--op-focus,#4FA9E3
       $("op-next").textContent = t(r.error ? "That invite link is used, expired or meant for another email." : "Your invite is in. Welcome to the team.");
     }) : Promise.resolve();
     done.then(function(){
-      return sb.from("profiles").select("kind,title,has_password").eq("id", session.user.id).single();
+      return sb.from("profiles").select("kind,title,has_password,level").eq("id", session.user.id).single();
     }).then(function(r){
       var p = r && r.data;
       if (p) $("op-role").textContent = p.title || t(KIND[p.kind] || "Guest");
@@ -253,6 +256,9 @@ input:focus,select:focus,textarea:focus{outline:3px solid var(--op-focus,#4FA9E3
       // Google users already have an easy way back in, so they're never asked for a password.
       var u = session.user || {};
       var viaGoogle = (u.identities || []).some(function(i){ return i.provider === "google"; }) || (u.app_metadata || {}).provider === "google";
+      // Fundraisers go straight to their own portal; the founder gets a button to it.
+      goFR = !!(p && p.kind === "fundraiser");
+      if (p && p.level === 5) { $("op-fr").hidden = false; if (q.get("next") === "fundraiser") { location.replace("/fundraiser.html"); return; } }
       if (p && !p.has_password && !skipped && !viaGoogle) askPassword("first"); else showIn();
     });
   }
