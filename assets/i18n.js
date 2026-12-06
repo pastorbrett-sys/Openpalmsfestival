@@ -43,7 +43,7 @@
     "Each culture stays fully itself.": "Mỗi nền văn hóa vẫn trọn vẹn là chính mình.",
     "Peace is something you do together.": "Hòa bình là điều chúng ta cùng nhau làm.",
     "Why it exists": "Vì sao có lễ hội này",
-    "Division makes the news when people fight. We want to show the other side.": "Sự chia rẽ lên bản tin khi người ta xung đột. Chúng tôi muốn cho thấy mặt còn lại.",
+    "Cultures make the news when people fight. We want to show the other side.": "Các nền văn hóa lên bản tin khi người ta xung đột. Chúng tôi muốn cho thấy mặt còn lại.",
     "Music is one of the few things every culture already shares.": "Âm nhạc là một trong số ít điều mà mọi nền văn hóa đều có chung.",
     "A weekend that shows peace instead of talking about it.": "Một dịp cuối tuần thể hiện hòa bình thay vì chỉ nói về nó.",
     "Something people can stand inside, film and carry home.": "Một điều mọi người có thể đứng giữa, quay lại và mang về nhà.",
