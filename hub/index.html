@@ -109,7 +109,7 @@ footer .logo{width:120px;color:var(--ink)}
 
 <section class="band" style="padding-top:0"><div class="in note">
   <p><b data-i18n="n1b">These are projections.</b> <span data-i18n="n1">Every figure is a plan, not a promise. Nothing is funded or signed yet. Each plan's reasoning sits in the budget's Why tab and in the hover notes on every cell.</span></p>
-  <p><b data-i18n="n2b">Access.</b> <span data-i18n="n2">Each link opens only for people it has been shared with. Ask Brett for access before your meeting, and before forwarding anything.</span></p>
+  <p><b data-i18n="n2b">Access.</b> <span data-i18n="n2">Some links open only for people they have been shared with. If one doesn't open, email festival@thetravelingchurch.com for access.</span></p>
 </div></section>
 
 <footer class="band" style="padding-top:0"><div class="in" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:center;width:100%">
@@ -142,7 +142,7 @@ sBio:"Quản lý địa điểm và sản xuất từ Hollywood, từng tham gia
 n1b:"Đây là số liệu dự phóng.",
 n1:"Mọi con số là kế hoạch, không phải cam kết. Chưa có khoản vốn hay hợp đồng nào được ký. Lý giải cho từng phương án nằm trong tab Why của ngân sách và trong ghi chú trên từng ô.",
 n2b:"Quyền truy cập.",
-n2:"Mỗi đường dẫn chỉ mở được với người đã được chia sẻ. Hãy xin Brett quyền truy cập trước buổi gặp và trước khi chuyển tiếp bất kỳ tài liệu nào."
+n2:"Một số đường dẫn chỉ mở được với người đã được chia sẻ. Nếu không mở được, vui lòng gửi email tới festival@thetravelingchurch.com để được cấp quyền."
 }};
 const NOTE={en:"6,000 a day · $60K year-one profit · 68% break-even",vi:"6.000 người/ngày · lợi nhuận năm đầu 60.000 USD · hòa vốn ở 68%"};
 const PLAN={en:"Base case",vi:"Kịch bản cơ sở"};
@@ -154,8 +154,8 @@ const G="https://docs.google.com/spreadsheets/d/1XomV0v3HWMMiPU4Cy10kc_E-DiVExvD
 // [en name, en desc, url, kind, vi name, vi desc, vi url (null = not translated yet)]
 const groups=[
  ["01","The investor story","Final versions, ready to share.","Câu chuyện đầu tư","Bản hoàn chỉnh, sẵn sàng chia sẻ.",[
-  ["Investor Financials deck","The ask, the plan, base and growth cases, returns and terms. Goes out once Huong is signed","https://claude.ai/artifact/SB5eGHpax1HqAWYcmb6JsN","Deck","Bản trình bày tài chính cho nhà đầu tư","Số vốn cần gọi, kế hoạch, kịch bản cơ sở và tăng trưởng, lợi nhuận và điều khoản","https://claude.ai/artifact/3iqgrGUwjJBfPkWhXE5Yxy"],
-  ["Full Potential deck","Where Open Palms goes to 2036 if everything breaks our way: the upside we are building toward, not a forecast. Ask Brett before sharing","https://claude.ai/artifact/U6TYcuDEof44wHHrnCjbNd","Deck","Tiềm năng tối đa","Open Palms sẽ đi đến đâu đến năm 2036 nếu mọi thứ thuận lợi: tiềm năng chúng tôi đang hướng tới, không phải dự báo. Hỏi Brett trước khi chia sẻ","https://claude.ai/artifact/2y7uwUKXMky9oh4qg8tkZY"],
+  ["Investor Financials deck","The ask, the plan, base and growth cases, returns and terms","https://claude.ai/artifact/SB5eGHpax1HqAWYcmb6JsN","Deck","Bản trình bày tài chính cho nhà đầu tư","Số vốn cần gọi, kế hoạch, kịch bản cơ sở và tăng trưởng, lợi nhuận và điều khoản","https://claude.ai/artifact/3iqgrGUwjJBfPkWhXE5Yxy"],
+  ["Full Potential deck","Where Open Palms goes to 2036 if everything breaks our way: the upside we are building toward, not a forecast","https://claude.ai/artifact/U6TYcuDEof44wHHrnCjbNd","Deck","Tiềm năng tối đa","Open Palms sẽ đi đến đâu đến năm 2036 nếu mọi thứ thuận lợi: tiềm năng chúng tôi đang hướng tới, không phải dự báo","https://claude.ai/artifact/2y7uwUKXMky9oh4qg8tkZY"],
   ["Teaser Deck","The short intro, with the Unity Pavilion","https://claude.ai/artifact/6Ws6oM5VaLDTivoYPM6rpp","Deck","Bản giới thiệu ngắn","Giới thiệu nhanh về lễ hội và Nhà Đoàn Kết","https://claude.ai/artifact/FuC5XHnqMFzHuMpZFnYC68"],
   ["Sponsor Deck","For brands: the audience, the placements and how sponsoring works. No financials","https://claude.ai/artifact/PUhxAAecChkJwSnC2CgNck","Deck","Bản trình bày cho nhà tài trợ","Dành cho thương hiệu: khán giả, vị trí tài trợ và cách thức tài trợ. Không có số liệu tài chính","https://claude.ai/artifact/CRba8KdbcezNx9fUmLrwCX"],
   ["Da Nang City Presentation","What Open Palms brings the city, in English","https://claude.ai/artifact/JHS51aLC6b4fRsP9WUsBSW","Deck","Bản trình bày cho thành phố Đà Nẵng","Những gì Open Palms mang lại cho thành phố, bằng tiếng Việt","https://claude.ai/artifact/MACNaLGoKxAUsLxMJgYhte"],
@@ -166,17 +166,16 @@ const groups=[
   ["Full Potential, investors tab","New money, ownership, payouts and impact in the full-potential case",G+"#gid=1184183278","Google","Tiềm năng tối đa, tab nhà đầu tư","Vốn mới, sở hữu, chi trả và tác động trong kịch bản tiềm năng tối đa",G+"#gid=1185192732&range=A791"]]],
  ["03","Terms and contracts","What investors are offered and how it is written.","Điều khoản và hợp đồng","Những gì nhà đầu tư được đề nghị và cách viết thành văn bản.",[
   ["Investor Proposed Terms (Google Doc)","Shareable term sheet on the current $955K plan, with the 20% share","https://docs.google.com/document/d/1-GUZRDM-OLHs6_e9i-tJHW-XqqXjeNt_htUEvMuPs64/edit","Google","Điều khoản đề xuất cho nhà đầu tư (Google Doc)","Bảng điều khoản theo kế hoạch 955.000 USD hiện tại, với 20% cổ phần","https://docs.google.com/document/d/1XOI3ybehYjJBIypaZMFtslxDupN9EFXhqRGd5mUf0Mk/edit"],
-  ["Investor Contracts","Drafts on the $955K plan with the 20% share, not yet reviewed by a lawyer","https://claude.ai/artifact/TbabTmTSivq2Unvqmf1Duq","Doc","Hợp đồng nhà đầu tư","Bản nháp theo kế hoạch 955.000 USD với 20% cổ phần, chưa được luật sư xem xét",null]]],
+  ["Investor Contracts","Draft agreements on the $955K plan with the 20% share","https://claude.ai/artifact/TbabTmTSivq2Unvqmf1Duq","Doc","Hợp đồng nhà đầu tư","Dự thảo hợp đồng theo kế hoạch 955.000 USD với 20% cổ phần",null]]],
  ["04","How the money flows","Tickets, sponsors, vendors and payouts.","Dòng tiền","Vé, tài trợ, nhà cung cấp và chi trả.",[
   ["Money Model","The whole flow: money in, where it sits, money out, controls","https://claude.ai/artifact/1o1TiSMtM7Fo1TkLhUcAWo","Page","Mô hình dòng tiền","Toàn bộ dòng tiền: tiền vào, nơi giữ tiền, tiền ra và các kiểm soát","https://claude.ai/artifact/MhGEbouRcYq6eMz9LNi4Kb"],
   ["Payment Network Plan","How cash moves in Vietnam and abroad","https://claude.ai/artifact/VyRaLe1JRGp3zH9WY4Q2HU","Doc","Kế hoạch mạng lưới thanh toán","Cách tiền di chuyển trong nước và ra nước ngoài","https://claude.ai/artifact/91eWPC6fc7J4tRJqw6cRKE"]]],
- ["05","Working documents","Still in progress, or on older numbers. For the team.","Tài liệu làm việc","Đang hoàn thiện hoặc dùng số liệu cũ. Dành cho nội bộ.",[
-  ["Partner View","Archived: older clean version for outside readers. Being updated once Huong's numbers are in","https://docs.google.com/spreadsheets/d/1E5fzJK1TlXY-13UOOwm6TSbYaUJsmPUarwK1_WhU7-g/edit","Google","Bản dành cho đối tác","Lưu trữ: bản gọn cũ cho người ngoài, số liệu cũ",null],
+ ["05","Working documents","Supporting documents, research and tools.","Tài liệu làm việc","Tài liệu hỗ trợ, nghiên cứu và công cụ.",[
   ["Sponsor Outreach Strategy","Who we plan to ask and for how much","https://claude.ai/artifact/Qtp3YvUesGmJtUxGXzXUTc","Doc","Chiến lược tiếp cận nhà tài trợ","Dự kiến mời ai và với mức bao nhiêu",null],
   ["Location Research","Ten candidate sites for 12,000 to 20,000 people, each with a satellite view and a Google Maps link","https://claude.ai/artifact/BAJcX1EW3fjcafBae94mtr#page-locresearch","Design","Nghiên cứu địa điểm","Mười địa điểm có thể chứa 12.000 đến 20.000 người, mỗi nơi có ảnh vệ tinh và đường dẫn Google Maps","https://claude.ai/artifact/6xjaF5caNKC9GVTDT3FuXM#page-locresearch"],
   ["Location Builder","The festival lot at real scale, with crowd and safety checks","https://claude.ai/artifact/MTouPdD3MDEbUXMcfX2Vau","App","Công cụ dựng mặt bằng","Mặt bằng lễ hội theo tỉ lệ thật, kèm kiểm tra đám đông và an toàn",null],
   ["Design Workspace","Journeys, portals, emails, contracts, money boards, style guide","https://claude.ai/artifact/BAJcX1EW3fjcafBae94mtr","Design","Không gian thiết kế","Hành trình, cổng thông tin, email, hợp đồng, bảng dòng tiền, cẩm nang phong cách",null],
-  ["The Hub in Notion","This list, for the team","https://app.notion.com/p/42f1b9c0d5df812dbb98dbc24987e6e7","Notion","Trung tâm trên Notion","Danh sách này, dành cho nội bộ",null]]]];
+  ["The Hub in Notion","This list, in Notion","https://app.notion.com/p/42f1b9c0d5df812dbb98dbc24987e6e7","Notion","Trung tâm trên Notion","Danh sách này, trên Notion",null]]]];
 const EN={};document.querySelectorAll("[data-i18n]").forEach(el=>{EN[el.dataset.i18n]=el.textContent});
 function apply(lang){
   const vi=lang==="vi";
