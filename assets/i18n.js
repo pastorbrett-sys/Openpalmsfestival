@@ -269,7 +269,7 @@
     attrNodes.forEach(function (a) { var k = a.en.trim(); a.el.setAttribute(a.attr, D && D[k] ? D[k] : a.en); });
     document.title = D && D[titleEN] ? D[titleEN] : titleEN;
     document.documentElement.lang = vi ? "vi" : ru ? "ru" : "en";
-    document.querySelectorAll(".op-lang-ru").forEach(function (b) { b.setAttribute("aria-pressed", ru ? "true" : "false"); b.textContent = ru ? "EN" : "RU"; b.setAttribute("aria-label", ru ? "Switch to English" : "Переключить на русский"); });
+    document.querySelectorAll(".op-lang-dd").forEach(function (b) { var L = vi ? "vi" : ru ? "ru" : "en"; b.querySelector(".op-lang-cur").innerHTML = FLAGS[L] + "<span>" + L.toUpperCase() + "</span>"; b.setAttribute("aria-label", "Language: " + NAMES[L]); });
     document.querySelectorAll(".op-lang").forEach(function (b) {
       b.setAttribute("aria-pressed", vi ? "true" : "false");
       b.setAttribute("aria-label", vi ? "Switch to English" : "Chuyển sang tiếng Việt");
@@ -305,6 +305,12 @@
 
   window.opLangVI = VI;
   window.opLangRU = RU;
+  var FLAGS = {
+    vi: '<svg aria-hidden="true" width="30" height="20" viewBox="0 0 30 20" style="display:block;flex:none"><rect width="30" height="20" fill="#DA251D"/><polygon fill="#FFFF00" points="15,4 16.18,7.64 20,7.64 16.91,9.88 18.09,13.52 15,11.28 11.91,13.52 13.09,9.88 10,7.64 13.82,7.64"/></svg>',
+    ru: '<svg aria-hidden="true" width="30" height="20" viewBox="0 0 30 20" style="display:block;flex:none;outline:1px solid #161412"><rect width="30" height="20" fill="#fff"/><rect y="6.67" width="30" height="6.67" fill="#0039A6"/><rect y="13.33" width="30" height="6.67" fill="#D52B1E"/></svg>',
+    en: '<svg aria-hidden="true" width="30" height="20" viewBox="0 0 60 40" style="display:block;flex:none"><rect width="60" height="40" fill="#012169"/><path d="M0 0L60 40M60 0L0 40" stroke="#fff" stroke-width="8"/><path d="M0 0L60 40M60 0L0 40" stroke="#C8102E" stroke-width="3"/><path d="M30 0V40M0 20H60" stroke="#fff" stroke-width="12"/><path d="M30 0V40M0 20H60" stroke="#C8102E" stroke-width="7"/></svg>'
+  };
+  var NAMES = { en: "English", ru: "Русский", vi: "Tiếng Việt" };
   window.opLang = current;
 
   // Vietnamese accents sit above and below the letters, so the brand's rough-print warp
@@ -338,17 +344,33 @@
         apply(lang);
       });
       if (!RU) return;
-      // A small RU button beside the language switch, styled like it.
-      var r = document.createElement("button");
-      r.type = "button"; r.className = "op-lang-ru"; r.setAttribute("aria-pressed", "false");
-      r.style.cssText = b.style.cssText; r.style.transform = "rotate(1deg)";
-      r.textContent = "RU";
-      r.addEventListener("click", function () {
-        var lang = document.documentElement.lang === "ru" ? "en" : "ru";
-        try { localStorage.setItem(KEY, lang); } catch (e) {}
-        apply(lang);
+      // With Russian on offer, the switch becomes a dropdown in the same button style: English, Russian, Vietnamese.
+      b.style.display = "none";
+      var wrap = document.createElement("div"); wrap.style.cssText = "position:relative;display:inline-block";
+      var dd = document.createElement("button");
+      dd.type = "button"; dd.className = "op-lang-dd"; dd.setAttribute("aria-haspopup", "true"); dd.setAttribute("aria-expanded", "false");
+      dd.style.cssText = b.style.cssText; dd.style.display = "inline-flex"; dd.style.gap = "10px";
+      dd.innerHTML = '<span class="op-lang-cur" style="display:flex;align-items:center;gap:8px"></span><svg aria-hidden="true" width="14" height="10" viewBox="0 0 14 10" style="display:block"><path d="M1.5 2l5.5 6 5.5-6" fill="none" stroke="#161412" stroke-width="3" stroke-linecap="square"/></svg>';
+      var menu = document.createElement("div"); menu.setAttribute("role", "menu"); menu.hidden = true;
+      menu.style.cssText = "position:fixed;z-index:9999;background:#F1EADB;border:3px solid #161412;min-width:190px;transform:rotate(-1deg);box-shadow:5px 5px 0 #161412";
+      ["en", "ru", "vi"].forEach(function (L) {
+        var o = document.createElement("button"); o.type = "button"; o.className = "op-lang-opt"; o.setAttribute("role", "menuitem"); o.setAttribute("data-lang", L);
+        o.style.cssText = "display:flex;align-items:center;gap:12px;width:100%;padding:12px 16px;border:0;background:none;color:#161412;font-family:'Oswald','Arial Narrow',sans-serif;font-weight:600;font-size:17px;letter-spacing:2px;text-transform:uppercase;cursor:pointer;text-align:left";
+        o.innerHTML = FLAGS[L] + "<span>" + NAMES[L] + "</span>";
+        o.addEventListener("click", function () {
+          try { localStorage.setItem(KEY, L); } catch (e) {}
+          apply(L); menu.hidden = true; dd.setAttribute("aria-expanded", "false");
+        });
+        o.addEventListener("mouseenter", function () { o.style.background = "#FFD23F"; });
+        o.addEventListener("mouseleave", function () { o.style.background = "none"; });
+        menu.appendChild(o);
       });
-      b.parentNode.insertBefore(r, b.nextSibling);
+      dd.addEventListener("click", function (e) { e.stopPropagation(); var r = dd.getBoundingClientRect(); menu.style.top = (r.bottom + 8) + "px"; menu.style.right = Math.max(8, document.documentElement.clientWidth - r.right) + "px"; menu.hidden = !menu.hidden; dd.setAttribute("aria-expanded", menu.hidden ? "false" : "true"); });
+      window.addEventListener("scroll", function () { menu.hidden = true; dd.setAttribute("aria-expanded", "false"); }, { passive: true });
+      document.addEventListener("click", function (e) { if (!wrap.contains(e.target) && !menu.contains(e.target)) { menu.hidden = true; dd.setAttribute("aria-expanded", "false"); } });
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape") { menu.hidden = true; dd.setAttribute("aria-expanded", "false"); } });
+      wrap.appendChild(dd); document.body.appendChild(menu);
+      b.parentNode.insertBefore(wrap, b.nextSibling);
     });
     apply(current());
     document.dispatchEvent(new Event("op-lang-ready"));
