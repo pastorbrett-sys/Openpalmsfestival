@@ -56,6 +56,7 @@ h1{font:700 clamp(36px,5.2vw,58px)/1.02 Oswald,Impact,sans-serif;letter-spacing:
 .grp p.why{margin:0 0 10px;color:var(--soft);font-size:14px}
 .ln{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;padding:11px 0;border-top:1px solid var(--line);text-decoration:none}
 .ln strong{font-weight:600;color:var(--blue)}
+.ln span b{font-weight:800;color:var(--ink)}
 .ln .star{font-style:normal;display:inline-block;background:var(--yel);color:#161412;font-size:11px;font-weight:700;letter-spacing:.02em;border-radius:20px;padding:2px 8px;margin-left:8px;vertical-align:2px}
 .ln:hover strong,.ln:focus-visible strong{text-decoration:underline}
 .ln span{grid-column:1;font-size:14px;color:var(--soft)}
@@ -91,7 +92,7 @@ footer .logo{width:120px;color:var(--ink)}
   <div class="plans" role="figure" aria-label="Raise by plan size">
     <h2 data-i18n="plansH">One raise, two parts. Part 1 pays every 2027 bill up front, with no ticket or sponsor money needed before the show (base case, 6,000 people a day). Part 2 is released only after year one hits its targets, to grow to 10,000 a day in 2028.</h2>
     <div id="rows"></div>
-    <div class="key"><span id="asof" style="flex-basis:100%;color:#b9b0a4"></span><span><i class="p1"></i><span data-i18n="k1">Part 1 · now</span></span><span><i class="p2"></i><span data-i18n="k2">Part 2 · after year one</span></span><span data-i18n="k3">Base case: $60K year-one profit, break-even at 68% of tickets sold. Growth case: $204K. Open Palms Budget V2, 9 Dec 2026.</span></div>
+    <div class="key"><span id="asof" style="flex-basis:100%;color:#b9b0a4"></span><span><i class="p1"></i><span data-i18n="k1">Part 1 · now</span></span><span><i class="p2"></i><span data-i18n="k2">Part 2 · after year one</span></span><span data-i18n="k3">Base case: $60K year-one profit, break-even at 68% of tickets sold. Open Palms Budget V2, 9 Dec 2026.</span></div>
   </div>
 </div></header>
 
@@ -132,7 +133,7 @@ ask3:"cổ phần Open Palms Inc. dành cho nhà đầu tư, sau khi nhà đầu
 plansH:"Một lần gọi vốn, hai đợt. Đợt 1 chi trả trước mọi khoản của năm 2027, không cần tiền vé hay tài trợ trước ngày diễn ra (kịch bản cơ sở, 6.000 người mỗi ngày). Đợt 2 chỉ giải ngân khi năm đầu đạt mục tiêu, để tăng lên 10.000 người mỗi ngày vào năm 2028.",
 k1:"Đợt 1 · ngay",
 k2:"Đợt 2 · sau năm đầu",
-k3:"Kịch bản cơ sở: lợi nhuận năm đầu 60.000 USD, hòa vốn khi bán được 68% số vé. Kịch bản tăng trưởng: 204.000 USD. Theo Ngân sách Open Palms V2, ngày 9/12/2026.",
+k3:"Kịch bản cơ sở: lợi nhuận năm đầu 60.000 USD, hòa vốn khi bán được 68% số vé. Theo Ngân sách Open Palms V2, ngày 9/12/2026.",
 team:"Đội ngũ",
 bRole:"Nhà sáng lập",
 bBio:"Từng dẫn dắt thiết kế và sản phẩm cho nền tảng fantasy của CBS Sports, triển khai Super Bowl LIII trên các nền tảng số cùng mảng tài trợ và quảng cáo, dẫn dắt xây dựng thương hiệu giai đoạn đầu cho Rolling Loud và định hướng thương hiệu tại Citi.",
@@ -155,14 +156,14 @@ const G="https://docs.google.com/spreadsheets/d/1XomV0v3HWMMiPU4Cy10kc_E-DiVExvD
 // [en name, en desc, url, kind, vi name, vi desc, vi url (null = not translated yet), star (1 = must see)]
 const groups=[
  ["01","The investor story","Final versions, ready to share.","Câu chuyện đầu tư","Bản hoàn chỉnh, sẵn sàng chia sẻ.",[
-  ["Investor Financials deck","The ask, the plan, base and growth cases, returns and terms","https://claude.ai/artifact/SB5eGHpax1HqAWYcmb6JsN","Deck","Bản trình bày tài chính cho nhà đầu tư","Số vốn cần gọi, kế hoạch, kịch bản cơ sở và tăng trưởng, lợi nhuận và điều khoản","https://claude.ai/artifact/3iqgrGUwjJBfPkWhXE5Yxy"],
+  ["Investor Financials deck","The ask, the plan, the **BASE** case, returns and terms","https://claude.ai/artifact/SB5eGHpax1HqAWYcmb6JsN","Deck","Bản trình bày tài chính cho nhà đầu tư","Số vốn cần gọi, kế hoạch, kịch bản **CƠ SỞ**, lợi nhuận và điều khoản","https://claude.ai/artifact/3iqgrGUwjJBfPkWhXE5Yxy"],
   ["Full Potential deck","Where Open Palms goes to 2036 if everything breaks our way: the upside we are building toward, not a forecast","https://claude.ai/artifact/U6TYcuDEof44wHHrnCjbNd","Deck","Tiềm năng tối đa","Open Palms sẽ đi đến đâu đến năm 2036 nếu mọi thứ thuận lợi: tiềm năng chúng tôi đang hướng tới, không phải dự báo","https://claude.ai/artifact/2y7uwUKXMky9oh4qg8tkZY",1],
   ["Teaser Deck","The short intro, with the Unity Pavilion","https://claude.ai/artifact/6Ws6oM5VaLDTivoYPM6rpp","Deck","Bản giới thiệu ngắn","Giới thiệu nhanh về lễ hội và Nhà Đoàn Kết","https://claude.ai/artifact/FuC5XHnqMFzHuMpZFnYC68"],
   ["Sponsor Deck","For brands: the audience, the placements and how sponsoring works. No financials","https://claude.ai/artifact/PUhxAAecChkJwSnC2CgNck","Deck","Bản trình bày cho nhà tài trợ","Dành cho thương hiệu: khán giả, vị trí tài trợ và cách thức tài trợ. Không có số liệu tài chính","https://claude.ai/artifact/CRba8KdbcezNx9fUmLrwCX"],
   ["Da Nang City Presentation","What Open Palms brings the city, in English","https://claude.ai/artifact/JHS51aLC6b4fRsP9WUsBSW","Deck","Bản trình bày cho thành phố Đà Nẵng","Những gì Open Palms mang lại cho thành phố, bằng tiếng Việt","https://claude.ai/artifact/MACNaLGoKxAUsLxMJgYhte"],
   ["openpalmsfestival.com","The website, in English and Vietnamese","https://openpalmsfestival.com","Web","openpalmsfestival.com","Trang web, có tiếng Anh và tiếng Việt","https://openpalmsfestival.com"]]],
  ["02","The budgets","Every line, every plan size, with the reasoning.","Ngân sách","Từng dòng, từng quy mô, kèm lý giải.",[
-  ["Budget","The current budget: base and growth cases, investor cases, 10-year outlook and the Why tab",G+"#gid=1403791299","Google","Ngân sách","Ngân sách hiện hành: kịch bản cơ sở và tăng trưởng, kịch bản nhà đầu tư, dự phóng 10 năm và tab Why",G+"#gid=1185192732"],
+  ["Budget","The current budget: base case, investor cases, 10-year outlook and the Why tab",G+"#gid=1403791299","Google","Ngân sách","Ngân sách hiện hành: kịch bản cơ sở, kịch bản nhà đầu tư, dự phóng 10 năm và tab Why",G+"#gid=1185192732"],
   ["Full Potential, budget tab","Ten-year full-potential budget, 2027 to 2036, every line with its reason",G+"#gid=822370531","Google","Tiềm năng tối đa, tab ngân sách","Ngân sách mười năm, 2027 đến 2036, từng dòng kèm lý do",G+"#gid=1185192732&range=A604"],
   ["Full Potential, investors tab","New money, ownership, payouts and impact in the full-potential case",G+"#gid=1184183278","Google","Tiềm năng tối đa, tab nhà đầu tư","Vốn mới, sở hữu, chi trả và tác động trong kịch bản tiềm năng tối đa",G+"#gid=1185192732&range=A791"]]],
  ["03","Terms and contracts","What investors are offered and how it is written.","Điều khoản và hợp đồng","Những gì nhà đầu tư được đề nghị và cách viết thành văn bản.",[
@@ -188,7 +189,7 @@ function apply(lang){
   const max=955000;
   document.getElementById("rows").innerHTML=`<div class="row"><div class="pn">${esc(PLAN[lang])}<small>${esc(NOTE[lang])}</small></div><div class="bar" title="${vi?"Đợt 1":"Part 1"} ${money(752000)} · ${vi?"Đợt 2":"Part 2"} ${money(204000)}"><i class="p1" style="width:${752000/max*100}%"></i><i class="p2" style="width:${204000/max*100}%"></i></div><div class="amt">${money(955000)}</div></div>`;
   document.getElementById("askTop").textContent=money(955000);
-  document.getElementById("idx").innerHTML=groups.map(g=>`<section class="grp"><h3><em>${g[0]}</em>${esc(vi?g[3]:g[1])}</h3><p class="why">${esc(vi?g[4]:g[2])}</p>${g[5].map(l=>{const href=vi&&l[6]?l[6]:l[2];const flag=vi&&!l[6]?`<span class="vi-flag">${EN_ONLY}</span>`:"";return `<a class="ln" href="${esc(href)}" target="_blank" rel="noopener"><strong>${esc(vi?l[4]:l[0])}${l[7]?`<i class="star">★ ${vi?"Nên xem":"Must see"}</i>`:""}</strong><span>${esc(vi?l[5]:l[1])}${flag}</span><u>${esc(vi?(KIND[l[3]]||l[3]):l[3])}</u></a>`}).join("")}</section>`).join("");
+  document.getElementById("idx").innerHTML=groups.map(g=>`<section class="grp"><h3><em>${g[0]}</em>${esc(vi?g[3]:g[1])}</h3><p class="why">${esc(vi?g[4]:g[2])}</p>${g[5].map(l=>{const href=vi&&l[6]?l[6]:l[2];const flag=vi&&!l[6]?`<span class="vi-flag">${EN_ONLY}</span>`:"";return `<a class="ln" href="${esc(href)}" target="_blank" rel="noopener"><strong>${esc(vi?l[4]:l[0])}${l[7]?`<i class="star">★ ${vi?"Xem tiềm năng":"See the upside"}</i>`:""}</strong><span>${esc(vi?l[5]:l[1]).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>")}${flag}</span><u>${esc(vi?(KIND[l[3]]||l[3]):l[3])}</u></a>`}).join("")}</section>`).join("");
   try{localStorage.setItem("op-hub-lang",lang)}catch(e){}
 }
 let start="en";
