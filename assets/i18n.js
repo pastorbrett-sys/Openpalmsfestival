@@ -230,6 +230,8 @@
   };
 
   if (window.OP_VI_EXTRA) for (var k in window.OP_VI_EXTRA) VI[k] = window.OP_VI_EXTRA[k];
+  // Pages that set window.OP_RU (the fundraiser portal) also offer Russian. Elsewhere Russian falls back to English.
+  var RU = window.OP_RU || null;
   var KEY = "op-lang";
   var ATTRS = ["placeholder", "alt", "aria-label", "title"];
   var SKIP = { SCRIPT: 1, STYLE: 1, NOSCRIPT: 1 };
@@ -246,26 +248,28 @@
     var n;
     while ((n = w.nextNode())) {
       var key = n.nodeValue.replace(/\s+/g, " ").trim();
-      if (VI[key]) textNodes.push({ node: n, en: n.nodeValue, key: key });
+      if (VI[key] || (RU && RU[key])) textNodes.push({ node: n, en: n.nodeValue, key: key });
     }
     document.querySelectorAll("*").forEach(function (el) {
       ATTRS.forEach(function (a) {
         var v = el.getAttribute(a);
-        if (v && VI[v.trim()]) attrNodes.push({ el: el, attr: a, en: v });
+        if (v && (VI[v.trim()] || (RU && RU[v.trim()]))) attrNodes.push({ el: el, attr: a, en: v });
       });
     });
   }
 
   function apply(lang) {
-    var vi = lang === "vi";
+    var vi = lang === "vi", ru = lang === "ru" && !!RU;
+    var D = vi ? VI : ru ? RU : null;
     textNodes.forEach(function (t) {
-      if (!vi) { t.node.nodeValue = t.en; return; }
+      if (!D || !D[t.key]) { t.node.nodeValue = t.en; return; }
       var lead = t.en.match(/^\s*/)[0], trail = t.en.match(/\s*$/)[0];
-      t.node.nodeValue = lead + VI[t.key] + trail;
+      t.node.nodeValue = lead + D[t.key] + trail;
     });
-    attrNodes.forEach(function (a) { a.el.setAttribute(a.attr, vi ? VI[a.en.trim()] : a.en); });
-    document.title = vi && VI[titleEN] ? VI[titleEN] : titleEN;
-    document.documentElement.lang = vi ? "vi" : "en";
+    attrNodes.forEach(function (a) { var k = a.en.trim(); a.el.setAttribute(a.attr, D && D[k] ? D[k] : a.en); });
+    document.title = D && D[titleEN] ? D[titleEN] : titleEN;
+    document.documentElement.lang = vi ? "vi" : ru ? "ru" : "en";
+    document.querySelectorAll(".op-lang-ru").forEach(function (b) { b.setAttribute("aria-pressed", ru ? "true" : "false"); b.textContent = ru ? "EN" : "RU"; b.setAttribute("aria-label", ru ? "Switch to English" : "Переключить на русский"); });
     document.querySelectorAll(".op-lang").forEach(function (b) {
       b.setAttribute("aria-pressed", vi ? "true" : "false");
       b.setAttribute("aria-label", vi ? "Switch to English" : "Chuyển sang tiếng Việt");
@@ -279,7 +283,7 @@
       try {
         var u = new URL(h, location.href);
         if (u.origin !== location.origin) return;
-        if (vi) u.searchParams.set("lang", "vi"); else u.searchParams.delete("lang");
+        if (vi || ru) u.searchParams.set("lang", vi ? "vi" : "ru"); else u.searchParams.delete("lang");
         a.setAttribute("href", u.pathname + u.search + u.hash);
       } catch (e) {}
     });
@@ -287,7 +291,7 @@
     next.forEach(function (n) {
       try {
         var u = new URL(n.value);
-        if (vi) u.searchParams.set("lang", "vi"); else u.searchParams.delete("lang");
+        if (vi || ru) u.searchParams.set("lang", vi ? "vi" : "ru"); else u.searchParams.delete("lang");
         n.value = u.toString();
       } catch (e) {}
     });
@@ -295,11 +299,12 @@
 
   function current() {
     var q = new URLSearchParams(location.search).get("lang");
-    if (q === "vi" || q === "en") { try { localStorage.setItem(KEY, q); } catch (e) {} return q; }
+    if (q === "vi" || q === "en" || q === "ru") { try { localStorage.setItem(KEY, q); } catch (e) {} return q; }
     try { return localStorage.getItem(KEY) || "en"; } catch (e) { return "en"; }
   }
 
   window.opLangVI = VI;
+  window.opLangRU = RU;
   window.opLang = current;
 
   // Vietnamese accents sit above and below the letters, so the brand's rough-print warp
@@ -332,6 +337,18 @@
         try { localStorage.setItem(KEY, lang); } catch (e) {}
         apply(lang);
       });
+      if (!RU) return;
+      // A small RU button beside the language switch, styled like it.
+      var r = document.createElement("button");
+      r.type = "button"; r.className = "op-lang-ru"; r.setAttribute("aria-pressed", "false");
+      r.style.cssText = b.style.cssText; r.style.transform = "rotate(1deg)";
+      r.textContent = "RU";
+      r.addEventListener("click", function () {
+        var lang = document.documentElement.lang === "ru" ? "en" : "ru";
+        try { localStorage.setItem(KEY, lang); } catch (e) {}
+        apply(lang);
+      });
+      b.parentNode.insertBefore(r, b.nextSibling);
     });
     apply(current());
     document.dispatchEvent(new Event("op-lang-ready"));
