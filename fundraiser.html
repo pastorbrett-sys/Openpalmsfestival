@@ -73,7 +73,7 @@ html,body{overflow-x:clip}#fr-out{white-space:nowrap}
 .fr-table{width:100%;border-collapse:collapse;font-size:16px}
 .fr-table th{font-family:Oswald,'Arial Narrow',sans-serif;font-size:14px;letter-spacing:2px;text-transform:uppercase;color:var(--grey);text-align:left;font-weight:400;padding:0 12px 6px 0;border-bottom:3px solid var(--ink)}
 .fr-table td{padding:12px 12px 12px 0;border-bottom:2px dashed var(--ink);vertical-align:top}
-.fr-tile{border:3px solid var(--ink);padding:20px;flex:1;min-width:0}
+.fr-tile{border:3px solid var(--ink);padding:20px;flex:1 1 220px;min-width:0}
 .fr-tile h3{margin:0;font-family:Oswald,'Arial Narrow',sans-serif;font-weight:700;font-size:30px;line-height:1.05;text-transform:uppercase}
 .fr-acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
 .fr-file{display:flex;align-items:center;gap:18px;padding:14px 0;border-bottom:2px dashed var(--ink)}
@@ -135,7 +135,7 @@ html,body{overflow-x:clip}#fr-out{white-space:nowrap}
   var STAGES = [["intro","Intro","You’ve made contact","#FFFFFF"],["interested","Interested","They want to know more","#FFF6D6"],["meeting","Meeting","Booked with Brett","#FFE1EE"],
     ["due_diligence","Due diligence","Looking through the data room","#E3F1FA"],["committed","Committed","Said yes, signing","#DDF3EF"],["funds_in","Funds in","Money received","#FFD23F"]];
   var S = { me:null, google:false, prospects:[], files:[], links:[], views:[], notes:[], snaps:[], owners:{}, view:"home", playIntro:false };
-  var TABS = [["home","Home","Trang chính"],["pipeline","Pipeline","Tiềm năng"],["dataroom","Data room","Dữ liệu"],["terms","Your terms","Điều khoản"]];
+  var TABS = [["home","Home","Trang chính"],["pipeline","Pipeline","Tiềm năng"],["dataroom","Data room","Dữ liệu"]];
 
   function money(n, cur){
     cur = cur || "USD"; n = Number(n) || 0;
@@ -271,7 +271,7 @@ html,body{overflow-x:clip}#fr-out{white-space:nowrap}
     var cols = ["#FF4F93","#FFD23F","#4FA9E3"], rot = [-.8,.6,-.4];
     var acts = function(f, big){ return f.url ? btn(t("View"), "w s", 'data-view="' + f.slug + '"') + btn(t("Share link"), "s", 'data-go="share:' + f.slug + '"') : '<span class="fr-muted" style="font-family:Oswald,sans-serif;letter-spacing:2px;text-transform:uppercase;font-size:14px">' + t("Not in yet") + '</span>'; };
     var h = band("#4FA9E3", t("Data room"), t("Data room."), t("Everything an investor might ask for, in one place. Share any file as a tracked link."));
-    h += '<main class="fr-main"><div class="fr-row" style="margin-top:0"><div style="flex:2;min-width:0"><div class="fr-card"><div class="fr-h2">' + t("Share first") + '</div><div class="fr-tiles" style="display:flex;gap:18px">' +
+    h += '<main class="fr-main"><div class="fr-row" style="margin-top:0"><div style="flex:2;min-width:0"><div class="fr-card"><div class="fr-h2">' + t("Share first") + '</div><div class="fr-tiles" style="display:flex;gap:18px;flex-wrap:wrap">' +
       first3.map(function(f,i){ return '<div class="fr-tile" style="background:' + cols[i%3] + ';transform:rotate(' + rot[i%3] + 'deg)"><h3>' + esc(vi() && f.title_vi ? f.title_vi : f.title) + '</h3><div style="font-size:15px;margin-top:8px">' + esc(vi() && f.blurb_vi ? f.blurb_vi : f.blurb) + '</div><div class="fr-acts">' + acts(f) + '</div></div>'; }).join("") + '</div>' +
       '<div class="fr-tiles" style="display:flex;gap:14px;margin-top:20px">' + [["Plan A · Hold it all","Safest. We raise the most up front."],["Plan B · Spend as it sells","We raise the least. Needs cancellation insurance."],["Plan C · Released in stages","The middle path, through escrow."]].map(function(p){ return '<div style="flex:1;background:#FFF6D6;border-top:6px solid #FFD23F;padding:14px 16px"><b style="font-family:Oswald,sans-serif;font-size:19px;text-transform:uppercase">' + t(p[0]) + '</b><div style="font-size:15px;margin-top:4px">' + t(p[1]) + '</div></div>'; }).join("") + '</div></div>' +
       '<div class="fr-card" style="margin-top:28px"><div class="fr-h2">' + t("For due diligence") + '</div>' + dd.map(function(f){
@@ -386,12 +386,12 @@ html,body{overflow-x:clip}#fr-out{white-space:nowrap}
     var tabs = $("fr-tabs"); tabs.hidden = false;
     tabs.innerHTML = TABS.map(function(x){ return '<a class="fr-tab" href="#' + x[0] + '"' + (S.view === x[0] ? ' aria-current="page"' : '') + '>' + (document.documentElement.lang === "vi" ? x[2] : x[1]) + '</a>'; }).join("");
     $("fr-who").innerHTML = '<span class="fr-av">' + esc(first().charAt(0).toUpperCase()) + '</span><span class="fr-name">' + esc(first()) + '<span class="fr-role">' + t(isFounder() ? "All fundraisers" : "Fundraiser") + '</span></span>';
-    $("fr-app").innerHTML = S.view === "pipeline" ? viewPipeline() : S.view === "dataroom" ? viewData() : S.view === "terms" ? viewTerms() : viewHome();
+    $("fr-app").innerHTML = S.view === "pipeline" ? viewPipeline() : S.view === "dataroom" ? viewData() : viewHome();
     if (S.view === "pipeline" && S.playIntro) { S.playIntro = false; sb.rpc("mark_seen", { p_key: "pipeline_intro" }).then(function(){}); S.me.seen.pipeline_intro = new Date().toISOString(); }
     if (!keepModal) {}
   }
   function route(){
-    var v = (location.hash || "#home").slice(1); S.view = ["home","pipeline","dataroom","terms"].indexOf(v) >= 0 ? v : "home";
+    var v = (location.hash || "#home").slice(1); S.view = ["home","pipeline","dataroom"].indexOf(v) >= 0 ? v : "home";
     if (S.view === "pipeline" && !mine().length && !(S.me.seen || {}).pipeline_intro && !isFounder()) S.playIntro = true;
     render(); window.scrollTo(0, 0);
   }
