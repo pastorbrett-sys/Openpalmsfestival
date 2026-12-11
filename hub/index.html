@@ -56,6 +56,7 @@ h1{font:700 clamp(36px,5.2vw,58px)/1.02 Oswald,Impact,sans-serif;letter-spacing:
 .grp p.why{margin:0 0 10px;color:var(--soft);font-size:14px}
 .ln{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;padding:11px 0;border-top:1px solid var(--line);text-decoration:none}
 .ln strong{font-weight:600;color:var(--blue)}
+.ln .star{font-style:normal;display:inline-block;background:var(--yel);color:#161412;font-size:11px;font-weight:700;letter-spacing:.02em;border-radius:20px;padding:2px 8px;margin-left:8px;vertical-align:2px}
 .ln:hover strong,.ln:focus-visible strong{text-decoration:underline}
 .ln span{grid-column:1;font-size:14px;color:var(--soft)}
 .ln u{grid-row:1/3;grid-column:2;align-self:center;text-decoration:none;font-size:12px;border:1px solid var(--line);border-radius:20px;padding:2px 9px;color:var(--soft);white-space:nowrap}
@@ -151,11 +152,11 @@ const EN_ONLY="Bản tiếng Anh · đang dịch";
 const money=n=>n>=1e6?"$"+(n/1e6).toFixed(2)+"M":"$"+Math.round(n/1e3)+"K";
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const G="https://docs.google.com/spreadsheets/d/1XomV0v3HWMMiPU4Cy10kc_E-DiVExvDXZ9yUVD2Xx4c/edit";
-// [en name, en desc, url, kind, vi name, vi desc, vi url (null = not translated yet)]
+// [en name, en desc, url, kind, vi name, vi desc, vi url (null = not translated yet), star (1 = must see)]
 const groups=[
  ["01","The investor story","Final versions, ready to share.","Câu chuyện đầu tư","Bản hoàn chỉnh, sẵn sàng chia sẻ.",[
   ["Investor Financials deck","The ask, the plan, base and growth cases, returns and terms","https://claude.ai/artifact/SB5eGHpax1HqAWYcmb6JsN","Deck","Bản trình bày tài chính cho nhà đầu tư","Số vốn cần gọi, kế hoạch, kịch bản cơ sở và tăng trưởng, lợi nhuận và điều khoản","https://claude.ai/artifact/3iqgrGUwjJBfPkWhXE5Yxy"],
-  ["Full Potential deck","Where Open Palms goes to 2036 if everything breaks our way: the upside we are building toward, not a forecast","https://claude.ai/artifact/U6TYcuDEof44wHHrnCjbNd","Deck","Tiềm năng tối đa","Open Palms sẽ đi đến đâu đến năm 2036 nếu mọi thứ thuận lợi: tiềm năng chúng tôi đang hướng tới, không phải dự báo","https://claude.ai/artifact/2y7uwUKXMky9oh4qg8tkZY"],
+  ["Full Potential deck","Where Open Palms goes to 2036 if everything breaks our way: the upside we are building toward, not a forecast","https://claude.ai/artifact/U6TYcuDEof44wHHrnCjbNd","Deck","Tiềm năng tối đa","Open Palms sẽ đi đến đâu đến năm 2036 nếu mọi thứ thuận lợi: tiềm năng chúng tôi đang hướng tới, không phải dự báo","https://claude.ai/artifact/2y7uwUKXMky9oh4qg8tkZY",1],
   ["Teaser Deck","The short intro, with the Unity Pavilion","https://claude.ai/artifact/6Ws6oM5VaLDTivoYPM6rpp","Deck","Bản giới thiệu ngắn","Giới thiệu nhanh về lễ hội và Nhà Đoàn Kết","https://claude.ai/artifact/FuC5XHnqMFzHuMpZFnYC68"],
   ["Sponsor Deck","For brands: the audience, the placements and how sponsoring works. No financials","https://claude.ai/artifact/PUhxAAecChkJwSnC2CgNck","Deck","Bản trình bày cho nhà tài trợ","Dành cho thương hiệu: khán giả, vị trí tài trợ và cách thức tài trợ. Không có số liệu tài chính","https://claude.ai/artifact/CRba8KdbcezNx9fUmLrwCX"],
   ["Da Nang City Presentation","What Open Palms brings the city, in English","https://claude.ai/artifact/JHS51aLC6b4fRsP9WUsBSW","Deck","Bản trình bày cho thành phố Đà Nẵng","Những gì Open Palms mang lại cho thành phố, bằng tiếng Việt","https://claude.ai/artifact/MACNaLGoKxAUsLxMJgYhte"],
@@ -187,7 +188,7 @@ function apply(lang){
   const max=955000;
   document.getElementById("rows").innerHTML=`<div class="row"><div class="pn">${esc(PLAN[lang])}<small>${esc(NOTE[lang])}</small></div><div class="bar" title="${vi?"Đợt 1":"Part 1"} ${money(752000)} · ${vi?"Đợt 2":"Part 2"} ${money(204000)}"><i class="p1" style="width:${752000/max*100}%"></i><i class="p2" style="width:${204000/max*100}%"></i></div><div class="amt">${money(955000)}</div></div>`;
   document.getElementById("askTop").textContent=money(955000);
-  document.getElementById("idx").innerHTML=groups.map(g=>`<section class="grp"><h3><em>${g[0]}</em>${esc(vi?g[3]:g[1])}</h3><p class="why">${esc(vi?g[4]:g[2])}</p>${g[5].map(l=>{const href=vi&&l[6]?l[6]:l[2];const flag=vi&&!l[6]?`<span class="vi-flag">${EN_ONLY}</span>`:"";return `<a class="ln" href="${esc(href)}" target="_blank" rel="noopener"><strong>${esc(vi?l[4]:l[0])}</strong><span>${esc(vi?l[5]:l[1])}${flag}</span><u>${esc(vi?(KIND[l[3]]||l[3]):l[3])}</u></a>`}).join("")}</section>`).join("");
+  document.getElementById("idx").innerHTML=groups.map(g=>`<section class="grp"><h3><em>${g[0]}</em>${esc(vi?g[3]:g[1])}</h3><p class="why">${esc(vi?g[4]:g[2])}</p>${g[5].map(l=>{const href=vi&&l[6]?l[6]:l[2];const flag=vi&&!l[6]?`<span class="vi-flag">${EN_ONLY}</span>`:"";return `<a class="ln" href="${esc(href)}" target="_blank" rel="noopener"><strong>${esc(vi?l[4]:l[0])}${l[7]?`<i class="star">★ ${vi?"Nên xem":"Must see"}</i>`:""}</strong><span>${esc(vi?l[5]:l[1])}${flag}</span><u>${esc(vi?(KIND[l[3]]||l[3]):l[3])}</u></a>`}).join("")}</section>`).join("");
   try{localStorage.setItem("op-hub-lang",lang)}catch(e){}
 }
 let start="en";
